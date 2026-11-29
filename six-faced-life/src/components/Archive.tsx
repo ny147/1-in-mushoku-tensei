@@ -46,18 +46,19 @@ export function Ending({
         </button>
       )}
       <section className="ending-letter">
-        <Flower2 size={36} strokeWidth={1} />
-        <h2 id="retrospective-heading" tabIndex={-1}>
-          {t("Once, you were")}
-          <br />
-          {life.name} {life.surname}
-          {t(".")}
-        </h2>
-        <p className="ending-years">
-          {t(RACES[life.race].name)} {t(" · ")}
-          {life.age} {t(" years in this world")}
-        </p>
-        <div className="letter-rule" />
+        <header className="ending-heading">
+          <Flower2 size={32} strokeWidth={1.3} aria-hidden="true" />
+          <h2 id="retrospective-heading" tabIndex={-1}>
+            {t("Once, you were")}
+            <br />
+            {life.name} {life.surname}
+            {t(".")}
+          </h2>
+          <p className="ending-years">
+            {t(RACES[life.race].name)} {t(" · ")}
+            {life.age} {t(" years in this world")}
+          </p>
+        </header>
         <p className="ending-cause">
           {life.ruleset === "expanded-1"
             ? expandedLabel(life.ending?.cause ?? "", life.language ?? "en")
@@ -157,7 +158,7 @@ export function Archive({
 
   if (!lives.length)
     return (
-      <section className="empty-archive page-enter">
+      <section className="empty-archive archive-cover page-enter">
         <BookOpen size={42} strokeWidth={1} />
         <h2>{t("Every life leaves a story.")}</h2>
         <p>

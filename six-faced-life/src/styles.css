@@ -91,6 +91,7 @@
   --sage: #e7ebde;
   --gold: #89652f;
   --sunset-ink: #88482c;
+  --sunset-art: url("/assets/asura-golden-hour.webp");
   --serif: Chronicle, Georgia, serif;
 }
 html:lang(th) {
@@ -581,7 +582,7 @@ button svg {
   padding: clamp(14px, 2.4vw, 32px);
   color: #fff8e6;
   background: linear-gradient(90deg, #25271ff5 0%, #35281dd9 38%, #36291d30 75%, #34271dcf),
-    url("/assets/asura-golden-hour.webp") center 37% / cover;
+    var(--sunset-art) center 37% / cover;
   border-radius: 8px;
   border-bottom: 3px solid var(--gold);
 }
@@ -1743,8 +1744,9 @@ button svg {
   box-shadow: 0 10px 40px #4655320d;
 }
 .birth-illustration {
-  height: 185px;
+  height: clamp(160px, 24vw, 225px);
   overflow: hidden;
+  border-bottom: 3px solid var(--gold);
 }
 .birth-illustration .landscape img {
   width: 100%;
@@ -1757,10 +1759,11 @@ button svg {
   padding: 30px 50px 38px;
 }
 .birth-spark {
-  color: #746b44;
+  color: var(--gold);
   margin-bottom: 12px;
 }
 .birth-paper > h1 {
+  color: var(--sunset-ink);
   font-size: 39px;
   font-weight: 500;
 }
@@ -1788,7 +1791,8 @@ button svg {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr));
   gap: 12px;
   text-align: left;
-  padding: 14px 0;
+  background: #fcf1dc;
+  padding: 14px 16px;
   margin: 16px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -1852,7 +1856,7 @@ button svg {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: linear-gradient(90deg, #fff7e7 14%, #fff7e7fa 42%, #fff4dec2 62%, transparent 85%),
-    #fff7e7 url("/assets/asura-golden-hour.webp") right 33% / 60% auto no-repeat;
+    #fff7e7 var(--sunset-art) right 33% / 60% auto no-repeat;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -2100,10 +2104,22 @@ button svg {
   margin-top: 24px;
   color: #6a6e5e;
 }
+.archive-cover {
+  padding: clamp(30px, 5vw, 68px) 18px;
+  background: linear-gradient(#2f241bd9, #302118f5),
+    #33251a var(--sunset-art) center 42% / cover;
+  border-radius: 9px;
+  border-bottom: 3px solid var(--gold);
+  color: #f1cd92;
+}
+.archive-cover :is(h2, p),
+.archive-cover > span {
+  color: #fff4df;
+}
 .archive-intro {
   color: #646e59;
   font-size: 14px;
-  margin: 4px 0 28px;
+  margin: 4px 0 16px;
 }
 .archived-life {
   display: flex;
@@ -2111,17 +2127,23 @@ button svg {
   gap: 20px;
   width: 100%;
   text-align: left;
-  padding: 25px 0;
+  padding: 22px clamp(12px, 2.5vw, 24px);
   border-top: 1px solid var(--line);
-  color: inherit;
+  background: var(--white);
+  color: var(--ink);
   text-decoration: none;
 }
-.archived-life:hover {
-  background: #eef0e6;
+.archived-life:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.archived-life:hover,
+.archived-life:focus-visible {
+  background: #faedcf;
 }
 .ending-page > .text-button { min-height: 44px; }
 .archive-seal {
-  background: #e4e8da;
+  background: #67442f;
+  border: 3px double #e7bc78;
   border-radius: 50%;
   width: 56px;
   height: 56px;
@@ -2130,13 +2152,16 @@ button svg {
   justify-content: center;
   font-family: var(--serif);
   font-size: 32px;
-  color: #627151;
+  color: #fff1d4;
   flex-shrink: 0;
 }
 .archived-life > span:nth-child(2) {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .archived-life strong {
+  color: var(--sunset-ink);
   font-family: var(--serif);
   font-size: 27px;
   font-weight: 600;
@@ -2169,32 +2194,36 @@ button svg {
   margin: 0 auto;
 }
 .ending-letter {
+  --letter-gutter: 35px;
   text-align: center;
-  background: #fcfbf4;
+  background: var(--white);
   border-radius: 9px;
-  padding: 40px 35px;
+  padding: 0 var(--letter-gutter) 34px;
   margin-top: 15px;
-  box-shadow: 0 10px 35px #3e4e220b;
+  box-shadow: 0 10px 35px #633c2412;
 }
-.ending-letter > svg {
-  color: #696f56;
+.ending-heading {
+  margin: 0 calc(-1 * var(--letter-gutter)) 26px;
+  padding: clamp(24px, 4vw, 48px) var(--letter-gutter);
+  background: linear-gradient(#2d211bbd, #2d211bef),
+    #33251a var(--sunset-art) center 47% / cover;
+  border-bottom: 3px solid var(--gold);
+  border-radius: 9px 9px 0 0;
+  color: #fff4df;
 }
-.ending-letter > h2 {
+.ending-heading > svg {
+  color: #f1cd92;
+}
+.ending-heading > h2 {
   font-size: 47px;
   line-height: 1.1;
-  margin-top: 20px;
+  margin-top: 10px;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 .ending-years {
   font-size: 12px;
-  color: #68705b;
-  margin-top: 15px;
-}
-.letter-rule {
-  width: 40px;
-  height: 1px;
-  background: #b7bd9f;
-  margin: 27px auto;
+  margin-top: 12px;
 }
 .ending-cause {
   font-size: 14px;
@@ -2255,9 +2284,15 @@ button svg {
   margin-top: 22px;
 }
 .help-page {
-  max-width: 740px;
+  max-width: 800px;
+  padding: clamp(20px, 4vw, 42px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 8px;
 }
 .help-page > h2 {
+  color: var(--sunset-ink);
   font-size: 33px;
   font-weight: 500;
 }
@@ -2270,7 +2305,9 @@ button svg {
   margin-top: 13px;
 }
 .help-page > section {
-  margin-top: 30px;
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
 }
 .help-page h3 {
   font-family: var(--serif);
@@ -2792,9 +2829,9 @@ button svg {
     gap: 25px;
   }
   .ending-letter {
-    padding: 32px 25px;
+    --letter-gutter: 25px;
   }
-  .ending-letter > h2 {
+  .ending-heading > h2 {
     font-size: 42px;
   }
 }
@@ -3235,7 +3272,7 @@ button svg {
     padding: 20px 15px;
     gap: 18px;
     background-image: linear-gradient(90deg, #fff7e7fa, #fff7e7eb 72%, #fff7e7ad),
-      url("/assets/asura-golden-hour.webp");
+      var(--sunset-art);
   }
   .portrait-seal {
     width: 65px;
@@ -3339,7 +3376,7 @@ button svg {
   .region-detail > p.region-travel-note {
     font-size: 11px;
   }
-  .empty-archive {
+  .empty-archive:not(.archive-cover) {
     padding: 55px 10px;
   }
   .empty-archive h2 {
@@ -3353,7 +3390,6 @@ button svg {
   }
   .archived-life {
     gap: 14px;
-    padding: 23px 0;
   }
   .archive-seal {
     height: 45px;
@@ -3374,9 +3410,10 @@ button svg {
     font-size: 13px;
   }
   .ending-letter {
-    padding: 28px 20px;
+    --letter-gutter: 16px;
+    padding-bottom: 24px;
   }
-  .ending-letter > h2 {
+  .ending-heading > h2 {
     font-size: 37px;
   }
   .ending-years {

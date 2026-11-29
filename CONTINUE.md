@@ -1,3 +1,17 @@
+# Birth, endings, and Past Lives — 2026-11-29
+
+On `codex/golden-hour-chronicle`, the birth record adds wheat parchment and an
+ochre frame around the countryside panorama. The ending and archive preview
+reuse the opening’s sunset illustration. Past Lives uses sepia ledger entries
+and an illustrated empty state. The help guide uses the same paper and ink.
+This continues the theme work in [PR #49](https://github.com/ny147/1-in-mushoku-tensei/pull/49).
+
+Isolated Chrome on port 5188 verified English at 1440 px and Thai at 390 px
+and 320 px. Birth-to-chronicle, the help guide, empty and mixed-language
+archives, the live ending, and archived reload and keyboard return all passed.
+The narrow check included a long character name. All 806 tests passed with
+two workers. The production build passed with the existing chunk-size warning.
+
 # Golden-hour chronicle — 2026-11-28
 
 On `codex/golden-hour-chronicle`, the new-life screen opens on an original
