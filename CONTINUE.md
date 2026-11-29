@@ -1,3 +1,7 @@
+# Ranoa admission shortcut — 2026-11-29
+
+The Beastfolk recommendation and Rikarisu fare-credit results link directly to the existing University admission decision when the activity is available. Opening it pauses playback. Enrollment and payment remain separate decisions. Both reward narratives explain which costs are covered.
+
 # Passage from Rikarisu — 2026-11-28
 
 On `codex/passage-from-rikarisu`, a Migurd character age 15 or older in a Demon

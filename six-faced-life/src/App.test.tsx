@@ -774,3 +774,47 @@ describe.each(["en", "th"] as const)("Laplace Factor in %s", language => {
     expect(row.textContent).toContain("25%");
   });
 });
+
+describe("Ranoa admission reward shortcut", () => {
+  it.each([
+    ["en", "beastfolk-mentor", "letter", true],
+    ["th", "rikarisu-passage", "fare", true],
+    ["en", "beastfolk-mentor", "local-work", false],
+    ["th", "rikarisu-passage", "cash", false],
+    ["en", "rikarisu-passage", "later", false],
+  ] as const)("opens only from the earned reward: %s %s %s", (language, activity, action, offered) => {
+    const mentor = activity === "beastfolk-mentor";
+    const region = mentor ? "forest" : "demon";
+    let life = createExpandedLife({ seed: 0, region, language });
+    for (let seed = 1; seed < 1000 && life.race !== (mentor ? "beastfolk" : "migurd"); seed++)
+      life = createExpandedLife({ seed, region, language });
+    life.phase = "alive";
+    life.age = 19;
+    life.stats.knowledge = 95;
+    life.training.magicXp = 150;
+    delete life.expansion.social;
+    const year = life.expansion.birthYear + life.age;
+    if (mentor) life.expansion.beastfolkMentor = { startedYear: year - 1, studiedYear: year };
+    else life.expansion.rikarisuPassage = { startedYear: year - 1, workedYear: year };
+    life = openActivity(life, activity) as ExpandedLife;
+    const decision = getDecision(life)!;
+    const id = decision.id + "." + action;
+    const label = language === "th" ? decision.localized!.choices[id].label : decision.choices.find(c => c.id === id)!.label;
+    saveGame(localStorage, { version: 1, active: life, archive: [] });
+    render(<App />);
+    fireEvent.click(screen.getByText(label).closest("button")!);
+    expect(document.activeElement?.id).toBe("outcome-heading");
+    const link = screen.queryByRole("button", { name: language === "th" ? "เปิดเมนูสมัครมหาวิทยาลัย" : "Open University Admission" });
+    if (!offered) {
+      expect(link).toBeNull();
+      return;
+    }
+    expect(link).toBeTruthy();
+    const rewarded = loadGame(localStorage).data.active!;
+    link!.focus();
+    fireEvent.click(link!);
+    expect(document.activeElement?.id).toBe("decision-heading");
+    expect(loadGame(localStorage).data.active).toEqual(openActivity(rewarded, "university"));
+    expect(loadGame(localStorage).data.active?.pending).toBe("expanded.university");
+  });
+});
