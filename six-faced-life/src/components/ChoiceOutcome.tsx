@@ -85,7 +85,7 @@ export function ChoiceOutcome({ result, onOpenAdmission }: { result: ChoiceResul
         </ul>
       )}
       {result.opensAdmission && onOpenAdmission && (
-        <button type="button" className="secondary-button" onClick={onOpenAdmission}>
+        <button type="button" className="button secondary" onClick={onOpenAdmission}>
           {language === "th" ? "เปิดเมนูสมัครมหาวิทยาลัย" : "Open University Admission"}
         </button>
       )}

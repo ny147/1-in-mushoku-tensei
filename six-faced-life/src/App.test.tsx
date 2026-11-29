@@ -802,6 +802,11 @@ describe("Ranoa admission reward shortcut", () => {
     const label = language === "th" ? decision.localized!.choices[id].label : decision.choices.find(c => c.id === id)!.label;
     saveGame(localStorage, { version: 1, active: life, archive: [] });
     render(<App />);
+    if (mentor && offered) {
+      vi.useFakeTimers();
+      fireEvent.click(screen.getByRole("checkbox", { name: "Watch mode" }));
+      fireEvent.click(screen.getByRole("button", { name: "Play time" }));
+    }
     fireEvent.click(screen.getByText(label).closest("button")!);
     expect(document.activeElement?.id).toBe("outcome-heading");
     const link = screen.queryByRole("button", { name: language === "th" ? "เปิดเมนูสมัครมหาวิทยาลัย" : "Open University Admission" });
@@ -814,6 +819,7 @@ describe("Ranoa admission reward shortcut", () => {
     link!.focus();
     fireEvent.click(link!);
     expect(document.activeElement?.id).toBe("decision-heading");
+    if (mentor) act(() => vi.advanceTimersByTime(3000));
     expect(loadGame(localStorage).data.active).toEqual(openActivity(rewarded, "university"));
     expect(loadGame(localStorage).data.active?.pending).toBe("expanded.university");
   });
