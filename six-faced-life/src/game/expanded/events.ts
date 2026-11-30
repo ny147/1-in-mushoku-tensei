@@ -1,4 +1,5 @@
 import { trainingDecision, applyTrainingChoice } from "./training-events";
+import { universityDecision } from "./university-events";
 import { socialDecision, applySocialChoice } from "./social-events";
 import { crisisDecision, applyCrisisChoice } from "./succession-events";
 import { restrictionDecision, restrictDestinations, applyRestrictionChoice } from "./succession-restrictions";
@@ -30,6 +31,7 @@ import { OCCUPATIONS } from "./balance";
 import {
   educationRequirements,
   assessTalent,
+  bookGuildJob,
   enrollUniversity,
   moveByOrdinaryTravel,
   travelCost,
@@ -143,7 +145,7 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
   if(career)return career;
   const sword = swordDecision(life);
   if (sword) return sword;
-  const education = trainingDecision(life);
+  const education = universityDecision(life) ?? trainingDecision(life);
   if (education) return education;
   const key = life.pending.slice(9);
   const copy = EXPANDED_COPY[key];
@@ -519,6 +521,7 @@ export function applyExpandedChoice(
   if (key === "reading" && action === "learn") x.education.stage = "basic";
   if (key === "assessment" && action === "take") assessTalent(life);
   if (key === "university" && action === "enroll") enrollUniversity(life);
+  if (key === "guild-jobs" && action === "accept") bookGuildJob(life);
   if (key === "school-year" && action === "study") life.focus = "study";
   if (key === "work" && ["farmer", "laborer"].includes(action))
     appoint(life, action as "farmer" | "laborer");

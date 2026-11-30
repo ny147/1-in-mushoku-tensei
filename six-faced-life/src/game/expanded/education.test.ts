@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { advance, getDecision } from "../engine";
+import { advance, choose, getDecision } from "../engine";
 import { createExpandedLife } from "./origins";
 import {
   assessTalent,
@@ -8,7 +8,7 @@ import {
   educationRequirements,
 } from "./education";
 describe("education access and funded progress", () => {
-  it("offers an ordinary livelihood immediately when university attendance ends", () => {
+  it("celebrates graduation before offering an ordinary livelihood", () => {
     const l = createExpandedLife({ seed: 1 });
     delete l.expansion.social; // Existing student compatibility fixture skips childhood decisions.
     l.phase = "alive";
@@ -26,7 +26,10 @@ describe("education access and funded progress", () => {
       previousXp: 0,
     });
     const next = advance(l, "year");
-    expect(getDecision(next)?.id).toBe("expanded.work");
+    expect(getDecision(next)?.id).toBe("expanded.university-graduation");
+    expect(getDecision(next)?.requiresManual).toBe(true);
+    const continued = choose(next, "expanded.university-graduation.accept");
+    expect(getDecision(continued)?.id).toBe("expanded.work");
   });
   it("lets a poor talented pupil qualify through free assessment but not poverty alone", () => {
     const l = createExpandedLife({ seed: 1 });

@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import {allocateSwordStyle} from './sword-state';
 import { createExpandedLife } from "./origins";
 import { enrollTraining, quoteTraining } from "./training";
-import { advance, choose, getDecision, finishLife } from "../engine";
+import { advance, choose, getDecision, finishLife, openActivity, setFocus } from "../engine";
 import { isLife, loadGame } from "../storage";
 import { appoint } from "./careers";
+import { enrollUniversity, universityQuote } from "./education";
 import type { ExpandedLife } from "../types";
 const restore = (l: ExpandedLife) => {
   const result = loadGame({
@@ -17,6 +18,69 @@ const restore = (l: ExpandedLife) => {
   return result.data.active as ExpandedLife;
 };
 describe("education full flows and endings", () => {
+  it.each([false, true])("settles consecutive guild jobs once and preserves study funding (scholarship=%s)", (scholarship) => {
+    let life = createExpandedLife({ seed: 1 });
+    delete life.expansion.social;
+    life.phase = "alive";
+    life.age = 20;
+    life.pending = null;
+    life.stats.health = 100;
+    life.stats.knowledge = 50;
+    life.training.magicXp = 80;
+    life.coins = 0;
+    life.expansion.economy.familyFunds = 0;
+    life.expansion.genetics.magicTalent = scholarship;
+    life.expansion.genetics.academicTalent = false;
+    life.expansion.education.assessed = scholarship;
+    life.expansion.education.assessment = scholarship ? 60 : 0;
+    expect(openActivity(life, "guild-jobs")).toBe(life);
+    expect(enrollUniversity(life, { quote: universityQuote(life), borrow: !scholarship })).toBe(true);
+    expect(life.focus).toBe("study");
+    expect(setFocus(life, "work")).toBe(life);
+    expect(appoint(life, "laborer")).toBe(false);
+    life.expansion.education.probation = !scholarship;
+    const finance = structuredClone(life.expansion.finance!.purposes.university);
+    const budget = life.expansion.education.budget;
+    for (let year = 1; year <= 2; year++) {
+      const board = openActivity(life, "guild-jobs") as ExpandedLife;
+      const offer = getDecision(restore(board));
+      expect(offer?.choices[0].description).toMatch(/24 silver.*graduation by one year/);
+      const booked = choose(board, "expanded.guild-jobs.accept") as ExpandedLife;
+      expect(booked.age).toBe(life.age);
+      expect(booked.coins).toBe(life.coins);
+      expect(openActivity(booked, "guild-jobs")).toBe(booked);
+      const invalid = structuredClone(booked);
+      invalid.expansion.education.guildJobYear!++;
+      expect(isLife(invalid)).toBe(false);
+      const worked = advance(restore(booked), "year") as ExpandedLife;
+      expect(worked.age).toBe(20 + year);
+      expect(worked.coins).toBe(year * 6);
+      expect(worked.expansion.economy.lastIncome).toBe(24);
+      expect(worked.expansion.economy.lastExpenses).toBe(18);
+      expect(worked.career).toBe("student");
+      expect(worked.training.magicXp).toBe(80);
+      expect(worked.expansion.education.successfulYears).toBe(0);
+      expect(worked.expansion.education.probation).toBe(!scholarship);
+      expect(worked.expansion.education.budget).toBe(budget);
+      expect(worked.expansion.finance!.purposes.university).toEqual(finance);
+      expect(worked.history.filter((entry) => entry.title === "Guild job completed")).toHaveLength(year);
+      life = choose(worked, "expanded.school-year.study") as ExpandedLife;
+    }
+    for (let year = 1; year <= 4; year++) {
+      life = advance(life, "year") as ExpandedLife;
+      expect(life.expansion.education.successfulYears).toBe(year);
+      expect(life.expansion.economy.lastIncome).toBe(0);
+      expect(life.coins).toBe(12);
+      if (year < 4) life = choose(life, "expanded.school-year.study") as ExpandedLife;
+    }
+    expect(life.age).toBe(26);
+    expect(life.expansion.education.stage).toBe("graduated");
+    const graduation = restore(life);
+    expect(getDecision(graduation)?.localized?.title).toBeTruthy();
+    const acknowledged = choose(graduation, "expanded.university-graduation.accept") as ExpandedLife;
+    expect(acknowledged.pending).toBe("expanded.work");
+    expect(isLife(acknowledged)).toBe(true);
+  });
   it.each(["swordsman", "mage"] as const)(
     "moves poor and comfortable farmers into %s with identical restored futures",
     (role) => {

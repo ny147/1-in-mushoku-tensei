@@ -46,7 +46,7 @@ import { advanceCourtYear, nextCourtDecision } from "./crown-service";
 import { isRuler, closeOffice, advanceGovernanceYear, nextGovernanceDecision } from "./governance";
 import { debtServiceYear, creditDebtServiceYear, closeParentalDebt, parentalResponsibilityDue } from "./parental-debt";
 import { repayDebtsYear } from "./debt-budget";
-import { LIMITS } from "./balance";
+import { LIMITS, STUDENT_GUILD_PAY } from "./balance";
 import { socialChoiceMessage, socialChoiceOutcome } from "../../i18n/social";
 function syncLearning(life: ExpandedLife, magicXp = 0) {
   life.progression = getProgression(life);
@@ -122,6 +122,7 @@ export function finishExpanded(life: ExpandedLife, cause: string) {
   life.pending = null;
   life.expansion.queue = [];
   life.expansion.optionalActivity = null;
+  delete life.expansion.education.guildJobYear;
   if (life.expansion.swords) {
     life.expansion.swords.mentorship = null;
     life.expansion.swords.compatibilityDecision = null;
@@ -259,6 +260,7 @@ export function setFocusExpanded(
   if (
     life.phase !== "alive" || inCustody(life) ||
     !Object.hasOwn(FOCUSES, focus) ||
+    (focus === "work" && life.expansion.education.stage === "university") ||
     life.age < FOCUSES[focus].minAge
   )
     return life;
@@ -278,6 +280,10 @@ export function setFocusExpanded(
 function year(life: ExpandedLife) {
   life.age++;
   Object.assign(life, activateHouseState(life));
+  const education = life.expansion.education;
+  const guildJob = education.guildJobYear === worldYear(life) &&
+    education.stage === "university" && !isRuler(life);
+  delete education.guildJobYear;
   const assignment = serviceAssignment(life);
   const serviceYear = debtServiceYear(life, worldYear(life), assignment);
   life.progress = 0;
@@ -297,19 +303,29 @@ function year(life: ExpandedLife) {
     drain(life);
     return;
   }
-  const focus = FOCUSES[life.focus];
-  for (const [k, v] of Object.entries(focus.effects))
-    life.stats[k as keyof typeof life.stats] = clamp(
-      life.stats[k as keyof typeof life.stats] +
-        v *
-          (k === "knowledge" && v > 0 ? talentMultiplier(life, "academic") : 1),
-    );
-  life.training.magicXp +=
-    (focus.magic ?? 0) * trainingMultiplier(life, "magic");
-  grantSwordXp(life, (focus.sword ?? 0) * trainingMultiplier(life, "sword"));
-  syncLearning(life, (focus.magic ?? 0) * trainingMultiplier(life, "magic"));
+  if (!guildJob) {
+    const focus = FOCUSES[life.focus];
+    for (const [k, v] of Object.entries(focus.effects))
+      life.stats[k as keyof typeof life.stats] = clamp(
+        life.stats[k as keyof typeof life.stats] +
+          v *
+            (k === "knowledge" && v > 0 ? talentMultiplier(life, "academic") : 1),
+      );
+    life.training.magicXp +=
+      (focus.magic ?? 0) * trainingMultiplier(life, "magic");
+    grantSwordXp(life, (focus.sword ?? 0) * trainingMultiplier(life, "sword"));
+    syncLearning(life, (focus.magic ?? 0) * trainingMultiplier(life, "magic"));
+  }
   const attendingFullTime = fullTimeTraining(life);
-  const annualEconomy = applyEconomyYear(life, serviceYear, assignment);
+  const annualEconomy = applyEconomyYear(life, serviceYear, assignment, guildJob);
+  if (guildJob) {
+    entry(life, "guild-job-completed", "Guild job completed",
+      `The guild paid ${STUDENT_GUILD_PAY} silver. Your university studies resume next year.`);
+    life.history.at(-1)!.message = {
+      key: "expanded.education-choice",
+      params: { title: "ทำงานกิลด์เสร็จแล้ว", text: `กิลด์จ่ายค่าจ้าง ${STUDENT_GUILD_PAY} เหรียญเงิน คุณจะกลับไปเรียนในปีหน้า` },
+    };
+  }
   life.stats.health = clamp(
     life.stats.health - 0.8 - (life.age > life.deathAge * 0.7 ? 1.2 : 0),
   );
@@ -323,8 +339,8 @@ function year(life: ExpandedLife) {
   }
   if (!governing) creditMentorStudy(life);
   if (!governing && !attendingFullTime && assignment === null) creditRikarisuWork(life);
-  const attending = life.expansion.education.stage === "university";
-  if (!governing) applyEducationYear(life);
+  const attending = education.stage === "university";
+  if (!governing) applyEducationYear(life, guildJob);
   const priorRole = life.expansion.career.role;
   if (!governing && (assignment === null || assignment === "creditor")) {
     applyCareerYear(life, attendingFullTime || attending, assignment);
@@ -342,8 +358,10 @@ function year(life: ExpandedLife) {
   const due: string[] = applyHistoryYear(life);
   advanceCourtYear(life, assignment);
   advanceGovernanceYear(life);
-  if (attending && life.expansion.education.stage !== "university")
+  if (attending && education.stage !== "university") {
+    if (education.stage === "graduated") due.push("expanded.university-graduation");
     due.push("expanded.work");
+  }
   if (
     priorRole !== "child" &&
     life.expansion.career.role === "child" &&

@@ -131,6 +131,7 @@ export const HAZARDS = {
   travel: 0.004,
 };
 export const DEMON_CONTINENT_FARE = 120;
+export const STUDENT_GUILD_PAY = 24;
 export const EXPANDED_EVENT_IDS = [
   'parental-debt', 'debt-service-exit',
   'asura-oath', 'asura-household', 'asura-result', 'asura-defeat', 'succession-withdrawal',
@@ -149,6 +150,8 @@ export const EXPANDED_EVENT_IDS = [
   "opportunity",
   "assessment",
   "university",
+  "guild-jobs",
+  "university-graduation",
   "school-year",
   "career",
   "instruction",

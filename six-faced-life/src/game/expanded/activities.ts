@@ -20,6 +20,7 @@ import { canAssessObservedSign } from "./genetics";
 import { roadAvailable } from "./long-road-home";
 import { mentorAvailable } from "./beastfolk-mentor";
 import { rikarisuPassageAvailable } from "./rikarisu-passage";
+import { canBookGuildJob } from "./education";
 
 export const ACTIVITIES = [
   "discovery",
@@ -39,6 +40,7 @@ export const ACTIVITIES = [
   "sword-mentor",
   "assessment",
   "university",
+  "guild-jobs",
   "travel",
   "courtship",
   "challenge",
@@ -62,6 +64,7 @@ const minimumAge: Record<Activity, number> = {
   "sword-mentor": 8,
   assessment: 8,
   university: 15,
+  "guild-jobs": 15,
   travel: 18,
   courtship: 18,
   challenge: 18,
@@ -80,6 +83,7 @@ export function activityOpening(life: ExpandedLife, key: Activity) {
   if (key === "long-road-home" && !roadAvailable(life)) return {kind:"irrelevant"} as const;
   if (key === "beastfolk-mentor" && !mentorAvailable(life)) return { kind: "irrelevant" } as const;
   if (key === "rikarisu-passage" && !rikarisuPassageAvailable(life)) return { kind: "irrelevant" } as const;
+  if (key === "guild-jobs" && !canBookGuildJob(life)) return { kind: "irrelevant" } as const;
   if (key === "hitogami-dream" && !dreamAvailable(life)) return { kind: "irrelevant" } as const;
   if (key === "orsted-ledger" && !ledgerAvailable(life)) return { kind: "irrelevant" } as const;
   if (key === "house-petition" && !canPetitionHouse(life)) return {kind: "irrelevant"} as const;
