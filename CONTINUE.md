@@ -1,6 +1,53 @@
+# PR #49 conflict resolution — 2026-11-30
+
+Merged `origin/main` at `f14c8b1` into `codex/golden-hour-chronicle`.
+The merge preserves the theme and Ranoa admission checkpoint entries below.
+All 811 tests passed with two workers. The production build passed with the
+existing chunk-size warning. Isolated Chrome on port 5188 verified the opening
+art, themed chronicle, keyboard admission shortcut, and pending decision after
+reload at 1440 px in English and 390 px in Thai.
+
+# Birth, endings, and Past Lives — 2026-11-29
+
+On `codex/golden-hour-chronicle`, the birth record adds wheat parchment and an
+ochre frame around the countryside panorama. The ending and archive preview
+reuse the opening’s sunset illustration. Past Lives uses sepia ledger entries
+and an illustrated empty state. The help guide uses the same paper and ink.
+This continues the theme work in [PR #49](https://github.com/ny147/1-in-mushoku-tensei/pull/49).
+
+Isolated Chrome on port 5188 verified English at 1440 px and Thai at 390 px
+and 320 px. Birth-to-chronicle, the help guide, empty and mixed-language
+archives, the live ending, and archived reload and keyboard return all passed.
+The narrow check included a long character name. All 806 tests passed with
+two workers. The production build passed with the existing chunk-size warning.
+
 # Ranoa admission shortcut — 2026-11-29
 
 The Beastfolk recommendation and Rikarisu fare-credit results link directly to the existing University admission decision when the activity is available. Opening it pauses playback. Enrollment and payment remain separate decisions. Both reward narratives explain which costs are covered.
+
+# Golden-hour chronicle — 2026-11-28
+
+On `codex/golden-hour-chronicle`, the new-life screen opens on an original
+illustration of a traveler in Asura's wheat fields. The shared navigation,
+paper surfaces and decision controls draw their colors from the sunset.
+
+Isolated Chrome on port 5187 verified the English desktop at 1440 px and
+Thai phone at 390 px through setup, the birth record, a pending choice after
+reload and keyboard selection. Both fit horizontally and reported no
+page or console errors. All 806 tests passed with two workers. The production
+build passed with the existing chunk-size warning.
+
+The follow-up extends the cover to the chronicle masthead, character passport and
+illustrated world atlas. Chrome verified all three routes at 1440 px in English
+and 390 px in Thai, all six region illustrations, keyboard navigation, choice
+selection after reload, horizontal fit and map proportions. The full suite
+again passed all 806 tests and the production build passed with the same warning.
+
+Checkpoint at 20:56 Bangkok on November 28. The five-hour window had 7%
+remaining (resets November 29 at 00:57) and the weekly window had 85%
+remaining (resets December 5 at 19:57). The opening commit is `ea488ca`;
+the in-game changes accompany this checkpoint on the same branch. The next
+step is manual review and merge of [PR #49](https://github.com/ny147/1-in-mushoku-tensei/pull/49).
 
 # Passage from Rikarisu — 2026-11-28
 
