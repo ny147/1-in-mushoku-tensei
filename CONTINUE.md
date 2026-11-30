@@ -1,3 +1,16 @@
+# Spouse sprites in the chronicle — 2026-11-30
+
+`codex/family-sprite-gender` gives adult and elder spouses distinct
+feminine-presenting idle sprites for all six races. The chronicle selects the
+art using the spouse's recorded race and age. Existing marriage records use the
+new sprites on load. The simulation continues to store the same family facts.
+
+All 821 tests in 98 files passed with two workers. The production build passed
+with Vite's existing chunk-size warning. Isolated Chrome on port 5191 verified
+the adult spouse at 1440px in English and the elder spouse at 390px in Thai.
+Both checked the localized caption, keyboard motion toggle, save reload,
+horizontal fit, and zero browser errors.
+
 # World atlas redraw — 2026-11-30
 
 `codex/world-atlas` shares one original SVG across the World atlas and chronicle

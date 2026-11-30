@@ -10,7 +10,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { PixelLifeScene } from "./PixelLifeScene";
 import { expandedSceneLife, expandedFamilySceneLife } from "./fixtures";
 import { resolveScene, sampleSceneFacts } from "./model";
-import { REGIONS } from "../../game/world";
+import { RACES, REGIONS } from "../../game/world";
 let images: {
   src: string;
   onload: (() => void) | null;
@@ -70,6 +70,44 @@ it.each(Object.keys(REGIONS) as (keyof typeof REGIONS)[])(
     ).toContain("/bodies/beastfolk-adult.png");
   },
 );
+it.each([
+  { race: "human", spouseAge: 25, row: 0 },
+  { race: "human", spouseAge: 70, row: 6 },
+  { race: "beastfolk", spouseAge: 25, row: 2 },
+  { race: "superd", spouseAge: 425, row: 11 },
+] as const)(
+  "uses the partner sprite for a $spouseAge-year-old $race spouse",
+  ({ race, spouseAge, row }) => {
+    const life = expandedFamilySceneLife();
+    const spouse = life.expansion.family.people.find(
+      (person) => person.role === "spouse",
+    )!;
+    life.race = spouse.race = race;
+    life.age = spouseAge;
+    spouse.born = life.expansion.birthYear;
+    const p = props();
+    p.presentation.model = resolveScene(sampleSceneFacts(life));
+    const { container } = render(<PixelLifeScene {...p} />);
+    act(() => images.forEach((image) => image.onload?.()));
+
+    const stage = spouseAge < RACES[race].lifespan * 0.7 ? "adult" : "elder";
+    const protagonist = container.querySelector<HTMLElement>(
+      ".pixel-protagonist .pixel-hero",
+    );
+    const partner = container.querySelector<HTMLElement>(
+      `[data-companion-id="${spouse.id}"] .pixel-hero`,
+    );
+    expect(protagonist?.style.backgroundImage).toContain(
+      `/bodies/${race}-${stage}.png`,
+    );
+    expect(partner?.style.backgroundImage).toContain(
+      "/companions/partners.png",
+    );
+    expect(partner?.style.backgroundPositionY).toBe(`${-row * 128}px`);
+    expect(partner?.style.animationTimingFunction).toBe("steps(4)");
+  },
+);
+
 it("renders present family with their own age sprites and removes them immediately when away", () => {
   const life = expandedFamilySceneLife();
   const p = props();
@@ -116,7 +154,7 @@ it("renders present family with their own age sprites and removes them immediate
   expect(screen.queryByText(/Together here/)).toBeNull();
   expect(container.querySelector(".pixel-companion")).toBeNull();
 });
-it("keeps family motion stopped with the scene and preserves fallback on family art failure", () => {
+it("keeps family motion stopped with the scene", () => {
   const p = props();
   p.presentation.model = resolveScene(
     sampleSceneFacts(expandedFamilySceneLife()),
@@ -124,32 +162,33 @@ it("keeps family motion stopped with the scene and preserves fallback on family 
   p.presentation.characterMotion = false;
   const { container } = render(<PixelLifeScene {...p} />);
   act(() => images.forEach((i) => i.onload?.()));
-  const layers = [
-    ...container.querySelectorAll<HTMLElement>(".pixel-companion .pixel-layer"),
-  ];
-  expect(layers).toHaveLength(4);
-  expect(layers.every((layer) => layer.style.animationName === "none")).toBe(
-    true,
-  );
+  const companions = container.querySelectorAll(".pixel-companion");
+  expect(companions).toHaveLength(2);
+  for (const companion of companions) {
+    const layers = companion.querySelectorAll<HTMLElement>(".pixel-layer");
+    expect(layers.length).toBeGreaterThan(0);
+    for (const layer of layers) expect(layer.style.animationName).toBe("none");
+  }
 });
-it("uses the painted fallback when a family-specific asset fails", () => {
-  const p = props();
-  p.presentation.model = resolveScene(
-    sampleSceneFacts(expandedFamilySceneLife()),
-  );
-  const { container } = render(<PixelLifeScene {...p} />);
-  act(() => {
-    images
-      .filter((i) => !i.src.includes("infant"))
-      .forEach((i) => i.onload?.());
-    images
-      .filter((i) => i.src.includes("infant"))
-      .forEach((i) => i.onerror?.());
-  });
-  expect(container.querySelector('[data-scene-ready="false"]')).toBeTruthy();
-  expect(container.querySelector(".landscape")).toBeTruthy();
-  expect(container.querySelector(".pixel-companion")).toBeNull();
-});
+it.each(["infant", "/companions/partners.png"])(
+  "uses the painted fallback when the %s asset fails",
+  (asset) => {
+    const p = props();
+    p.presentation.model = resolveScene(
+      sampleSceneFacts(expandedFamilySceneLife()),
+    );
+    const { container } = render(<PixelLifeScene {...p} />);
+    act(() => {
+      for (const image of images) {
+        if (image.src.includes(asset)) image.onerror?.();
+        else image.onload?.();
+      }
+    });
+    expect(container.querySelector('[data-scene-ready="false"]')).toBeTruthy();
+    expect(container.querySelector(".landscape")).toBeTruthy();
+    expect(container.querySelector(".pixel-companion")).toBeNull();
+  },
+);
 it("uses a complete fallback until all current layers load, and keeps controls accessible", () => {
   const p = props();
   const { container } = render(<PixelLifeScene {...p} />);

@@ -100,6 +100,12 @@ const r=await tools.image_gen__imagegen({transparent_background:true,referenced_
 
 ```
 
+## Partner artwork, 2026-11-30
+
+Generated with the built-in ImageGen tool using a transparent background.
+
+> Create one game sprite atlas with genuine transparent background. Exactly six equal columns and two equal rows, 12 separated full-body figures, in an evenly spaced 6x2 layout. Each cell has exactly one single standing woman in three-quarter view facing toward the right. The columns left to right are (1) human, brown hair and ordinary ears, moss green long dress and simple light blouse; (2) elf, blonde hair and pointed ears, muted tan-green dress; (3) beastfolk, tawny brown hair, visible cat ears and slender tail, chestnut and cream dress; (4) Migurd-inspired original blue-haired woman with a braid and ordinary ears, muted blue and cream dress; (5) short sturdy dwarf woman with dark russet hair and rust apron dress, ordinary ears; (6) Superd-inspired original green-haired woman with a visible small garnet forehead gem, olive and cream dress. Top row adults, bottom row elderly versions of those same characters in the same column, subtly older silhouettes, elders with the same distinctive ancestry features and lighter more desaturated or streaked hair. Each a modestly dressed medieval civilian with boots, in relaxed idle pose and with arms down. Original cozy medieval fantasy RPG pixel art. Match an actual 32x48 pixel sprite aesthetic per figure, chunky and crisp square pixels, subtly detailed clusters, natural muted colors, warm dark outlines, restrained 16-bit shading, slightly long adult proportions, clear faces with no facial hair. Full body including feet. Equal spacing, center each figure in its own cell, clear transparent margin between figures. Two perfectly regular rows. No ground, backdrop, shadow, glow, floating pixels, lettering, labels, grid lines, or border. Landscape canvas.
+
 ## Authoring batch 14
 
 ```javascript

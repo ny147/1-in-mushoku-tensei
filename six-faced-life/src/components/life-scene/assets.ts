@@ -1,4 +1,5 @@
 import manifest from "./assets.json";
+import type { RaceId } from "../../game/types";
 import type {
   AssetRecord,
   ClipId,
@@ -26,20 +27,40 @@ export const CLIPS: readonly ClipId[] = [
   "prepare",
 ];
 const assets: Readonly<Record<string, AssetRecord>> = manifest.assets;
+
+// The atlas packs adult rows first, followed by elder rows in the same order.
+const partnerRaceRow: Record<RaceId, number> = {
+  human: 0,
+  elf: 1,
+  beastfolk: 2,
+  migurd: 3,
+  dwarf: 4,
+  superd: 5,
+};
+
 export function getCompanionLayers(
   person: SceneCompanion,
 ): readonly SceneLayer[] {
-  return [
-    `bodies/${person.race}-${person.stage}`,
-    `outfits/${person.stage}-${person.outfit}`,
-  ].map((id, z) => {
+  const partner =
+    person.role === "spouse" &&
+    (person.stage === "adult" || person.stage === "elder");
+  const ids = partner
+    ? ["companions/partners"]
+    : [
+        `bodies/${person.race}-${person.stage}`,
+        `outfits/${person.stage}-${person.outfit}`,
+      ];
+  const row = partner
+    ? partnerRaceRow[person.race] + (person.stage === "elder" ? 6 : 0)
+    : 0;
+  return ids.map((id, z) => {
     const asset = assets[id];
     if (!asset) throw new Error(`Missing pixel scene asset: ${id}`);
     return {
       id,
       asset,
       anchor: "hero",
-      row: 0,
+      row,
       frames: 4,
       durationMs: 1000,
       z,
