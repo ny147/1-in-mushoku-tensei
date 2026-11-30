@@ -42,10 +42,11 @@ export interface ChoiceResult {
   title: string;
   text: string;
   shortText?: string;
+  opensAdmission?: boolean;
   changes: string[];
 }
 
-export function describeChoice(before: Life, after: Life): ChoiceResult {
+export function describeChoice(before: Life, after: Life, choiceId?: string): ChoiceResult {
   const entry = [...after.history]
     .reverse()
     .find((item) => item.kind === "choice" || item.kind === "memory");
@@ -53,6 +54,7 @@ export function describeChoice(before: Life, after: Life): ChoiceResult {
   const localized = entry ? entryText(entry, language) : null;
   return {
     lifeId: after.id,
+    opensAdmission: choiceId === "expanded.beastfolk-mentor.letter" || choiceId === "expanded.rikarisu-passage.fare",
     title: localized?.title ?? translate(language, "Your choice"),
     text:
       localized?.text ??
@@ -63,7 +65,7 @@ export function describeChoice(before: Life, after: Life): ChoiceResult {
   };
 }
 
-export function ChoiceOutcome({ result }: { result: ChoiceResult }) {
+export function ChoiceOutcome({ result, onOpenAdmission }: { result: ChoiceResult; onOpenAdmission?: () => void }) {
   const { t, language } = useI18n();
   const mode = useChoiceReadingMode();
   const full = t(result.text);
@@ -81,6 +83,11 @@ export function ChoiceOutcome({ result }: { result: ChoiceResult }) {
             <li key={change}>{t(change)}</li>
           ))}
         </ul>
+      )}
+      {result.opensAdmission && onOpenAdmission && (
+        <button type="button" className="button secondary" onClick={onOpenAdmission}>
+          {language === "th" ? "เปิดเมนูสมัครมหาวิทยาลัย" : "Open University Admission"}
+        </button>
       )}
       <p className="outcome-note">
         {t("The next event appears as time passes. If paused, press Play above.")}

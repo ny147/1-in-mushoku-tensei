@@ -52,7 +52,7 @@ import { shortDecisionText } from "../i18n/short-decision-text";
 import { ChoiceReadingControl, useChoiceReadingMode, ChoiceOutcome, type ChoiceResult } from "./ChoiceOutcome";
 import { Landscape } from "./Landscape";
 import { OptionalActivities } from "./OptionalActivities";
-import type { Activity } from "../game/expanded/activities";
+import { activityAvailable, type Activity } from "../game/expanded/activities";
 
 const statMeta: {
   id: Stat;
@@ -326,11 +326,13 @@ export function DecisionPanel({
   life,
   onChoose,
   outcome,
+  onActivity,
   decisionGuidance = "Time will stay paused after you choose.",
 }: {
   life: Life;
   onChoose: (id: string) => void;
   outcome?: ChoiceResult | null;
+  onActivity?: (key: Activity) => void;
   decisionGuidance?: string;
 }) {
   const { t, language } = useI18n();
@@ -416,7 +418,10 @@ export function DecisionPanel({
             })}
           </div>
         </section>
-      ) : outcome && <ChoiceOutcome result={outcome} />}
+      ) : outcome && <ChoiceOutcome result={outcome}
+        onOpenAdmission={outcome.opensAdmission && onActivity && life.ruleset === "expanded-1" && activityAvailable(life, "university")
+          ? () => onActivity("university") : undefined}
+      />}
     </>
   );
 }
@@ -668,6 +673,7 @@ export function LifeView({
           life={life}
           onChoose={onChoose}
           outcome={outcome}
+          onActivity={onActivity}
           decisionGuidance={decisionGuidance}
         />
         <FocusPicker life={life} onFocus={onFocus} />

@@ -368,7 +368,7 @@ export default function App() {
     if (!current) return;
     const next = choose(current, id);
     if (next === current) return;
-    const result = describeChoice(current, next);
+    const result = describeChoice(current, next, id);
     setOutcome(result);
     setAnnouncement(
       `${result.title} ${result.text} ${result.changes.join(". ")}`,
