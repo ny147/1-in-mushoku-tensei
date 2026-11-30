@@ -1,3 +1,17 @@
+# University guild jobs and graduation — 2026-11-30
+
+`codex/university-guild-jobs` adds a manual **Guild jobs** activity for enrolled
+students. Each safe job pays 24 silver when the next year advances. The student
+pays regular living costs, keeps university funding reserved, and gains no study
+credit or probation for that year. Students can book jobs in consecutive years.
+Four credited study years lead to a diploma ceremony before the work decision.
+Older active students with Earn a living selected resume with Read & learn.
+
+All 824 tests in 98 files passed with two workers. The production build passed
+with Vite’s existing chunk-size warning. Isolated Chromium on port 5192 verified
+keyboard use, booking and graduation across reloads, the paid year, and layout
+fit without console errors at 1440 px in English and 390 px in Thai.
+
 # Repository cleanup — 2026-11-30
 
 `codex/repo-cleanup` removes the retired Cloudflare plan and design and two

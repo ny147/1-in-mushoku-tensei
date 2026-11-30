@@ -6,6 +6,7 @@ import {
   type Activity,
 } from "../game/expanded/activities";
 import { rikarisuPassageTitle } from "../game/expanded/rikarisu-passage";
+import { STUDENT_GUILD_PAY } from "../game/expanded/balance";
 import { useI18n } from "../i18n/context";
 const names: Record<Activity, readonly [string, string]> = {
   discovery: ["Ask about an unusual training sign", "ถามครูเรื่องสัญญาณผิดปกติระหว่างฝึก"],
@@ -25,6 +26,7 @@ const names: Record<Activity, readonly [string, string]> = {
   "sword-mentor": ["Seek a sword mentor", "หาอาจารย์ดาบ"],
   assessment: ["Talent assessment", "ประเมินความสามารถ"],
   university: ["University admission", "สมัครมหาวิทยาลัย"],
+  "guild-jobs": ["Guild jobs", "งานพิเศษของกิลด์"],
   travel: ["Plan a move", "วางแผนย้ายถิ่น"],
   courtship: ["Meet someone", "ทำความรู้จักใครสักคน"],
   challenge: ["Legendary challenges", "ท้าชิงเจ็ดมหาอำนาจ"],
@@ -63,6 +65,9 @@ export function OptionalActivities({
   return (
     <details className="optional-activities">
       <summary>{t("Optional activities")}</summary>
+      {life.expansion.education.guildJobYear !== undefined && !block && <p>{language === "th"
+        ? `รับงานกิลด์สำหรับปีถัดไปแล้ว ได้ ${STUDENT_GUILD_PAY} เหรียญเงิน และเลื่อนการเรียนจบออกไปหนึ่งปี`
+        : `Guild job booked for next year. Earn ${STUDENT_GUILD_PAY} silver and delay graduation by one year.`}</p>}
       {block === "custody" && <p>{language === "th"
         ? `ระหว่างถูกคุมขัง กิจกรรมจะเปิดอีกครั้งเมื่อสิ้นรอบปี K${life.expansion.succession!.restrictions.custody!.releaseYear}`
         : `Activities resume after your release at the end of K${life.expansion.succession!.restrictions.custody!.releaseYear}.`}</p>}

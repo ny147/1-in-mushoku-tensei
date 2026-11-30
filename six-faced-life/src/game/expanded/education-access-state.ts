@@ -35,8 +35,10 @@ export function ensureEducationAccess(l: ExpandedLife) {
   return { training: l.expansion.training, finance: l.expansion.finance };
 }
 export function migrateEducationAccess(l: ExpandedLife): ExpandedLife {
-  if (l.expansion.training && l.expansion.finance) return l;
+  const needsStudyFocus = l.expansion.education.stage === "university" && l.focus === "work";
+  if (l.expansion.training && l.expansion.finance && !needsStudyFocus) return l;
   const next = structuredClone(l);
+  if (needsStudyFocus) next.focus = "study";
   ensureEducationAccess(next);
   return next;
 }

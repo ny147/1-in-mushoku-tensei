@@ -292,7 +292,8 @@ export function FocusPicker({
           aria-label={t("Choose this year's focus")}
         >
           {Object.entries(FOCUSES)
-            .filter(([, f]) => life.age >= f.minAge)
+            .filter(([id, f]) => life.age >= f.minAge &&
+              (id !== "work" || life.ruleset !== "expanded-1" || life.expansion.education.stage !== "university"))
             .map(([id, focus]) => {
               const OptionIcon = focusIcons[id as Focus];
               return (

@@ -132,6 +132,7 @@ export function isLife(v: unknown): v is Life {
           "sword-abandon",
           "assessment",
           "university",
+          "guild-jobs",
           "travel",
           "courtship",
           "challenge",

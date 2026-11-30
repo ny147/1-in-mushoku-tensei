@@ -3,7 +3,7 @@ import { ordinaryEntry } from "./career-access";
 import type { EducationYear } from "./education-finance";
 import type { ExpandedLife } from "../types";
 import { inCustody } from "./succession-restrictions";
-import { HAZARDS } from "./balance";
+import { HAZARDS, STUDENT_GUILD_PAY } from "./balance";
 import { worldYear, fact } from "./facts";
 import { clamp, draw } from "./random";
 import { annualIncomeExpanded } from "./careers";
@@ -20,7 +20,7 @@ export interface Risk {
 export interface EconomyYear extends EducationYear {
   additionalShelterCosts: number;
 }
-export function applyEconomyYear(life: ExpandedLife, service: DebtServiceYear = debtServiceYear(life, worldYear(life)), assignment: ServiceAssignment = serviceAssignment(life)): EconomyYear {
+export function applyEconomyYear(life: ExpandedLife, service: DebtServiceYear = debtServiceYear(life, worldYear(life)), assignment: ServiceAssignment = serviceAssignment(life), guildJob = false): EconomyYear {
   const x = life.expansion,
     e = x.economy,
     year = worldYear(life);
@@ -54,22 +54,23 @@ export function applyEconomyYear(life: ExpandedLife, service: DebtServiceYear = 
     return {worldYear: year, creditorService:false, additionalShelterCosts:0, earnedIncome:0,
       necessaryEducationCosts:0, dependantCosts, universityAttendance:false, unmetNeeds:e.lastExpenses < dependantCosts};
   }
-  const income = annualIncomeExpanded(life, service.eligible, assignment);
+  const income = guildJob ? STUDENT_GUILD_PAY : annualIncomeExpanded(life, service.eligible, assignment);
   const householdDeduction = applyHouseholdDebtYear(life);
   const additionalShelterCosts = housingSurcharge(life, year);
   const attending = x.education.stage === "university" && !isRuler(life);
-  const tuition = attending && !x.education.scholarship ? 40 : 0;
+  const studying = attending && !guildJob;
+  const tuition = studying && !x.education.scholarship ? 40 : 0;
   const extras =
-    children * 4 + spouses * 6 + (life.focus === "explore" ? 4 : 0) + tuition;
+    children * 4 + spouses * 6 + (!guildJob && life.focus === "explore" ? 4 : 0) + tuition;
   let resources =
     (life.age < 15 ? e.support - householdDeduction : life.coins + income) +
     (year <= e.aidUntil ? 12 : 0);
   if (service.eligible) resources += service.support;
   // Scholarships pay actual necessities, never deposit an allowance in the purse.
-  if (attending && x.education.scholarship)
+  if (studying && x.education.scholarship)
     resources += 18;
   let prepaidTuition = 0;
-  if (attending && !x.education.scholarship) {
+  if (studying && !x.education.scholarship) {
     let grant = Math.min(58, x.education.budget);
     if (
       x.finance?.purposes.university &&
@@ -152,7 +153,7 @@ export function survivalRisks(life: ExpandedLife, assignment: ServiceAssignment 
         (life.stats.health < 35 ? 2 : 1) *
         (life.focus === "rest" ? 0.7 : 1),
     },
-    { cause: "unsafe-work", chance: e.unsafeWork && !inCustody(life) && !isRuler(life) &&
+    { cause: "unsafe-work", chance: e.unsafeWork && life.expansion.education.stage !== "university" && !inCustody(life) && !isRuler(life) &&
         (assignment === null || assignment === "creditor") ? HAZARDS.unsafe : 0 },
     {
       cause: "violence",

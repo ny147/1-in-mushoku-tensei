@@ -85,6 +85,27 @@ function politicalFixture(id: string) {
 describe("expanded bilingual catalogue", () => {
   it("provides original Thai titles, bodies, options and outcomes for every registered event", () => {
     for (const id of EXPANDED_EVENT_IDS) {
+      if (id === "guild-jobs" || id === "university-graduation") {
+        const student = createExpandedLife({ seed: 2 });
+        delete student.expansion.social;
+        student.phase = "alive";
+        student.age = 20;
+        student.pending = null;
+        student.expansion.education.stage = id === "guild-jobs" ? "university" : "graduated";
+        const life = id === "guild-jobs" ? openActivity(student, id) : student;
+        if (id === "university-graduation") life.pending = `expanded.${id}`;
+        const decision = getDecision(life);
+        expect(decision?.id).toBe(`expanded.${id}`);
+        const thai = expandedDecisionText(decision!, "th");
+        expect(thai.title).toMatch(/[ก-๙]/);
+        expect(thai.text).toMatch(/[ก-๙]/);
+        for (const choice of thai.choices) {
+          expect(choice.label).toMatch(/[ก-๙]/);
+          expect(choice.description).toMatch(/[ก-๙]/);
+          expect(choice.outcome).toMatch(/[ก-๙]/);
+        }
+        continue;
+      }
       if (id === "orsted-ledger" || id === "hitogami-dream" || id === "long-road-home" ||
           id === "beastfolk-mentor" || id === "rikarisu-passage") {
         const member = createExpandedLife({seed: 2});

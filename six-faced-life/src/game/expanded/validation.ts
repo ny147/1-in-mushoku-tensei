@@ -175,7 +175,10 @@ export function validateExpansion(
     !int(v.education.research, 0, 64) ||
     !n(v.education.previousKnowledge, 0, 100) ||
     !n(v.education.previousXp) ||
-    !n(v.education.budget, 0, 232)
+    !n(v.education.budget, 0, 232) ||
+    (v.education.guildJobYear !== undefined &&
+      (phase !== "alive" || v.education.stage !== "university" ||
+        v.education.guildJobYear !== year + 1))
   )
     return false;
   if (
@@ -372,6 +375,7 @@ export function validateExpansion(
     v.queue.includes("expanded.long-road-home") ||
     v.queue.includes("expanded.beastfolk-mentor") ||
     v.queue.includes("expanded.rikarisu-passage") ||
+    v.queue.includes("expanded.guild-jobs") ||
     v.queue.includes("expanded.hitogami-dream") ||
     v.queue.includes("expanded.orsted-ledger") ||
     new Set(v.queue).size !== v.queue.length ||

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createExpandedLife } from "./origins";
+import { enrollUniversity } from "./education";
 import { isLife, loadGame, SAVE_KEY } from "../storage";
 
 describe("education access save compatibility", () => {
@@ -31,6 +32,28 @@ describe("education access save compatibility", () => {
     expect(active.expansion.training?.active).toBe(null);
     expect(active.expansion.finance?.purposes).toEqual({});
     expect(storage.getItem()).toBe(raw);
+  });
+  it("replaces an enrolled student's old work focus while preserving a pending choice", () => {
+    const l = createExpandedLife({ seed: 1 });
+    delete l.expansion.social;
+    l.phase = "alive";
+    l.age = 20;
+    l.stats.knowledge = 50;
+    l.training.magicXp = 80;
+    l.expansion.genetics.magicTalent = true;
+    l.expansion.education.assessed = true;
+    l.expansion.education.assessment = 60;
+    expect(enrollUniversity(l)).toBe(true);
+    l.pending = "expanded.school-year";
+    l.focus = "work";
+    expect(isLife(l)).toBe(true);
+    const raw = JSON.stringify({ version: 1, active: l, archive: [] });
+    const result = loadGame({
+      getItem: () => raw,
+      setItem: () => { throw Error("must not write"); },
+    });
+    expect(result.error).toBe(null);
+    expect(result.data.active).toMatchObject({ focus: "study", pending: l.pending, rng: l.rng });
   });
   it.each([
     null,

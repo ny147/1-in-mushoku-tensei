@@ -153,6 +153,12 @@ eligible existing prospect. The marriage uses the ordinary family records.
   successful study years remain. New controls are manual in Watch mode and save
   immediately. Existing active expanded lives migrate with no course/debt; old
   completed snapshots and frozen legacy lives remain intact.
+- University students can open **Guild jobs** to book one safe job for the next
+  year, including in consecutive years. It pays 24 silver when the year advances.
+  Normal living costs apply, tuition is waived, and prepaid funds and scholarship
+  support are reserved for study years. Guild-job years add no study credit or
+  academic probation. Four successful study years trigger a graduation ceremony
+  before the ordinary work decision.
 
 - Expanded lives have an Optional activities menu below yearly focus from age eight. Players can browse careers and seek education/instruction, plan travel, meet people, or open legendary challenges when age/era permits. Opening an activity pauses time, persists the decision and stays manual in Watch mode. It cannot replace another pending decision. Career qualifications and fees remain real; ordinary entry is guaranteed when qualified, and prestige retains yearly vacancies. Seven Great Powers challenges are initiated voluntarily, with a safe decline option, rather than appearing randomly.
 

@@ -15,6 +15,7 @@ import { getProgression } from "../progression";
 import { syncCareerNode } from './career-paths';
 import { earnedRikarisuFare } from "./rikarisu-passage";
 import { DEMON_CONTINENT_FARE } from "./balance";
+import { isRuler } from "./governance";
 export interface Requirement {
   id: string;
   current: number;
@@ -28,6 +29,16 @@ export const requirement = (
 ): Requirement => ({ id, current, required, met: current >= required });
 export const UNIVERSITY_KNOWLEDGE = 40;
 export const SCHOLARSHIP_SCORE = 60;
+
+export function canBookGuildJob(life: ExpandedLife) {
+  const { education } = life.expansion;
+  return life.phase === "alive" && education.stage === "university" &&
+    education.guildJobYear === undefined && !inCustody(life) && !isRuler(life);
+}
+
+export function bookGuildJob(life: ExpandedLife) {
+  if (canBookGuildJob(life)) life.expansion.education.guildJobYear = worldYear(life) + 1;
+}
 
 export function talentAssessmentScore(life: ExpandedLife) {
   const g = life.expansion.genetics;
@@ -144,11 +155,12 @@ export function enrollUniversity(
   x.career.role = "student";
   syncCareerNode(life);
   life.career = "student";
+  if (life.focus !== "magic") life.focus = "study";
   life.progression = getProgression(life);
   fact(life, "education", scholarship ? "scholarship" : "enrolled");
   return true;
 }
-export function applyEducationYear(life: ExpandedLife) {
+export function applyEducationYear(life: ExpandedLife, guildJob = false) {
   const e = life.expansion.education;
   if (e.stage !== "university" || inCustody(life)) return;
   const successful =
@@ -160,6 +172,7 @@ export function applyEducationYear(life: ExpandedLife) {
         e.previousKnowledge >= 97));
   e.previousXp = life.training.magicXp;
   e.previousKnowledge = life.stats.knowledge;
+  if (guildJob) return;
   if (successful) {
     e.successfulYears++;
     e.probation = false;
