@@ -283,3 +283,7 @@ available year there with Earn a living as your focus. Then choose up to 48
 silver or have the outfitter cover the full fare to Ranoa. The fare applies
 when you enroll through University admission from the settlement. Admission,
 tuition and living costs follow the usual funding rules.
+
+Both the outfitter’s fare-credit result and the forest mentor’s recommendation
+offer **Open University Admission** when the activity is available. Opening the
+decision pauses playback. Costs and funding apply only when the player enrolls.

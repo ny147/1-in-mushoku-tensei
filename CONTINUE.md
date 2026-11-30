@@ -1,3 +1,12 @@
+# PR #49 conflict resolution — 2026-11-30
+
+Merged `origin/main` at `f14c8b1` into `codex/golden-hour-chronicle`.
+The merge preserves the theme and Ranoa admission checkpoint entries below.
+All 811 tests passed with two workers. The production build passed with the
+existing chunk-size warning. Isolated Chrome on port 5188 verified the opening
+art, themed chronicle, keyboard admission shortcut, and pending decision after
+reload at 1440 px in English and 390 px in Thai.
+
 # Birth, endings, and Past Lives — 2026-11-29
 
 On `codex/golden-hour-chronicle`, the birth record adds wheat parchment and an
@@ -11,6 +20,10 @@ and 320 px. Birth-to-chronicle, the help guide, empty and mixed-language
 archives, the live ending, and archived reload and keyboard return all passed.
 The narrow check included a long character name. All 806 tests passed with
 two workers. The production build passed with the existing chunk-size warning.
+
+# Ranoa admission shortcut — 2026-11-29
+
+The Beastfolk recommendation and Rikarisu fare-credit results link directly to the existing University admission decision when the activity is available. Opening it pauses playback. Enrollment and payment remain separate decisions. Both reward narratives explain which costs are covered.
 
 # Golden-hour chronicle — 2026-11-28
 
