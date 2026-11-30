@@ -1,6 +1,6 @@
 # Six-Faced Life Implementation Plan
 
-Status: completed. The original checkboxes below are retained as the planning record; see the [implementation ledger](2026-10-23-six-faced-life-progress.md) for completion and verification, the [expansion plan](2026-10-24-story-progression.md) for subsequent work, and [CONTINUE.md](../../../CONTINUE.md) for current state. Do not restart this plan from unchecked boxes.
+Status: completed. The original checkboxes document the plan. The [archived implementation ledger](https://github.com/ny147/1-in-mushoku-tensei/blob/5fcb7be5a469133fde5952a4a8af719b70d2e92d/docs/superpowers/plans/2026-10-23-six-faced-life-progress.md) records completion and verification. The [expansion plan](2026-10-24-story-progression.md) covers subsequent work, and [CONTINUE.md](../../../CONTINUE.md) records the current checkpoint.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox syntax for tracking.
 
