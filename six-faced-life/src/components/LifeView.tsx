@@ -709,11 +709,7 @@ export function LifeView({
             <h2>{t("Your corner of the world")}</h2>
             <Compass size={16} />
           </div>
-          <WorldMap selected={life.region} compact />
-          <p>
-            <MapPin size={13} />
-            {t(REGIONS[life.region].name)}
-          </p>
+          <WorldMap selected={life.region} mode="compact" />
         </section>
         <div className="rail-quote">
           <Leaf size={20} strokeWidth={1.2} />

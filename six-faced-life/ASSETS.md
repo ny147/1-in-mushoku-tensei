@@ -1,5 +1,13 @@
 # Asset record
 
+## World atlas — 2026-11-30
+
+[`public/assets/world-atlas.svg`](public/assets/world-atlas.svg) is original
+vector artwork drawn using the user-supplied Mushoku Tensei world map as the
+geographic reference for major landmasses, islands, and sea passages. The World
+atlas and chronicle mini-map share the file. Region controls, translated labels,
+and current-location markers render in the game interface.
+
 ## Pixel life scene — 2026-11-03
 
 Original detailed fantasy pixel artwork generated with the built-in ImageGen tool

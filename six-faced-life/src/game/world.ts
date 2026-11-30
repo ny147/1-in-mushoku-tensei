@@ -46,8 +46,6 @@ export const REGIONS: Record<
     races: RaceId[];
     weight: number;
     opportunity: string;
-    x: number;
-    y: number;
   }
 > = {
   asura: {
@@ -59,8 +57,6 @@ export const REGIONS: Record<
     races: ["human", "human", "human", "elf"],
     weight: 35,
     opportunity: "Trade & swordsmanship",
-    x: 28,
-    y: 42,
   },
   ranoa: {
     name: "Ranoa Kingdom",
@@ -71,8 +67,6 @@ export const REGIONS: Record<
     races: ["human", "human", "elf", "dwarf"],
     weight: 22,
     opportunity: "Magic & scholarship",
-    x: 36,
-    y: 24,
   },
   millis: {
     name: "Holy Country of Millis",
@@ -83,8 +77,6 @@ export const REGIONS: Record<
     races: ["human", "human", "dwarf"],
     weight: 17,
     opportunity: "Healing & community",
-    x: 53,
-    y: 60,
   },
   forest: {
     name: "The Great Forest",
@@ -95,8 +87,6 @@ export const REGIONS: Record<
     races: ["beastfolk", "beastfolk", "elf"],
     weight: 12,
     opportunity: "Kinship & exploration",
-    x: 64,
-    y: 51,
   },
   demon: {
     name: "Demon Continent",
@@ -107,8 +97,6 @@ export const REGIONS: Record<
     races: ["migurd", "migurd", "dwarf"],
     weight: 9,
     opportunity: "Adventuring & resilience",
-    x: 78,
-    y: 27,
   },
   begaritt: {
     name: "Begaritt Continent",
@@ -119,8 +107,6 @@ export const REGIONS: Record<
     races: ["human", "human", "dwarf", "beastfolk"],
     weight: 5,
     opportunity: "Trade & labyrinths",
-    x: 28,
-    y: 76,
   },
 };
 export const FOCUSES: Record<

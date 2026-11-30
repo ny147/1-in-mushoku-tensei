@@ -68,9 +68,11 @@ eligible existing prospect. The marriage uses the ordinary family records.
 - Empty setup explains browser-local saving. Replacement setup names the saved
   unfinished life when possible and still requires confirmation. Storage failures
   show a retry action.
-- On phones, a native World region selector sits above the description and moves
-  the marker on the map. Desktop uses the map and region list. The home label
-  follows the character’s residence.
+- The World atlas places six playable regions and ten geographic labels on the
+  reference-informed map. The **You** pin follows the character’s current region
+  independently of the region being browsed. Desktop has map and list controls.
+  Phones have a region picker and a larger, read-only map for the landmark labels.
+  The chronicle mini-map shows the same geography with one current-region label.
 
 - Sections use browser history and query URLs (`view`, plus `life` for a completed
   retrospective). Back/Forward changes the view using the latest saved/in-memory

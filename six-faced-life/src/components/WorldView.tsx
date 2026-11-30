@@ -1,6 +1,6 @@
 import { useI18n } from "../i18n/context";
-import { Compass, MapPin, Mountain, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { Compass, MapPin, Maximize2, Mountain, Sparkles, X } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import type { Life, RegionId } from "../game/types";
 import { RACES, REGIONS } from "../game/world";
 import { WorldMap } from "./WorldMap";
@@ -10,7 +10,11 @@ export function WorldView({ life }: { life: Life | null }) {
   const { t, language } = useI18n();
 
   const [selected, setSelected] = useState<RegionId>(life?.region ?? "asura");
+  const dialogTitle = useId();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const mapOpener = useRef<HTMLButtonElement>(null);
   const region = REGIONS[selected];
+  const currentRegion = life?.phase === "ended" ? undefined : life?.region;
   return (
     <div className="world-page page-enter">
       <div className="world-intro">
@@ -20,7 +24,33 @@ export function WorldView({ life }: { life: Life | null }) {
           {t("Choose a region on the map or in the list")}
         </span>
       </div>
-      <WorldMap selected={selected} onSelect={setSelected} />
+      <WorldMap selected={selected} current={currentRegion} onSelect={setSelected} />
+      <button
+        ref={mapOpener}
+        type="button"
+        className="atlas-enlarge"
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+      >
+        <Maximize2 size={16} aria-hidden="true" />
+        {t("View larger map")}
+      </button>
+      <dialog
+        ref={dialog}
+        className="atlas-dialog"
+        aria-labelledby={dialogTitle}
+        onClose={() => mapOpener.current?.focus()}
+      >
+        <header>
+          <h2 id={dialogTitle}>{t("World atlas")}</h2>
+          <button type="button" aria-label={t("Close map")} onClick={() => dialog.current?.close()}>
+            <X size={22} aria-hidden="true" />
+          </button>
+        </header>
+        <div className="atlas-scroll" role="region" aria-label={t("Scrollable world map")} tabIndex={0}>
+          <WorldMap selected={selected} current={currentRegion} mode="large" />
+        </div>
+      </dialog>
       <p className="map-caption">
         {t(
           "Geography is simplified. Birth weights reflect game balance.",
@@ -37,7 +67,7 @@ export function WorldView({ life }: { life: Life | null }) {
             >
               <MapPin size={16} />
               <span>{t(r.name)}</span>
-              {life?.region === id && (
+              {currentRegion === id && (
                 <span className="you-tag">{t("You")}</span>
               )}
             </button>
