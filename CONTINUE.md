@@ -1,3 +1,11 @@
+# Repository cleanup — 2026-11-30
+
+`codex/repo-cleanup` removes the retired Cloudflare plan and design and two
+completed implementation ledgers. The original plans link to the ledgers in
+Git history. The [Vercel deployment guide](docs/deployment.md) covers current
+hosting. Removed 39 local and 46 GitHub Codex branches after confirming their
+commits were included in `origin/main`.
+
 # Spouse sprites in the chronicle — 2026-11-30
 
 `codex/family-sprite-gender` gives adult and elder spouses distinct
@@ -2082,23 +2090,13 @@ Delivery: implementation committed as `ec62b42` (`ci: replace Cloudflare deploym
 
 Next: the user reviews and manually merges PR #5, then imports the Vercel project following [docs/deployment.md](docs/deployment.md). Root Directory `six-faced-life`, Vite preset, Node 22.x, Production Branch `main`, output `dist`, no environment variables required. Confirm the actual first deployment's commit/Ready status, hosted asset types, SPA navigation and save/reload before claiming a live release. If account assistance is requested, use the available Vercel integration only after connection is confirmed. No hosted release is claimed now. Do not merge automatically, enable auto-merge, delete the task branch, configure hosting tokens, or repeat the retired Cloudflare activation. Resume source work with `git status --short --branch`, `git fetch origin --prune` and the new plan ledger; update PR #5 for this task's follow-ups. Port 5177 QA server/tab are stopped/closed; player port 5173 and its saves are intact.
 
-## Previous Cloudflare checkpoint (historical; PR #4 is merged and hosting superseded)
+## Retired Cloudflare deployment
 
-**Do not execute this section's activation steps.** Vercel replaces Cloudflare as described above. The following records the earlier implementation and evidence only.
-
-The user requested a plan followed by implementation and selected a new Worker named `six-faced-life` on `workers.dev`. This supersedes local-only hosting for this Cloudflare task; Sites publishing and paid upgrades remain outside the request. The [design](docs/superpowers/specs/2026-10-24-cloudflare-cicd-design.md), [plan and progress ledger](docs/superpowers/plans/2026-10-24-cloudflare-cicd.md), and [operations guide](docs/deployment.md) describe the implementation.
-
-Branch `codex/cloudflare-cicd` started from clean, freshly fetched `origin/main` at `aab3b1b`. Implemented: pinned Wrangler tooling and lockfile; static-only SPA configuration uploading `dist`; local preview/dry-run/deploy scripts; ignored Wrangler state and local secret files; GitHub Actions tests/build/dry-run on PRs, main pushes, and manual runs; dependent main-only production deployment of the same tested artifact, opt-in repository variable, read-only permissions, pinned actions, timeouts, missing-secret errors, serialized releases and stale-main skipping. No game or save behavior changes.
-
-Fresh verification: 51/51 tests pass across seven files; TypeScript/Vite production build passes; Wrangler 4.152.0 dry run reads 17 static files and exits without upload; actionlint 1.7.12 passes. No pre-existing lockfile package version changed. The 100-lifetime simulation test exceeded Vitest's default 5 seconds twice (9.9s and 9.2s); only that test now has a bounded 30-second timeout, preserving all seeds/assertions, and passed in 8.4s. Local Wrangler serving at isolated port 8787 loads root/JS/CSS/WebP, all eight TTF fonts and SPA fallback. Browser QA opened a fresh life, paused, chose a memory, reloaded into a paused restored life with the recorded choice, and opened a direct fallback path, without captured warnings/errors. Port 5173 storage is untouched. Independent code review found no Critical/Important/Minor issue; 31 local links across seven documents and `git diff --check` passed.
-
-External setup: existing Cloudflare dashboard session is signed in; no local CLI token was found. GitHub initially had no secrets, environments, or variables. Created GitHub environment `production` and restricted deployment branches to `main`; no secret or activation variable has been added. Publication is disabled. The user must supply a scoped Cloudflare token directly to GitHub environment secrets (`CLOUDFLARE_API_TOKEN`, plus `CLOUDFLARE_ACCOUNT_ID`) and set repository variable `CLOUDFLARE_DEPLOY_ENABLED=true`. Then manually merge the task PR, or manually run the workflow on `main` after merging. Do not claim the Worker was created or the site is live without an observed successful deploy and hosted smoke check.
-
-Latest usage observation: 2026-10-24 22:08 Asia/Bangkok (15:08 UTC): five-hour window 37% remaining (resets October 25 at 02:06:33); weekly 59% remaining (resets October 31 at 10:39:46). All times Asia/Bangkok. No low-capacity trigger.
-
-Delivery: implementation commit `6f002b8` (`ci: validate builds and prepare Cloudflare static deployment`) is pushed with its own upstream on `codex/cloudflare-cicd`. [Draft PR #4](https://github.com/ny147/1-in-mushoku-tensei/pull/4) targets `main` and is attached to this chat. [GitHub Linux CI](https://github.com/ny147/1-in-mushoku-tensei/actions/runs/40105781892) passed for that implementation commit. A documentation follow-up records this checkpoint on the same PR. The final fetch/prune succeeded; branch contains the latest `origin/main` at `aab3b1b`.
-
-Next: supply the two production secrets directly in GitHub, enable the repository deployment variable, and review PR #4. The user merges manually; do not merge, enable auto-merge, or delete the branch. After merging, inspect the successful main deployment and its actual workers.dev URL, then perform hosted smoke checks before calling the deployment complete. If secrets are configured after merging, manually run **CI and Cloudflare deployment** on branch `main`. Until then preserve the draft and disabled publishing. Resume with `git status --short --branch`, `git fetch origin --prune`, and this task's plan ledger; do not reimplement completed steps.
+The static Cloudflare workflow passed local dry-run and GitHub CI checks before
+PR #4 merged. PR #5 replaced it with Vercel on October 25. The
+[Vercel deployment guide](docs/deployment.md) documents current operations. The
+[original checkpoint](https://github.com/ny147/1-in-mushoku-tensei/blob/5fcb7be5a469133fde5952a4a8af719b70d2e92d/CONTINUE.md#previous-cloudflare-checkpoint-historical-pr-4-is-merged-and-hosting-superseded)
+preserves the historical Cloudflare setup and verification.
 
 ## User decisions
 
@@ -2193,9 +2191,7 @@ The expansion's review found no Important/Critical defects. One misleading affor
 - `six-faced-life/DESIGN.md`: implemented design system.
 - `docs/superpowers/specs/2026-10-23-six-faced-life-design.md`: approved design.
 - `docs/superpowers/plans/2026-10-23-six-faced-life.md`: implementation plan.
-- `docs/superpowers/plans/2026-10-23-six-faced-life-progress.md`: progress and review ledger.
 - `docs/superpowers/plans/2026-10-24-story-progression.md`: expansion implementation plan.
-- `docs/superpowers/plans/2026-10-24-story-progression-progress.md`: expansion results and review record.
 - `docs/research/reference-findings.md`: reference evidence and incomplete REA analysis boundary.
 - `six-faced-life/screenshots/chronicle-desktop-final.png` and `chronicle-mobile-final.png`: final UI evidence.
 - `six-faced-life/screenshots/progression-desktop-2026-10-24.png` and `progression-mobile-2026-10-24.png`: expansion UI evidence.

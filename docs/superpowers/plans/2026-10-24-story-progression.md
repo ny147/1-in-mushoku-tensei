@@ -1,6 +1,6 @@
 # Story and Progression Expansion Implementation Plan
 
-Status: completed; see the [implementation ledger](2026-10-24-story-progression-progress.md). Local-only wording below records the earlier delivery decision. The user later authorized Git commits, pushes, and task PRs under [AGENTS.md](../../../AGENTS.md); Sites uploads and playable-site deployment still require separate authorization.
+Status: completed. The [archived implementation ledger](https://github.com/ny147/1-in-mushoku-tensei/blob/5fcb7be5a469133fde5952a4a8af719b70d2e92d/docs/superpowers/plans/2026-10-24-story-progression-progress.md) records the results and review. The local delivery wording below reflects the original decision. [AGENTS.md](../../../AGENTS.md) describes the current Git workflow and separate authorization for Sites uploads and playable-site deployment.
 
 > **For agentic workers:** Use superpowers:executing-plans, with test-driven implementation and one final review. The user chose this expansion on 2026-10-24; keep the approved interface and local-only delivery.
 
