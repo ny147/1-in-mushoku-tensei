@@ -184,7 +184,7 @@ Reviewed against the source on 2026-10-24. This is the current implementation gu
 
 ## Colors
 
-The active chronicle uses a compact sunset masthead with a dark reading area for the name and age. The character record pairs a sepia monogram with the wheat-field illustration. The world atlas uses blue water, ochre coastlines and a compass rose. Its regional entry shows the selected region’s landscape, including when the phone picker replaces map buttons.
+The active chronicle uses a compact sunset masthead with a dark reading area for the name and age. The character record pairs a sepia monogram with the wheat-field illustration. The world atlas uses muted blue water, warm terrain, ochre coastlines, and a compass rose. Pale labels identify the six playable regions, russet highlights the selection, and forest green marks the character’s location. Small squares identify ports at the eastern passage. The phone overview keeps the whole map in view and opens a scrollable reading view for the fine labels. The regional entry shows the selected landscape, including when the phone picker replaces the map buttons.
 
 The birth record frames its countryside panorama with an ochre rule and sets origin facts on wheat parchment. The ending and archived retrospective use the opening illustration behind the life’s name and years, with a dark wash for legibility. Past Lives uses sepia monograms on cream ledger rows and an illustrated cover when the archive is empty. The help guide uses the same parchment, ochre rules and russet headings.
 

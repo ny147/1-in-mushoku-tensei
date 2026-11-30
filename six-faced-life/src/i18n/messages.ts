@@ -39,6 +39,13 @@ export const UI_TH: Record<string, string> = {
   "Requires age {age} and year K{year} or later.": "ต้องมีอายุอย่างน้อย {age} ปี และอยู่ในปี K{year} หรือหลังจากนั้น",
   "Explore a region": "เลือกภูมิภาคเพื่อสำรวจ",
   "Choose a region on the map or in the list": "เลือกภูมิภาคบนแผนที่หรือจากรายการ",
+  "An illustrated map of the Six-Faced World": "แผนที่ภาพประกอบของโลกหกหน้า",
+  "Map landmarks": "สถานที่สำคัญบนแผนที่",
+  "You are in {region}": "คุณอยู่ที่{region}",
+  "View larger map": "ดูแผนที่ขนาดใหญ่",
+  "World atlas": "แผนที่โลก",
+  "Close map": "ปิดแผนที่",
+  "Scrollable world map": "แผนที่โลกแบบเลื่อนดูได้",
   "Geography is simplified. Birth weights reflect game balance.":
     "แผนที่ย่อรายละเอียดภูมิประเทศ โอกาสเกิดในแต่ละภูมิภาคกำหนดตามสมดุลเกม",
   moment: "ช่วงเวลา",
@@ -69,8 +76,6 @@ export const UI_TH: Record<string, string> = {
   "Mushoku Tensei": "มุโชคุ เทนเซย์",
   "An unofficial fan creation": "ผลงานแฟนสร้างอย่างไม่เป็นทางการ",
   "The Six-Faced World": "โลกหกหน้า",
-  "THE SIX-FACED WORLD": "โลกหกหน้า",
-  "N ↑": "เหนือ ↑",
   "Lives are stored only in this browser":
     "บันทึกชีวิตเก็บไว้ในเบราว์เซอร์นี้เท่านั้น",
   "Saved in this browser": "บันทึกในเบราว์เซอร์นี้แล้ว",
@@ -372,8 +377,6 @@ export const UI_TH: Record<string, string> = {
   "experience ·": "ประสบการณ์ ·",
   " · Current study": " · สาขาปัจจุบัน",
   "No spells learned yet.": "ยังไม่ได้เรียนเวทใด",
-  "A simplified illustrated guide to the regions of the Six-Faced World":
-    "ภาพแนะนำภูมิภาคต่าง ๆ ของโลกหกหน้าอย่างย่อ",
   "Six regions. Countless possible lives.":
     "หกภูมิภาค ชีวิตที่เป็นไปได้นับไม่ถ้วน",
   "Select a place to discover it": "เลือกสถานที่เพื่อทำความรู้จัก",

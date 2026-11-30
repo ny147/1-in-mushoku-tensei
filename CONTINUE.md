@@ -1,3 +1,23 @@
+# World atlas redraw — 2026-11-30
+
+`codex/world-atlas` shares one original SVG across the World atlas and chronicle
+mini-map. The redraw follows the supplied Mushoku Tensei reference for major
+landmasses, island chains, and sea passages. The atlas shows ten labels, including
+Fittoa, Rikarisu, Zant Port, and Wind Port, and distinguishes the current-location
+pin from the selected region. The phone picker changes regions and **View larger
+map** opens a scrollable reading view. The mini-map labels the current region.
+An ended life opens the atlas at its last region. Only unfinished lives show the
+current-location pin.
+
+All 816 tests passed with two workers. The production build passed with the
+existing chunk-size warning. Isolated Chrome on port 5190 verified the 1440 px
+English atlas and mini-map, the 390 px Thai and 320 px English phone layouts,
+the six region controls, map fit, port label fit, keyboard navigation, the
+picker, larger-map scrolling and focus return, and no console or page errors.
+
+[Design decisions](docs/superpowers/specs/2026-11-30-world-atlas-design.md) ·
+[Implementation plan](docs/superpowers/plans/2026-11-30-world-atlas.md)
+
 # PR #49 conflict resolution — 2026-11-30
 
 Merged `origin/main` at `f14c8b1` into `codex/golden-hour-chronicle`.
