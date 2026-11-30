@@ -1253,6 +1253,13 @@
       "height": 128,
       "alpha": true,
       "bytes": 17019
+    },
+    "companions/partners": {
+      "url": "/assets/pixel-life/companions/partners.png",
+      "width": 256,
+      "height": 768,
+      "alpha": true,
+      "bytes": 63323
     }
   }
 }

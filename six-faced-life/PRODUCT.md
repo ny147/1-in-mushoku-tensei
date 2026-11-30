@@ -191,9 +191,11 @@ backdrop stays still.
 
 Expanded chronicles show living partners in active marriages and direct children
 whose recorded home matches the protagonist's current region. Their pixel sprites
-use their own race and age. An English/Thai “Together here” caption names the
-present family. Separated, deceased and away partners are hidden; children are
-checked independently. Region is the available proxy for living together.
+use their own race and age. Adult and elder spouses have distinct
+feminine-presenting artwork. The simulation does not record gender. An English/Thai
+“Together here” caption names present family. Separated, deceased and away partners
+are hidden. The scene checks children independently. Region is the available proxy
+for living together.
 Legacy and completed lives do not gain invented family members. Family artwork
 is visual only and follows existing scene motion and fallback rules.
 

@@ -386,8 +386,10 @@ are the protagonist and eligible recorded family, using their own scene layers.
 
 When recorded family is present, the caption leads a wrapping group of 128px
 sprite boxes (64px cells at 2×), beginning with the protagonist. Each living,
-co-regional spouse in an active marriage and direct child uses their own race and
-age-stage body with everyday clothes and the idle loop. The scene grows to fit
+co-regional spouse in an active marriage and direct child uses artwork for their
+own race and age stage with everyday clothes and the idle loop. Adult and elder
+spouses use a dedicated four-frame sprite in the same pixel scale, with a
+feminine silhouette and race-specific features. The scene grows to fit
 large households. A 12px English/Thai “Together here” caption names people and
 relationships, with the same information in the accessible scene description.
 It reuses the motion control's dark forest surface `#173b2de8` beneath ivory text.

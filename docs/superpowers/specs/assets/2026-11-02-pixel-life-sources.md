@@ -52,3 +52,10 @@ Original ImageGen source PNGs retained locally in ignored `six-faced-life/.sites
 | body-migurd-adult-v2.png | 1485624 | `ead4f6e5e1f0e0e18a2a458bd5fd17075e2cb178a21d2d33b3b5b575965bb386` |
 
 `body-migurd-adult-v2.png` replaces the rejected original Migurd adult source for export on 2026-11-04. Original is retained unchanged.
+
+`partners.png` (1,132,779 bytes, SHA-256
+`96c549b76d1221b78255231f7d4f0822a66c6b4e99e3a5f192cd71a2f1977ed6`)
+is the 2026-11-30 ImageGen source for the partner sprites. The runtime atlas
+uses 64px cells with feet anchored at y=56. Its 12 rows cover six races in
+adult then elder order. Each row uses the same artwork in four registered
+frames, with a one-pixel change in height for idle motion.
