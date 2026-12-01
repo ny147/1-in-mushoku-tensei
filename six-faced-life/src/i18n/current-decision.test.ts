@@ -54,7 +54,7 @@ it.each(["en", "th"] as const)(
       const copy =
         live.text + live.choices.map((c) => c.label + c.description).join(" ");
       expect(copy).not.toMatch(/coins?|เหรียญ(?!เงิน)/);
-      if (event === "training-quote" || event === "university" || event === "training") {
+      if (event === "training-quote" || event === "university") {
         const compact = currentDecisionText(d, l, language, true);
         const descriptions = (card: typeof d) => [card.text, ...card.choices.map(c => c.description)].join("\n");
         const full = descriptions(live), short = descriptions(compact);

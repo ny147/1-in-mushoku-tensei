@@ -19,6 +19,7 @@ import { swordMentorText } from "./sword";
 function funding(q: EducationQuote, language: Language, short: boolean): string {
   const th = language === "th",
     m = (n: number) => moneyText(n, language);
+  if (short && q.total === 0) return th ? "ค่าใช้จ่ายรวม 0 เหรียญเงิน" : "Total cost: 0 silver.";
   if (short) return th
     ? `รวม ${m(q.total)} (สมัคร ${q.admission} เดินทาง ${q.travel} เรียน ${q.tuition} ครองชีพ ${q.living} เริ่มอาชีพ ${q.starterFee}) ครอบครัว ${q.family} ส่วนตัว ${q.personal} กู้ ${q.loan} จ่ายตรงให้ผู้สอน`
     : `Total ${m(q.total)} (admission ${q.admission}, travel ${q.travel}, tuition ${q.tuition}, living ${q.living}, starter ${q.starterFee}). Family ${q.family}, personal ${q.personal}, loan ${q.loan} paid directly to provider.`;
@@ -73,7 +74,7 @@ export function currentDecisionText(
       .replace(fundingDescription(q, language), funding(q, language, short))
       .replace(
         ew("policy", language),
-        short ? (th
+        short && q.loan === 0 && text.includes(fundingDescription(q, language)) ? "" : short ? (th
           ? "กู้ปลอดดอกเบี้ย จ่าย 10% ของรายได้ส่วนเกินหลังหักค่าใช้จ่ายจำเป็นต่อปี (ขั้นต่ำ 1 เหรียญเงินเมื่อจ่ายไหว) พักหนี้เมื่อเดือดร้อนหรือเรียนมหาวิทยาลัย ไม่หักเงินออม"
           : "Interest-free: repay 10% of annual earned surplus after necessities (min. 1 silver if affordable). Hardship or university pauses repayment. Savings stay yours.")
           : ew("policy", language).replace(
