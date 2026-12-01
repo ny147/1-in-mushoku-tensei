@@ -1,3 +1,7 @@
+# Chronicle reading mode — 2026-12-01
+
+Short now covers additional bilingual story choices, recorded outcomes, and live course and funding quotes. Full restores the original copy. Manual choice announcements use the selected reading mode.
+
 # University guild jobs and graduation — 2026-11-30
 
 `codex/university-guild-jobs` adds a manual **Guild jobs** activity for enrolled

@@ -683,6 +683,8 @@ it.each(["en", "th"] as const)("plays Orsted’s optional ledger story manually 
   manual(thai ? "ลายเซ็นของเสมียน" : "The clerk’s signature");
   fireEvent.click(screen.getByRole("button", {name: thai ? /^ปกปิดตัวพยาน/ : /^Protect the witness/}));
   const result = screen.getByRole("region", {name: thai ? "ทางเลือกของคุณ" : "Your choice"});
+  expect(within(result).getByText(thai ? /ปิดชื่อพยาน.*\+2/ : /witness unnamed.*\+2/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("radio", { name: thai ? "แบบเต็ม" : "Full" }));
   expect(within(result).getByText(thai ? /คุณส่งใบรับเสบียงโดยปกปิดชื่อเสมียน.*\+2/ : /withheld the clerk’s name.*\+2/)).toBeTruthy();
   const saved = loadGame(window.localStorage).data.active as ExpandedLife;
   expect(saved.expansion.politics.orstedLedger).toBe("protected");
@@ -807,6 +809,17 @@ describe("Ranoa admission reward shortcut", () => {
       fireEvent.click(screen.getByRole("checkbox", { name: "Watch mode" }));
       fireEvent.click(screen.getByRole("button", { name: "Play time" }));
     }
+    const toggle = (full: boolean) => fireEvent.click(screen.getByRole("radio", {
+      name: language === "th" ? (full ? "แบบเต็ม" : "แบบย่อ") : (full ? "Full" : "Short"),
+    }));
+    const rewardButton = screen.getByText(label).closest("button")!;
+    if (offered) {
+      const short = rewardButton.textContent!;
+      toggle(true);
+      expect(rewardButton.textContent!.length).toBeGreaterThan(short.length);
+      toggle(false);
+      expect(rewardButton.textContent).toBe(short);
+    }
     fireEvent.click(screen.getByText(label).closest("button")!);
     expect(document.activeElement?.id).toBe("outcome-heading");
     const link = screen.queryByRole("button", { name: language === "th" ? "เปิดเมนูสมัครมหาวิทยาลัย" : "Open University Admission" });
@@ -815,6 +828,13 @@ describe("Ranoa admission reward shortcut", () => {
       return;
     }
     expect(link).toBeTruthy();
+    const narrative = document.querySelector(".outcome-narrative")!;
+    const short = narrative.textContent!;
+    expect(screen.getByRole("status", { name: "" }).textContent).toContain(short);
+    toggle(true);
+    expect(narrative.textContent!.length).toBeGreaterThan(short.length);
+    toggle(false);
+    expect(narrative.textContent).toBe(short);
     const rewarded = loadGame(localStorage).data.active!;
     link!.focus();
     fireEvent.click(link!);

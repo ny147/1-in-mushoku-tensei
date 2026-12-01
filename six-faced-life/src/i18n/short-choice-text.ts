@@ -1,3 +1,4 @@
+import { sharedShortText } from "./shared-short-text";
 import type { Language, Life } from "../game/types";
 import { PARENTAL_DEBT } from "../game/expanded/balance";
 import { moneyText } from "./money";
@@ -6,6 +7,23 @@ import { moneyText } from "./money";
 // keeps its full account until it has a reviewed short version in that language.
 const summaries: Record<Language, Map<string, string>> = {
   en: new Map([
+    ["You return at sunset with muddy boots and a story that belongs to both of you.", "You and your friend return with muddy boots and a shared adventure."],
+    ["The lessons are demanding. For the first time, someone can answer the questions you never knew how to ask.", "You apprenticed for 18 silver, unlocking Advanced magic."],
+    ["You sweep the training floor before sunrise, and stay for one more set after sunset.", "You joined sword school for 12 silver, unlocking Advanced swordsmanship."],
+    ["Your memories remind you how to break a hard problem into smaller ones. It takes longer, but it is yours.", "You teach yourself one step at a time. It takes longer."],
+    ["You arrive in Sharia carrying a small bag and a head full of questions. The university doors open.", "You paid 60 silver and moved to Ranoa for Saint-level study."],
+    ["Your first guild card is plain, but seeing your name on it makes the future feel real.", "You joined the guild at rank F, earning 24 silver/year."],
+    ["Your first patient thanks you for something small. It stays with you longer than you expect.", "You began a healing apprenticeship at 25 silver/year."],
+    ["You learn the town by walking its streets, and the people by keeping them safe.", "You joined the guard for sword training and 22 silver/year."],
+    ["The road is larger and harder than the stories made it sound. You return with a different understanding of courage.", "The hard journey changes what courage means to you."],
+    ["They cannot understand every detail. They can understand that you trusted them with it.", "They don’t understand everything, but value your trust."],
+    ["You tuck your notes into your traveling bag. It is time to see what the books left out.", "You became an adventurer and unlocked guild work."],
+    ["A small clinic needs another pair of hands. For now, this is where you are needed.", "You became a healer at a small clinic."],
+    ["The caravan reaches its destination. For the people on those wagons, an uneventful journey is a success.", "The caravan arrives safely."],
+    ["Someone has to check the rope and count the bandages. Today, that someone is you.", "You check the ropes and medical supplies."],
+    ["A tiny hand closes around your finger. For a moment, the distance between both your lives disappears.", "Your newborn closes a hand around your finger."],
+    ["The treatment helps. So does being told that taking care of yourself is allowed.", "You paid the healer 10 silver and received treatment."],
+    ["The words come slowly, then all at once. You send the letter before you can change your mind.", "You finish the letter and send it."],
     ["You entered custody. Half the remaining purse was confiscated. Release follows the K427 settlement.", "Jailed until after the K427 settlement, you lost half your silver."],
     ["You keep your secret. Words begin to take shape, and the world slowly becomes less unfamiliar.", "You keep your secret and learn the language."],
     ["A warm hand closes around your fingers. Whatever came before, these people are real.", "You bond with your new family."],
@@ -23,6 +41,23 @@ const summaries: Record<Language, Map<string, string>> = {
     ["You review qualifications and current vacancies before choosing a job.", "You check job requirements and openings."],
   ]),
   th: new Map([
+    ["คุณกลับมาตอนตะวันตกดินพร้อมรองเท้าเปื้อนโคลน และเรื่องราวที่เป็นของคุณทั้งคู่", "คุณกับเพื่อนกลับจากการผจญภัยพร้อมรองเท้าเปื้อนโคลน"],
+    ["บทเรียนเข้มข้น เป็นครั้งแรกที่มีคนตอบคำถามซึ่งคุณไม่เคยรู้ด้วยซ้ำว่าจะถามอย่างไร", "คุณจ่าย 18 เหรียญเงินเพื่อฝึกเวทขั้นสูงกับครู"],
+    ["คุณกวาดลานฝึกก่อนอาทิตย์ขึ้น และฝึกต่ออีกชุดหลังอาทิตย์ลับฟ้า", "คุณจ่าย 12 เหรียญเงินเข้าโรงเรียนดาบ ฝึกวิชาดาบขั้นสูงได้แล้ว"],
+    ["ความทรงจำเตือนให้คุณแยกปัญหายากออกเป็นส่วนเล็ก ๆ แม้ใช้เวลานานกว่า แต่นี่คือหนทางของคุณ", "คุณค่อย ๆ เรียนเองทีละขั้น แม้จะใช้เวลานานกว่า"],
+    ["คุณมาถึงชาเรียพร้อมกระเป๋าใบเล็กและคำถามเต็มหัว ประตูมหาวิทยาลัยเปิดออกแล้ว", "คุณจ่าย 60 เหรียญเงินและย้ายไปราโนอาเพื่อเรียนขั้นเซนต์"],
+    ["บัตรกิลด์ใบแรกเรียบธรรมดา แต่การเห็นชื่อตัวเองบนนั้นทำให้อนาคตดูเป็นจริงขึ้นมา", "คุณเข้ากิลด์ขั้น F มีรายได้ปีละ 24 เหรียญเงิน"],
+    ["คนไข้รายแรกขอบคุณเรื่องเล็กน้อย สิ่งนั้นอยู่ในใจคุณนานกว่าที่คิด", "คุณเริ่มฝึกเวทรักษาและมีรายได้ปีละ 25 เหรียญเงิน"],
+    ["คุณรู้จักเมืองด้วยการเดินตามถนน และรู้จักผู้คนด้วยการปกป้องพวกเขา", "คุณเข้าหน่วยยาม ฝึกดาบและมีรายได้ปีละ 22 เหรียญเงิน"],
+    ["หนทางกว้างใหญ่และยากลำบากกว่าที่เรื่องเล่าเคยบอก คุณกลับมาพร้อมความเข้าใจเรื่องความกล้าที่เปลี่ยนไป", "การเดินทางอันยากลำบากทำให้คุณเข้าใจความกล้าในมุมใหม่"],
+    ["พวกเขาอาจไม่เข้าใจทุกรายละเอียด แต่เข้าใจได้ว่าคุณไว้ใจมากพอที่จะเล่าให้ฟัง", "แม้ฟังไม่เข้าใจทั้งหมด แต่อีกฝ่ายซาบซึ้งที่คุณไว้ใจ"],
+    ["คุณเก็บบันทึกลงกระเป๋าเดินทาง ถึงเวลาพบสิ่งที่หนังสือไม่ได้บอก", "คุณเป็นนักผจญภัยและรับงานกิลด์ได้แล้ว"],
+    ["สถานพยาบาลเล็ก ๆ ต้องการคนช่วยอีกคน ในตอนนี้ ที่นี่ต้องการคุณ", "คุณเป็นหมอประจำคลินิกเล็ก ๆ"],
+    ["กองเกวียนถึงจุดหมาย สำหรับคนบนเกวียน การเดินทางที่ไร้เหตุร้ายคือความสำเร็จ", "กองคาราวานไปถึงอย่างปลอดภัย"],
+    ["ต้องมีคนตรวจเชือกและนับผ้าพันแผล วันนี้คนนั้นคือคุณ", "คุณตรวจเชือกและเสบียงปฐมพยาบาล"],
+    ["มือเล็กจิ๋วกำนิ้วคุณไว้ ชั่วขณะหนึ่ง ระยะห่างระหว่างสองชีวิตก็เลือนหาย", "ลูกน้อยแรกเกิดกำมือรอบนิ้วของคุณ"],
+    ["การรักษาช่วยได้ เช่นเดียวกับการได้ยินว่าคุณมีสิทธิ์ดูแลตัวเอง", "คุณจ่าย 10 เหรียญเงินเพื่อรับการรักษา"],
+    ["ถ้อยคำไหลมาช้า ๆ แล้วพรั่งพรู คุณส่งจดหมายก่อนจะเปลี่ยนใจ", "คุณเขียนจดหมายจนจบแล้วส่งไป"],
     ["คุณถูกคุมขังและถูกริบเงินครึ่งหนึ่งของยอดที่เหลือ จะได้รับการปล่อยตัวหลังสะสางบัญชีปี K427", "คุณถูกริบเงินครึ่งหนึ่งและถูกขังจนสะสางบัญชีปี K427 เสร็จ"],
     ["คุณเก็บความลับไว้กับตัว ถ้อยคำเริ่มมีความหมาย และโลกก็ค่อย ๆ แปลกหน้าน้อยลง", "คุณเก็บความลับไว้และเริ่มเข้าใจภาษา"],
     ["มืออุ่นกุมปลายนิ้วของคุณ ไม่ว่าอะไรจะเกิดขึ้นมาก่อน ผู้คนตรงนี้มีตัวตนจริง", "คุณเริ่มผูกพันกับครอบครัวใหม่"],
@@ -42,7 +77,7 @@ const summaries: Record<Language, Map<string, string>> = {
 };
 
 export function shortChoiceText(full: string, language: Language): string {
-  return summaries[language].get(full) ?? full;
+  return summaries[language].get(full) ?? sharedShortText(full, language);
 }
 
 export function parentalDebtSummary(before: Life, after: Life, language: Language): string | undefined {

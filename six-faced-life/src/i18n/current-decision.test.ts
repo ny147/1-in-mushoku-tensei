@@ -54,6 +54,19 @@ it.each(["en", "th"] as const)(
       const copy =
         live.text + live.choices.map((c) => c.label + c.description).join(" ");
       expect(copy).not.toMatch(/coins?|เหรียญ(?!เงิน)/);
+      if (event === "training-quote" || event === "university") {
+        const compact = currentDecisionText(d, l, language, true);
+        const descriptions = (card: typeof d) => [card.text, ...card.choices.map(c => c.description)].join("\n");
+        const full = descriptions(live), short = descriptions(compact);
+        expect(short.length).toBeLessThan(full.length);
+        expect(short.match(/\d+/g)?.sort()).toEqual(full.match(/\d+/g)?.sort());
+        if (event === "training-quote") {
+          expect(short).toContain(language === "en" ? "24 silver/year" : "24 เหรียญเงินต่อปี");
+          expect(short).toContain(language === "en" ? "loan 24" : "กู้ 24");
+        }
+        expect(compact.choices.map(({ description, ...choice }) => choice))
+          .toEqual(live.choices.map(({ description, ...choice }) => choice));
+      }
       if (event === "training-quote") {
         expect(copy).toContain(
           language === "en" ? "24 silver/year" : "24 เหรียญเงินต่อปี",
