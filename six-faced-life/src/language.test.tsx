@@ -48,6 +48,7 @@ describe("new-life language ownership", () => {
       );
       let node;
       while ((node = walker.nextNode())) {
+        if (node.parentElement?.matches('span[lang="en"]') && node.textContent === "English") continue;
         let text = node.textContent ?? "";
         for (const name of ["Six-Faced Life", ...names])
           text = text.replaceAll(name, "");
@@ -111,7 +112,7 @@ describe("new-life language ownership", () => {
       expect(document.documentElement.lang).toBe("th");
       expect(
         screen.getByText(
-          "ภาษานี้จะอยู่กับชีวิตใหม่ตลอดไป ชีวิตเดิมยังใช้ภาษาเดิม",
+          "คุณเปลี่ยนภาษาได้ในหน้าบันทึกชีวิตระหว่างเล่น",
         ),
       ).toBeTruthy();
       expect(window.localStorage.getItem(SAVE_KEY)).toBeNull();
@@ -361,4 +362,24 @@ describe("new-life language ownership", () => {
     });
     expect(loadGame(window.localStorage).data.active?.age).toBe(10);
   });
+});
+
+it("switches a pending chronicle both ways and saves only the language", () => {
+  const life = beginLife(createLife({ ruleset: "legacy-1", seed: 44, language: "en" }));
+  saveGame(localStorage, { version: 1, active: life, archive: [] });
+  let view = render(<App />);
+  fireEvent.click(screen.getByRole("radio", { name: "Full" }));
+  fireEvent.click(screen.getByRole("button", { name: /Language · ไทย/ }));
+  expect(screen.getByRole("heading", { name: "จิตใจที่คุ้นเคย ในโลกที่ไม่รู้จัก" })).toBeTruthy();
+  expect(screen.getByRole("radio", { name: "แบบเต็ม", checked: true })).toBeTruthy();
+  expect(loadGame(localStorage).data.active).toEqual({ ...life, language: "th" });
+  expect(localStorage.getItem("six-faced-life.language")).toBe("th");
+  view.unmount();
+  view = render(<App />);
+  expect(document.documentElement.lang).toBe("th");
+  fireEvent.click(screen.getByRole("button", { name: /ภาษา · English/ }));
+  expect(screen.getByRole("heading", { name: "A familiar mind. An unfamiliar world." })).toBeTruthy();
+  expect(loadGame(localStorage).data.active).toEqual(life);
+  expect(localStorage.getItem("six-faced-life.language")).toBe("en");
+  view.unmount();
 });
