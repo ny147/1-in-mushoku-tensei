@@ -368,10 +368,18 @@ it("switches a pending chronicle both ways and saves only the language", () => {
   const life = beginLife(createLife({ ruleset: "legacy-1", seed: 44, language: "en" }));
   saveGame(localStorage, { version: 1, active: life, archive: [] });
   let view = render(<App />);
+  const descriptions = () => Array.from(document.querySelectorAll(".choice small:first-of-type"), el => el.textContent);
+  const englishShort = descriptions();
+  expect(englishShort).toHaveLength(3);
   fireEvent.click(screen.getByRole("radio", { name: "Full" }));
+  expect(descriptions().every((text, i) => text !== englishShort[i])).toBe(true);
+  expect(loadGame(localStorage).data.active).toEqual(life);
   fireEvent.click(screen.getByRole("button", { name: /Language · ไทย/ }));
   expect(screen.getByRole("heading", { name: "จิตใจที่คุ้นเคย ในโลกที่ไม่รู้จัก" })).toBeTruthy();
   expect(screen.getByRole("radio", { name: "แบบเต็ม", checked: true })).toBeTruthy();
+  const thaiFull = descriptions();
+  fireEvent.click(screen.getByRole("radio", { name: "แบบย่อ" }));
+  expect(descriptions().every((text, i) => text !== thaiFull[i])).toBe(true);
   expect(loadGame(localStorage).data.active).toEqual({ ...life, language: "th" });
   expect(localStorage.getItem("six-faced-life.language")).toBe("th");
   view.unmount();

@@ -1,3 +1,4 @@
+import { shortOptionText } from "../i18n/short-option-text";
 import { currencyUnit } from "../i18n/money";
 import { EducationProgress } from "./EducationProgress";
 import { SwordProgress } from "./SwordProgress";
@@ -396,7 +397,7 @@ export function DecisionPanel({
                   <span>
                     <strong>{t(choice.label)}</strong>
                     <small>
-                      {readingText(choice.description)}
+                      {mode === "short" ? shortOptionText(t(choice.description), language) : t(choice.description)}
                       {cost > 0 && <> · {t(`Costs ${cost} silver`)}</>}
                       {t(
                         cost > life.coins
