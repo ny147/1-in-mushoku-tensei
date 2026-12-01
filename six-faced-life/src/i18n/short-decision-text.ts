@@ -1,3 +1,4 @@
+import { sharedShortText } from "./shared-short-text";
 import type { Language } from "../game/types";
 
 // Exact matches keep additional requirements and dynamic quotes intact.
@@ -29,5 +30,5 @@ const summaries: Record<Language, Map<string, string>> = {
 };
 
 export function shortDecisionText(full: string, language: Language): string {
-  return summaries[language].get(full) ?? full;
+  return summaries[language].get(full) ?? sharedShortText(full, language);
 }

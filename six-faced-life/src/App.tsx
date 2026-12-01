@@ -61,7 +61,7 @@ import {useLifeScene} from './components/life-scene/useLifeScene';
 import { selectSwordStyle } from "./game/engine";
 import { Archive, Ending } from "./components/Archive";
 import { WorldView } from "./components/WorldView";
-import { ChoiceReadingProvider, describeChoice, type ChoiceResult } from "./components/ChoiceOutcome";
+import { ChoiceReadingProvider, useChoiceReadingMode, resultReadingText, describeChoice, type ChoiceResult } from "./components/ChoiceOutcome";
 import { routeHref, type Page } from './navigation';
 import { useAppNavigation } from './useAppNavigation';
 import type { MouseEvent as ReactMouseEvent } from 'react';
@@ -110,6 +110,11 @@ function Brand({ href, onClick, hasLife }: { href: string; onClick: (event: Reac
 }
 
 export default function App() {
+  return <ChoiceReadingProvider><Game /></ChoiceReadingProvider>;
+}
+
+function Game() {
+  const readingMode = useChoiceReadingMode();
   const [initial] = useState(readInitial);
   const [preferredLanguage, setPreferredLanguage] = useState<Language>(() => {
     try {
@@ -371,7 +376,7 @@ export default function App() {
     const result = describeChoice(current, next, id);
     setOutcome(result);
     setAnnouncement(
-      `${result.title} ${result.text} ${result.changes.join(". ")}`,
+      `${result.title} ${resultReadingText(result, t(result.text), language, readingMode)} ${result.changes.join(". ")}`,
     );
     updateLife(() => next);
     setFocusTarget(
@@ -419,7 +424,6 @@ export default function App() {
   const reviewDecision = () => focusContent("decision-heading");
 
   return (
-    <ChoiceReadingProvider>
     <LanguageProvider language={language}>
       <div className="app-shell">
         <a className="skip-link" href="#main-content">
@@ -867,7 +871,6 @@ export default function App() {
         </main>
       </div>
     </LanguageProvider>
-    </ChoiceReadingProvider>
   );
 }
 

@@ -1,3 +1,4 @@
+import { sharedShortText } from "./shared-short-text";
 import type { Language, Life } from "../game/types";
 import { PARENTAL_DEBT } from "../game/expanded/balance";
 import { moneyText } from "./money";
@@ -42,7 +43,7 @@ const summaries: Record<Language, Map<string, string>> = {
 };
 
 export function shortChoiceText(full: string, language: Language): string {
-  return summaries[language].get(full) ?? full;
+  return summaries[language].get(full) ?? sharedShortText(full, language);
 }
 
 export function parentalDebtSummary(before: Life, after: Life, language: Language): string | undefined {

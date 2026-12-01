@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { parentalDebtSummary, shortChoiceText } from "../i18n/short-choice-text";
 import { useI18n } from "../i18n/context";
-import type { Life } from "../game/types";
+import type { Language, Life } from "../game/types";
 import { entryText } from "../i18n/story";
 import { translate } from "../i18n/messages";
 import { choiceChanges } from "../i18n/choice-changes";
@@ -65,11 +65,15 @@ export function describeChoice(before: Life, after: Life, choiceId?: string): Ch
   };
 }
 
+export function resultReadingText(result: ChoiceResult, full: string, language: Language, mode: ReadingMode) {
+  return mode === "short" ? (result.shortText ?? shortChoiceText(full, language)) : full;
+}
+
 export function ChoiceOutcome({ result, onOpenAdmission }: { result: ChoiceResult; onOpenAdmission?: () => void }) {
   const { t, language } = useI18n();
   const mode = useChoiceReadingMode();
   const full = t(result.text);
-  const text = mode === "short" ? (result.shortText ?? shortChoiceText(full, language)) : full;
+  const text = resultReadingText(result, full, language, mode);
 
   return (
     <section className="choice-outcome" aria-label={t("Your choice")}>

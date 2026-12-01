@@ -342,7 +342,7 @@ export function DecisionPanel({
 
   const canonicalDecision = getDecision(life);
   const decision = canonicalDecision
-    ? currentDecisionText(canonicalDecision, life, life.language ?? "en")
+    ? currentDecisionText(canonicalDecision, life, life.language ?? "en", mode === "short")
     : null;
   if (!decision && !outcome)
     return (

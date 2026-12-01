@@ -16,14 +16,23 @@ import { swordApproach } from "../game/expanded/sword-events";
 import { isSwordStyle } from "../game/expanded/sword-state";
 import { swordMentorText } from "./sword";
 
-function funding(q: EducationQuote, language: Language): string {
+function funding(q: EducationQuote, language: Language, short: boolean): string {
   const th = language === "th",
     m = (n: number) => moneyText(n, language);
+  if (short) return th
+    ? `รวม ${m(q.total)} (สมัคร ${q.admission} เดินทาง ${q.travel} เรียน ${q.tuition} ครองชีพ ${q.living} เริ่มอาชีพ ${q.starterFee}) ครอบครัว ${q.family} ส่วนตัว ${q.personal} กู้ ${q.loan} จ่ายตรงให้ผู้สอน`
+    : `Total ${m(q.total)} (admission ${q.admission}, travel ${q.travel}, tuition ${q.tuition}, living ${q.living}, starter ${q.starterFee}). Family ${q.family}, personal ${q.personal}, loan ${q.loan} paid directly to provider.`;
   return th
     ? `รวม ${m(q.total)}: ค่าสมัคร ${m(q.admission)} ค่าเดินทาง ${m(q.travel)} ค่าเรียน ${m(q.tuition)} ค่าครองชีพ ${m(q.living)} ค่าเริ่มอาชีพ ${m(q.starterFee)} ครอบครัว ${m(q.family)} ส่วนตัว ${m(q.personal)} เงินกู้ ${m(q.loan)} เงินกู้จ่ายให้ผู้จัดการศึกษา ไม่เข้าเงินใช้จ่ายของคุณ`
     : `Total ${m(q.total)}: admission ${m(q.admission)}, travel ${m(q.travel)}, tuition ${m(q.tuition)}, living ${m(q.living)}, starter fee ${m(q.starterFee)}. Family ${m(q.family)} · Personal ${m(q.personal)} · Loan ${m(q.loan)}. Borrowed funds pay the provider, never your purse.`;
 }
-function course(q: TrainingQuote, language: Language): string {
+function course(q: TrainingQuote, language: Language, short: boolean): string {
+  if (short) {
+    const fullTime = q.mode === "full-time";
+    return language === "th"
+      ? `${fullTime ? "เต็มเวลา: 24 เหรียญเงินต่อปีแทนค่าจ้างและความก้าวหน้าในงาน" : "นอกเวลา: คงค่าจ้างและความก้าวหน้าในงาน ไม่มีเบี้ยเลี้ยง ถ้าไม่มีงานก็ไม่มีรายได้"} เหลือ ${q.remainingYears} ปี ฝึกได้ทุกเป้าหมายประจำปี`
+      : `${fullTime ? "Full-time: 24 silver/year replaces wages and job advancement" : "Part-time: keep job pay and advancement, no stipend or income without a job"}. ${q.remainingYears} years left with any yearly focus.`;
+  }
   // Exact authored fragment, scoped to this quote; preserve duration/attendance copy.
   return courseDescription(q, language).replace(
     language === "th" ? "24 เหรียญต่อปี" : "24 coins/year",
@@ -53,6 +62,7 @@ export function currentDecisionText(
   decision: Decision,
   life: Life,
   language: Language,
+  short = false,
 ): Decision {
   const d = decisionText(decision, life, language);
   if (life.ruleset !== "expanded-1" || !d.id.startsWith("expanded.")) return d;
@@ -60,7 +70,7 @@ export function currentDecisionText(
     th = language === "th";
   const adaptQuote = (text: string, q: EducationQuote) =>
     text
-      .replace(fundingDescription(q, language), funding(q, language))
+      .replace(fundingDescription(q, language), funding(q, language, short))
       .replace(
         ew("policy", language),
         ew("policy", language).replace(
@@ -78,7 +88,7 @@ export function currentDecisionText(
     if (key === "training-quote" && quote)
       result = result.replace(
         courseDescription(quote as TrainingQuote, language),
-        course(quote as TrainingQuote, language),
+        course(quote as TrainingQuote, language, short),
       );
     if (key === "sword-mentor") {
       const q = quoteSwordMentor(life);
@@ -120,7 +130,7 @@ export function currentDecisionText(
           const q = quoteTraining(life, role, "full-time");
           description = description.replace(
             courseDescription(q, language),
-            course(q, language),
+            course(q, language, short),
           );
         }
         if (action === "mode-full-time")
