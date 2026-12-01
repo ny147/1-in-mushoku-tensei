@@ -131,6 +131,7 @@ export function expandedChoiceEffects(
         "แสดงคะแนนประเมินและพรสวรรค์ที่มีอยู่ ไม่ได้มอบพรสวรรค์ใหม่",
       ),
     ];
+  if (key === "school-year" && action === "withdraw") return [text("Enrollment ends immediately", "สิ้นสุดสถานะนักศึกษาทันที")];
   if (key === "school-year")
     return [
       focus("Read & learn", "อ่านและเรียนรู้"),

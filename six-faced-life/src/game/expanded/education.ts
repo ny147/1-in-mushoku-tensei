@@ -8,7 +8,7 @@ import {
 import { sameHouseSponsorship } from "./house-sponsorship";
 import type { ExpandedLife, RegionId } from "../types";
 import { ensureEducationAccess } from "./education-access-state";
-import { fact, worldYear } from "./facts";
+import { entry, fact, worldYear } from "./facts";
 import { canRelocate, inCustody } from "./succession-restrictions";
 import { clamp } from "./random";
 import { getProgression } from "../progression";
@@ -184,13 +184,49 @@ export function applyEducationYear(life: ExpandedLife, guildJob = false) {
       fact(life, "education", "graduated");
     }
   } else if (e.probation) {
-    e.stage = "withdrawn";
-    e.scholarship = false;
-    if (life.expansion.finance?.purposes.university)
-      refundEducation(life, "university");
-    fact(life, "education", "withdrawn");
+    endEnrollment(life);
   } else {
     e.probation = true;
     fact(life, "education", "probation");
   }
+}
+
+function endEnrollment(life: ExpandedLife) {
+  const education = life.expansion.education;
+  if (education.stage !== "university") return;
+  education.stage = "withdrawn";
+  education.scholarship = false;
+  delete education.guildJobYear;
+  refundEducation(life, "university");
+  fact(life, "education", "withdrawn");
+}
+
+export function withdrawUniversity(life: ExpandedLife) {
+  if (life.expansion.education.stage !== "university") return;
+  endEnrollment(life);
+  if (life.expansion.career.role === "student") {
+    life.expansion.career.role = "child";
+    life.career = "child";
+    life.progression = getProgression(life);
+    syncCareerNode(life);
+  }
+}
+
+export function recordStudyYear(life: ExpandedLife) {
+  const { stage, probation, successfulYears } = life.expansion.education;
+  const credits = `${successfulYears}/4`;
+  let en = `You earned a year of study credit (${credits}).`;
+  let th = `คุณได้รับหน่วยกิตประจำปี (สะสม ${credits} ปี)`;
+  if (stage === "graduated") {
+    en += " You graduated from Ranoa.";
+    th += " คุณสำเร็จการศึกษาจากราโนอาแล้ว";
+  } else if (stage === "withdrawn") {
+    en = `A second unsuccessful study year ended your enrollment. Study credit: ${credits}.`;
+    th = `คุณเรียนไม่ผ่านอีกปีหลังติดภาคทัณฑ์ จึงพ้นสภาพนักศึกษา (เรียนผ่าน ${credits} ปี)`;
+  } else if (probation) {
+    en = `No credit this year. You are on academic probation (${credits} years credited).`;
+    th = `ปีนี้ไม่ได้หน่วยกิต คุณติดภาคทัณฑ์ (เรียนผ่าน ${credits} ปี)`;
+  }
+  entry(life, "education-choice", "University study year", en, "training");
+  life.history.at(-1)!.message = { key: "expanded.education-choice", params: { title: "ปีการศึกษาที่มหาวิทยาลัย", text: th } };
 }

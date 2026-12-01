@@ -304,3 +304,5 @@ Short is the default when the game opens. The control above the choices also
 applies to the result. English and Thai summaries cover story prompts, longer
 choices and education quotes. Full restores the original narrative and terms.
 Already brief choices and text without a reviewed summary use their full wording.
+
+Expanded university students can keep studying across ordinary years without annual confirmation. The Chronicle records credit, probation, and loss of enrollment. Review enrollment in Optional activities to withdraw. Graduation still requires four credited years.

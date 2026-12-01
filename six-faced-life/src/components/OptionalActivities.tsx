@@ -26,6 +26,7 @@ const names: Record<Activity, readonly [string, string]> = {
   "sword-mentor": ["Seek a sword mentor", "หาอาจารย์ดาบ"],
   assessment: ["Talent assessment", "ประเมินความสามารถ"],
   university: ["University admission", "สมัครมหาวิทยาลัย"],
+  "school-year": ["Review university enrollment", "ทบทวนการเรียนมหาวิทยาลัย"],
   "guild-jobs": ["Guild jobs", "งานพิเศษของกิลด์"],
   travel: ["Plan a move", "วางแผนย้ายถิ่น"],
   courtship: ["Meet someone", "ทำความรู้จักใครสักคน"],
