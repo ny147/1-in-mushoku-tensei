@@ -51,6 +51,8 @@ it("offers a penniless noble an extension and unpaid service and preserves the d
   const loaded = JSON.parse(JSON.stringify(life)) as typeof life;
   expect(validHouseServiceState(loaded.expansion.house?.service, loaded)).toBe(true);
   expect(houseServiceDecision(loaded)).toMatchObject({
+    title: "A Request from the Local Noble Family",
+    localized: { title: "คำขอจากตระกูลขุนนางท้องถิ่น" },
     requiresManual: true,
     choices: expect.arrayContaining([
       expect.objectContaining({ id: "expanded.house-request.pay", disabled: true }),
