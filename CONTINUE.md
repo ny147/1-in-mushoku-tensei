@@ -204,6 +204,10 @@ On Node 22.16.0, `npm test` passed 797 tests in 94 files in 74.73 seconds,
 down from 859 tests in 95 files in 80.80 seconds before the first pass.
 `npm run build` passed with the existing Vite chunk-size warning.
 
+# Local noble-family request title — 2026-12-01
+
+The existing `expanded.house-request` decision is titled “A Request from the Local Noble Family” in English and “คำขอจากตระกูลขุนนางท้องถิ่น” in Thai.
+
 # House sponsorship and royal marriage — Stage 3, 2026-11-25
 
 PR #35 is merged into `main` at `55315b9`. The
