@@ -132,7 +132,7 @@ function Game() {
   const [speed, setSpeed] = useState(1);
   const [auto, setAuto] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [outcome, setOutcome] = useState<ChoiceResult | null>(null);
+  const [choiceResults, setOutcome] = useState<Record<Language, ChoiceResult> | null>(null);
   const [focusTarget, setFocusTarget] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const [loadFailed, setLoadFailed] = useState(!!initial.error);
@@ -166,6 +166,7 @@ function Game() {
         : life
           ? languageOf(life)
           : draftLanguage;
+  const outcome = choiceResults?.[language] ?? null;
   const t = useCallback(
     (
       key: string | null | undefined,
@@ -234,6 +235,7 @@ function Game() {
     if (!dirty.current) return;
     const important =
       life?.id !== previousLife.current?.id ||
+      life?.language !== previousLife.current?.language ||
       life?.age !== previousLife.current?.age ||
       life?.pending !== previousLife.current?.pending ||
       life?.phase !== previousLife.current?.phase ||
@@ -350,18 +352,28 @@ function Game() {
     if (preview && next === 'archive' && !lifeId) { navigation.returnToArchive(); return; }
     navigate(next, {lifeId});
   }
-  function startNew(
-    name: string,
-    region?: RegionId,
-    selectedLanguage: Language = draftLanguage,
-  ) {
-    updateLife(() => createLife({ name, region, language: selectedLanguage }));
+  function rememberLanguage(selectedLanguage: Language) {
     setPreferredLanguage(selectedLanguage);
     try {
       writeLanguagePreference(window.localStorage, selectedLanguage);
     } catch {
       /* Preference storage is optional. */
     }
+  }
+  function switchLanguage() {
+    const next = language === "en" ? "th" : "en";
+    rememberLanguage(next);
+    setAnnouncement("");
+    setDraftLanguage(next);
+    updateLife(current => current ? { ...current, language: next } : null);
+  }
+  function startNew(
+    name: string,
+    region?: RegionId,
+    selectedLanguage: Language = draftLanguage,
+  ) {
+    updateLife(() => createLife({ name, region, language: selectedLanguage }));
+    rememberLanguage(selectedLanguage);
     setAuto(false);
     setPlaying(false);
     setOutcome(null);
@@ -374,7 +386,9 @@ function Game() {
     const next = choose(current, id);
     if (next === current) return;
     const result = describeChoice(current, next, id);
-    setOutcome(result);
+    const other = language === "en" ? "th" : "en";
+    const alternate = describeChoice(current, { ...next, language: other }, id);
+    setOutcome(language === "en" ? { en: result, th: alternate } : { en: alternate, th: result });
     setAnnouncement(
       `${result.title} ${resultReadingText(result, t(result.text), language, readingMode)} ${result.changes.join(". ")}`,
     );
@@ -621,6 +635,13 @@ function Game() {
                                 : "One lifetime, one choice at a time.",
                       )}
                     </p>
+                    {showTime && (
+                      <button type="button" className="button secondary" onClick={switchLanguage}>
+                        {language === "th" ? "ภาษา" : "Language"} · <span lang={language === "th" ? "en" : "th"}>
+                          {language === "th" ? "English" : "ไทย"}
+                        </span>
+                      </button>
+                    )}
                   </div>
                   {showTime && (
                     <div className="age-display">

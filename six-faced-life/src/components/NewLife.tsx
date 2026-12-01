@@ -96,7 +96,7 @@ export function NewLife({
           </select>
           <p id="life-language-help" className="language-help">
             {t(
-              "Language stays with this life. Existing lives keep their language.",
+              "You can switch languages in your chronicle while playing.",
             )}
           </p>
           <label htmlFor="name">

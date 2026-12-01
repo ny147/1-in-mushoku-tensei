@@ -391,8 +391,8 @@ export const UI_TH: Record<string, string> = {
   "% of new lives": "% ของชีวิตใหม่",
   "A birthplace is a beginning, not a boundary. Travel opportunities can appear as your life unfolds.":
     "บ้านเกิดคือจุดเริ่มต้น ไม่ใช่ขอบเขต โอกาสเดินทางอาจปรากฏระหว่างชีวิต",
-  "Language stays with this life. Existing lives keep their language.":
-    "ภาษานี้จะอยู่กับชีวิตใหม่ตลอดไป ชีวิตเดิมยังใช้ภาษาเดิม",
+  "You can switch languages in your chronicle while playing.":
+    "คุณเปลี่ยนภาษาได้ในหน้าบันทึกชีวิตระหว่างเล่น",
 };
 
 const DESCRIPTION_TH: Record<string, string> = {
