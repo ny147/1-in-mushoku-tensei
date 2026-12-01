@@ -683,6 +683,8 @@ it.each(["en", "th"] as const)("plays Orsted’s optional ledger story manually 
   manual(thai ? "ลายเซ็นของเสมียน" : "The clerk’s signature");
   fireEvent.click(screen.getByRole("button", {name: thai ? /^ปกปิดตัวพยาน/ : /^Protect the witness/}));
   const result = screen.getByRole("region", {name: thai ? "ทางเลือกของคุณ" : "Your choice"});
+  expect(within(result).getByText(thai ? /ปิดชื่อพยาน.*\+2/ : /witness unnamed.*\+2/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("radio", { name: thai ? "แบบเต็ม" : "Full" }));
   expect(within(result).getByText(thai ? /คุณส่งใบรับเสบียงโดยปกปิดชื่อเสมียน.*\+2/ : /withheld the clerk’s name.*\+2/)).toBeTruthy();
   const saved = loadGame(window.localStorage).data.active as ExpandedLife;
   expect(saved.expansion.politics.orstedLedger).toBe("protected");

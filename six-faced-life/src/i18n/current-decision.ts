@@ -73,7 +73,10 @@ export function currentDecisionText(
       .replace(fundingDescription(q, language), funding(q, language, short))
       .replace(
         ew("policy", language),
-        ew("policy", language).replace(
+        short ? (th
+          ? "กู้ปลอดดอกเบี้ย จ่าย 10% ของรายได้ส่วนเกินหลังหักค่าใช้จ่ายจำเป็นต่อปี (ขั้นต่ำ 1 เหรียญเงินเมื่อจ่ายไหว) พักหนี้เมื่อเดือดร้อนหรือเรียนมหาวิทยาลัย ไม่หักเงินออม"
+          : "Interest-free: repay 10% of annual earned surplus after necessities (min. 1 silver if affordable). Hardship or university pauses repayment. Savings stay yours.")
+          : ew("policy", language).replace(
           th ? "1 เหรียญเมื่อ" : "1 coin when",
           th ? "1 เหรียญเงินเมื่อ" : "1 silver when",
         ),

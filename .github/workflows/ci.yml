@@ -40,7 +40,7 @@ jobs:
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci
-      - name: Exercise reward shortcuts in isolated Chrome
+      - name: Switch reading modes in isolated Chrome
         run: |
           python -m pip install --quiet selenium
           npm run dev -- --port 5174 > "$RUNNER_TEMP/ranoa.log" 2>&1 &
@@ -93,6 +93,8 @@ jobs:
                   choice.click()
                   narrative=wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.outcome-narrative'))
                   cycle(narrative)
+                  find('button','Open University Admission' if mentor else 'เปิดเมนูสมัครมหาวิทยาลัย').click()
+                  cycle(wait.until(lambda d:d.find_element(By.CSS_SELECTOR,'.decision-narrative')))
                   assert b.execute_script('return document.documentElement.scrollWidth <= innerWidth+1')
           PY
       - name: Test and build production assets
