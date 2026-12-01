@@ -116,6 +116,8 @@ const optionSummaries: Record<Language, Map<string, string>> = {
 // outside a matched phrase stay in the description.
 const phrases: Record<Language, readonly (readonly [string, string])[]> = {
   en: [
+    ["Practice one style at a time. Each keeps its own experience. Self-practice reaches Advanced.","One style at a time; separate XP. Solo practice reaches Advanced."],
+    ["Forfeit the paid fee and unfinished training time. Keep all sword experience and earned ranks.","Lose the fee and unfinished training. Keep all sword XP and ranks."],
     ["If any house funds are spent, one full year of local house service is due after completion or withdrawal. Unused house silver returns to that house.", "Spend any house funds: owe 1 full local service year after finishing or withdrawing. Unused silver returns to the house."],
     ["payable only at boarding.", "pay only on boarding."],
     ["chance to survive under permanent exile. Failure means immediate death.", "survival in permanent exile; failure means immediate death."],
@@ -150,6 +152,9 @@ const phrases: Record<Language, readonly (readonly [string, string])[]> = {
     ["No personal savings or nonexistent assets are seized.", "No savings or nonexistent assets seized."],
   ],
   th: [
+    ["ฝึกครั้งละหนึ่งรูปแบบ แต่ละรูปแบบเก็บประสบการณ์แยกกัน ฝึกเองได้ถึงขั้นสูง","ฝึกทีละรูปแบบ เก็บประสบการณ์แยก ฝึกเองได้ถึงขั้นสูง"],
+    ["เสียค่าฝึกที่จ่ายแล้วและเวลาฝึกที่ยังไม่สำเร็จ เก็บประสบการณ์และระดับดาบที่ได้มาไว้","เสียค่าฝึกและเวลาที่ฝึกค้าง แต่คงประสบการณ์และระดับดาบ"],
+    ["การดูแล กายวิภาค และการรู้ว่าเมื่อใดเวทมนตร์เพียงอย่างเดียวไม่พอ","การดูแล กายวิภาค และข้อจำกัดของเวท"],
     ["หากใช้เงินตระกูลไปแล้ว ต้องรับงานให้ตระกูลในท้องถิ่นหนึ่งปีเต็มหลังจบหรือถอนตัว เงินที่ยังไม่ได้ใช้จะคืนตระกูลเดิม", "ใช้เงินตระกูลเมื่อใด ต้องรับใช้ในท้องถิ่น 1 ปีเต็มหลังจบหรือถอนตัว เงินที่เหลือคืนตระกูลเดิม"],
     ["จ่ายเมื่อขึ้นเรือเท่านั้น", "จ่ายเฉพาะตอนขึ้นเรือ"],
     ["หากพลาดจะเสียชีวิตทันที", "พลาดคือตายทันที"],
