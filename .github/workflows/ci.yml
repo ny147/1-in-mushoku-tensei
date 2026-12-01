@@ -121,6 +121,35 @@ jobs:
                   full=options()
                   compare(short,full,2)
                   assert stored()==initial
+                  audit=b.execute_async_script("""
+                    const done=arguments[0];
+                    Promise.all([import('/src/game/events.ts'),import('/src/game/engine.ts'),import('/src/i18n/current-decision.ts'),
+                      import('/src/i18n/short-option-text.ts'),import('/src/i18n/short-decision-text.ts'),import('/src/i18n/messages.ts'),import('/src/i18n/expanded.ts')]).then(([catalog,engine,ui,opt,previous,msg,expanded])=>{
+                      const rows={};
+                      for (const lang of ['en','th']) {
+                        for (const expandedRules of [false,true]) {
+                          let total=0,old=0,now=0;const long=[];
+                          const life=engine.createLife({seed:1,ruleset:expandedRules?'expanded-1':'legacy-1',language:lang});
+                          life.phase='alive'; life.age=25;
+                          const ids=expandedRules?Object.keys(expanded.EXPANDED_COPY).map(k=>'expanded.'+k):catalog.EVENTS.map(e=>e.id);
+                          for (const id of ids) {
+                            life.pending=id;
+                            const card=engine.getDecision(life);if(!card)continue;
+                            const full=ui.currentDecisionText(card,life,lang);
+                            const compact=ui.currentDecisionText(card,life,lang,true);
+                            compact.choices.forEach((c,i)=>{
+                              const f=msg.translate(lang,full.choices[i].description),s=msg.translate(lang,c.description);
+                              const prior=previous.shortDecisionText(s,lang),after=opt.shortOptionText(s,lang);
+                              total++;if(prior!==f)old++;if(after!==f)now++;else if(f.length>=85)long.push([c.id,f]);
+                            });
+                          }
+                          rows[lang+(expandedRules?'Expanded':'Legacy')]={total,old,now,long};
+                        }
+                      }
+                      done(rows);
+                    }).catch(e=>done(String(e)));
+                  """)
+                  print('Option audit',audit)
                   print('Verified 4 noble options per language, disabled payment, funding options, unchanged saves and layout at',width)
           PY
       - name: Test and build production assets

@@ -385,7 +385,19 @@ export function DecisionPanel({
             {decision.choices.map((choice) => {
               const cost = choice.cost ?? 0;
               const disabled = choice.disabled || cost > life.coins;
-              const effects = choiceEffects(life, choice, life.language ?? "en");
+              const fullDescription = t(choice.description);
+              const summary = mode === "short" ? shortOptionText(fullDescription, language) : fullDescription;
+              const preview = choiceEffects(life, choice, language);
+              const costText = cost > 0 ? t(`Costs ${cost} silver`) : "";
+              // Legacy options often list the same stat/cost in both the narrative
+              // and the live preview. Keep a single copy of each exact fact.
+              const description = mode === "short" && summary.includes(" · ")
+                ? summary.split(" · ").filter(part => part !== costText)
+                    .filter(part => !preview.includes(part)).join(" · ")
+                : summary;
+              const effects = mode === "short" && description
+                ? preview.filter(effect => effect !== choice.description && effect !== fullDescription)
+                : preview;
               return (
                 <button
                   className="choice"
@@ -396,15 +408,15 @@ export function DecisionPanel({
                   <span className="choice-dot" />
                   <span>
                     <strong>{t(choice.label)}</strong>
-                    <small>
-                      {mode === "short" ? shortOptionText(t(choice.description), language) : t(choice.description)}
-                      {cost > 0 && <> · {t(`Costs ${cost} silver`)}</>}
+                    {(description || cost > 0) && <small>
+                      {description}
+                      {cost > 0 && <>{description && " · "}{costText}</>}
                       {t(
                         cost > life.coins
                           ? ` · Need ${cost - life.coins} more silver`
                           : "",
                       )}
-                    </small>
+                    </small>}
                     {effects.length > 0 && (
                       <small className="choice-effects">
                         <b>
