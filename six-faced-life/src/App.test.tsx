@@ -807,6 +807,17 @@ describe("Ranoa admission reward shortcut", () => {
       fireEvent.click(screen.getByRole("checkbox", { name: "Watch mode" }));
       fireEvent.click(screen.getByRole("button", { name: "Play time" }));
     }
+    const toggle = (full: boolean) => fireEvent.click(screen.getByRole("radio", {
+      name: language === "th" ? (full ? "แบบเต็ม" : "แบบย่อ") : (full ? "Full" : "Short"),
+    }));
+    const rewardButton = screen.getByText(label).closest("button")!;
+    if (offered) {
+      const short = rewardButton.textContent!;
+      toggle(true);
+      expect(rewardButton.textContent!.length).toBeGreaterThan(short.length);
+      toggle(false);
+      expect(rewardButton.textContent).toBe(short);
+    }
     fireEvent.click(screen.getByText(label).closest("button")!);
     expect(document.activeElement?.id).toBe("outcome-heading");
     const link = screen.queryByRole("button", { name: language === "th" ? "เปิดเมนูสมัครมหาวิทยาลัย" : "Open University Admission" });
@@ -815,6 +826,12 @@ describe("Ranoa admission reward shortcut", () => {
       return;
     }
     expect(link).toBeTruthy();
+    const narrative = document.querySelector(".outcome-narrative")!;
+    const short = narrative.textContent!;
+    toggle(true);
+    expect(narrative.textContent!.length).toBeGreaterThan(short.length);
+    toggle(false);
+    expect(narrative.textContent).toBe(short);
     const rewarded = loadGame(localStorage).data.active!;
     link!.focus();
     fireEvent.click(link!);
