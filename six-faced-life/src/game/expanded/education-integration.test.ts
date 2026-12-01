@@ -39,6 +39,15 @@ describe("education full flows and endings", () => {
     expect(setFocus(life, "work")).toBe(life);
     expect(appoint(life, "laborer")).toBe(false);
     life.expansion.education.probation = !scholarship;
+    const review = restore(openActivity(life, "school-year") as ExpandedLife);
+    expect(review.age).toBe(life.age);
+    expect(review.rng).toBe(life.rng);
+    expect(advance(review, "year")).toBe(review);
+    const left = choose(review, "expanded.school-year.withdraw") as ExpandedLife;
+    expect(left.age).toBe(life.age);
+    expect(left.expansion.education.stage).toBe("withdrawn");
+    expect(left.pending).toBe("expanded.work");
+    expect(isLife(left)).toBe(true);
     const finance = structuredClone(life.expansion.finance!.purposes.university);
     const budget = life.expansion.education.budget;
     for (let year = 1; year <= 2; year++) {
@@ -64,15 +73,20 @@ describe("education full flows and endings", () => {
       expect(worked.expansion.education.budget).toBe(budget);
       expect(worked.expansion.finance!.purposes.university).toEqual(finance);
       expect(worked.history.filter((entry) => entry.title === "Guild job completed")).toHaveLength(year);
-      life = choose(worked, "expanded.school-year.study") as ExpandedLife;
+      expect(worked.pending).toBeNull();
+      expect(worked.history.at(-1)?.title).toBe("Guild job completed");
+      life = worked;
     }
+    const nextDecision = advance(restore(life), "decision");
     for (let year = 1; year <= 4; year++) {
       life = advance(life, "year") as ExpandedLife;
       expect(life.expansion.education.successfulYears).toBe(year);
       expect(life.expansion.economy.lastIncome).toBe(0);
       expect(life.coins).toBe(12);
-      if (year < 4) life = choose(life, "expanded.school-year.study") as ExpandedLife;
+      expect(life.history.at(-1)?.text).toContain(`${year}/4`);
+      if (year < 4) expect(life.pending).toBeNull();
     }
+    expect(life).toEqual(nextDecision);
     expect(life.age).toBe(26);
     expect(life.expansion.education.stage).toBe("graduated");
     const graduation = restore(life);

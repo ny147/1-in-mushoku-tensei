@@ -14,7 +14,7 @@ import { draw, clamp } from "./random";
 import { getExpandedDecision, applyExpandedChoice } from "./events";
 import { entry, worldYear } from "./facts";
 import { applyEconomyYear, checkSurvival } from "./economy";
-import { applyEducationYear } from "./education";
+import { applyEducationYear, recordStudyYear } from "./education";
 import { MAGIC_SCHOOLS } from "../progression";
 import { applyCareerYear } from "./careers";
 import { applyHistoryYear } from "./history";
@@ -340,7 +340,9 @@ function year(life: ExpandedLife) {
   if (!governing) creditMentorStudy(life);
   if (!governing && !attendingFullTime && assignment === null) creditRikarisuWork(life);
   const attending = education.stage === "university";
+  const studyYear = attending && !governing && !guildJob;
   if (!governing) applyEducationYear(life, guildJob);
+  if (studyYear) recordStudyYear(life);
   const priorRole = life.expansion.career.role;
   if (!governing && (assignment === null || assignment === "creditor")) {
     applyCareerYear(life, attendingFullTime || attending, assignment);
@@ -376,9 +378,10 @@ function year(life: ExpandedLife) {
   if (life.age === 5) due.push("expanded.practice");
   if (life.age === 8) due.push("expanded.assessment");
   if (life.age === 15) due.push("expanded.work", "expanded.university");
-  if (!governing && life.expansion.education.stage === "university")
-    due.push("expanded.school-year");
-  if (!due.length && life.age - life.expansion.lastRandom >= 3) {
+  const enrolledYear = !governing && education.stage === "university";
+  if (enrolledYear && studyYear && education.probation) due.push("expanded.school-year");
+  // Enrolled years previously occupied the annual event slot, suppressing its RNG draw.
+  if (!enrolledYear && !due.length && life.age - life.expansion.lastRandom >= 3) {
     const factionOfferChance = 0.175;
     const orstedLimit = factionEligible(life, "orsted") ? factionOfferChance : 0;
     const hitogamiLimit =
@@ -427,7 +430,7 @@ function year(life: ExpandedLife) {
   life.expansion.queue = due;
   if (!governing) queueReadySwordTrial(life);
   drain(life);
-  if (!life.pending)
+  if (!life.pending && !studyYear && !guildJob)
     entry(
       life,
       "year",

@@ -33,6 +33,7 @@ import {
   assessTalent,
   bookGuildJob,
   enrollUniversity,
+  withdrawUniversity,
   moveByOrdinaryTravel,
   travelCost,
 } from "./education";
@@ -83,6 +84,7 @@ export const MANUAL = new Set([
   "defect",
   "defense",
   "assignment",
+  "school-year",
 ]);
 export function getExpandedDecision(life: ExpandedLife): Decision | null {
   const decision = getExpandedDecisionSnapshot(life);
@@ -522,6 +524,10 @@ export function applyExpandedChoice(
   if (key === "assessment" && action === "take") assessTalent(life);
   if (key === "university" && action === "enroll") enrollUniversity(life);
   if (key === "guild-jobs" && action === "accept") bookGuildJob(life);
+  if (key === "school-year" && action === "withdraw") {
+    withdrawUniversity(life);
+    queue("work");
+  }
   if (key === "school-year" && action === "study") life.focus = "study";
   if (key === "work" && ["farmer", "laborer"].includes(action))
     appoint(life, action as "farmer" | "laborer");

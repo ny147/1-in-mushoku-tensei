@@ -134,6 +134,12 @@ export const EXPANDED_COPY: Record<string, EventCopy> = {
         "คุณกำหนดให้การเรียนเป็นเป้าหมายประจำปี",
       ],
       later,
+      withdraw: [
+        "Withdraw from university",
+        "ถอนตัวจากมหาวิทยาลัย",
+        "End enrollment, cancel any booked guild job and settle unused university funding.",
+        "สิ้นสุดการเรียน ยกเลิกงานกิลด์ที่จองไว้ และคืนเงินทุนการศึกษาส่วนที่ยังไม่ได้ใช้ตามแหล่งทุน",
+      ],
     },
   ),
   work: event(

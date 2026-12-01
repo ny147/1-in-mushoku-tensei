@@ -1,3 +1,7 @@
+# University study years — 2026-12-01
+
+Ordinary credited years now record actual progress in the Chronicle. First academic failure opens the existing study review. Students can review enrollment and withdraw under Optional activities. Existing pending study choices remain playable.
+
 # Individual Chronicle option descriptions — 2026-12-01
 
 Short uses reviewed bilingual wording inside decision buttons, including disabled house payments, deadlines, service obligations, and live quotes. Full restores the original terms before the player commits.
