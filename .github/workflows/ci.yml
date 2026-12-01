@@ -40,7 +40,7 @@ jobs:
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci
-      - name: Switch languages on a pending noble-family request
+      - name: Verify option descriptions before selection
         run: |
           python -m pip install --quiet selenium
           npm run dev -- --port 5174 > "$RUNNER_TEMP/ranoa.log" 2>&1 &
@@ -107,7 +107,7 @@ jobs:
                   const done=arguments[0];
                   Promise.all([import('/src/game/engine.ts'),import('/src/game/storage.ts')]).then(([e,s])=>{
                     const l=e.createLife({seed:1,language:'th'});l.phase='alive';l.age=20;l.pending=null;l.coins=0;
-                    l.expansion.economy.familyFunds=0;l.stats.knowledge=40;l.training.magicXp=60;
+                    delete l.expansion.social;l.expansion.queue=[];l.expansion.economy.familyFunds=0;l.stats.knowledge=40;l.training.magicXp=60;
                     l.expansion.genetics.magicTalent=false;l.expansion.genetics.academicTalent=false;
                     const n=e.openActivity(l,'university');s.saveGame(localStorage,{version:1,active:n,archive:[]});done(n.pending);
                   }).catch(e=>done(String(e)))
