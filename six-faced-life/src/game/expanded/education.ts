@@ -184,14 +184,14 @@ export function applyEducationYear(life: ExpandedLife, guildJob = false) {
       fact(life, "education", "graduated");
     }
   } else if (e.probation) {
-    withdrawUniversity(life);
+    endEnrollment(life);
   } else {
     e.probation = true;
     fact(life, "education", "probation");
   }
 }
 
-export function withdrawUniversity(life: ExpandedLife) {
+function endEnrollment(life: ExpandedLife) {
   const education = life.expansion.education;
   if (education.stage !== "university") return;
   education.stage = "withdrawn";
@@ -199,6 +199,17 @@ export function withdrawUniversity(life: ExpandedLife) {
   delete education.guildJobYear;
   refundEducation(life, "university");
   fact(life, "education", "withdrawn");
+}
+
+export function withdrawUniversity(life: ExpandedLife) {
+  if (life.expansion.education.stage !== "university") return;
+  endEnrollment(life);
+  if (life.expansion.career.role === "student") {
+    life.expansion.career.role = "child";
+    life.career = "child";
+    life.progression = getProgression(life);
+    syncCareerNode(life);
+  }
 }
 
 export function recordStudyYear(life: ExpandedLife) {

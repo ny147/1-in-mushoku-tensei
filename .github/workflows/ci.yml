@@ -40,6 +40,8 @@ jobs:
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci
+      - name: Test and build production assets
+        run: npm run build:vercel
       - name: Verify university study through the Chronicle
         run: |
           python -m pip install --quiet selenium
@@ -75,8 +77,9 @@ jobs:
                       return wait.until(lambda d:next((e for e in d.find_elements(By.TAG_NAME,tag) if e.is_displayed() and e.text.startswith(label)),False))
                   def life(): return b.execute_script('return JSON.parse(localStorage.getItem(arguments[0])).active',key)
                   def reset():
+                      b.get('http://127.0.0.1:5174/robots.txt')
                       b.execute_script('localStorage.setItem(arguments[0],arguments[1])',key,original)
-                      b.refresh()
+                      b.get('http://127.0.0.1:5174/?view=chronicle')
                   def activity(label):
                       el=find('summary','Optional activities' if lang=='en' else 'กิจกรรมที่เลือกทำได้')
                       if not el.find_element(By.XPATH,'..').get_dom_attribute('open'): el.click()
@@ -90,7 +93,7 @@ jobs:
                   for year in range(1,5):
                       find('button','+1 year' if lang=='en' else '+1 ปี').click()
                       l=life()
-                      assert l['expansion']['education']['successfulYears']==year
+                      assert l['expansion']['education']['successfulYears']==year, (year,l['age'],l['focus'],l['pending'],l['expansion']['education'],l['history'][-1])
                       assert l['focus']=='study'
                       if year<4: assert l['pending'] is None
                       assert str(year)+'/4' in l['history'][-1]['text']
@@ -100,8 +103,6 @@ jobs:
                   assert life()==l
                   print('Verified optional review, withdrawal and reload; four +1 years matched Next decision.',lang,width)
           PY
-      - name: Test and build production assets
-        run: npm run build:vercel
       - name: Check Vercel configuration syntax
         run: node -e "JSON.parse(require('node:fs').readFileSync('vercel.json', 'utf8'))"
       - name: Retain diagnostic build
