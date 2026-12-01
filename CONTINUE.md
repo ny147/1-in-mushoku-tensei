@@ -1,3 +1,7 @@
+# Individual Chronicle option descriptions — 2026-12-01
+
+Short uses reviewed bilingual wording inside decision buttons, including disabled house payments, deadlines, service obligations, and live quotes. Full restores the original terms before the player commits.
+
 # In-game language switch — 2026-12-01
 
 The active chronicle has a language switch under the character’s name. It saves the active life’s language and the preference for future lives. Completed archives keep their recorded language.

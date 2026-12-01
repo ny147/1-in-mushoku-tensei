@@ -40,6 +40,118 @@ jobs:
           package-manager-cache: false
       - name: Install locked dependencies
         run: npm ci
+      - name: Verify option descriptions before selection
+        run: |
+          python -m pip install --quiet selenium
+          npm run dev -- --port 5174 > "$RUNNER_TEMP/ranoa.log" 2>&1 &
+          for attempt in {1..30}; do curl -fsS http://127.0.0.1:5174/ >/dev/null && break; sleep 1; done
+          python - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.keys import Keys
+          from selenium.webdriver.support.ui import WebDriverWait
+          for width in [1280,390]:
+              options=webdriver.ChromeOptions()
+              options.add_argument('--headless=new')
+              with webdriver.Chrome(options=options) as b:
+                  b.execute_cdp_cmd('Emulation.setDeviceMetricsOverride',dict(width=width,height=850,deviceScaleFactor=1,mobile=width<600))
+                  b.get('http://127.0.0.1:5174/')
+                  result=b.execute_async_script("""
+                    const done=arguments[0];
+                    Promise.all(['origins','house-service','house-state','social-state','facts'].map(n=>import('/src/game/expanded/'+n+'.ts')).concat(import('/src/game/storage.ts'))).then(([o,h,hs,ss,f,storage])=>{
+                      let l=o.createExpandedLife({seed:4,region:'ranoa',language:'en'});
+                      Object.assign(l,{phase:'alive',age:20,pending:null,coins:0});
+                      l.expansion.queue=[];l.expansion.standing.status='noble';l.stats.health=80;
+                      l.expansion.social.association=ss.associationForRegion('ranoa','earned',f.worldYear(l));
+                      l=hs.activateHouseState(l);l.age+=3;h.advanceHouseYear(l);l.pending=h.nextHouseDecision(l);
+                      done(storage.saveGame(localStorage,{version:1,active:l,archive:[]}) && l.pending);
+                    }).catch(e=>done(String(e)));
+                  """)
+                  assert result=='expanded.house-request',result
+                  b.get('http://127.0.0.1:5174/?view=chronicle')
+                  wait=WebDriverWait(b,12)
+                  def title(expected):
+                      wait.until(lambda d:d.find_element(By.ID,'decision-heading').text==expected)
+                  def change(target):
+                      button=wait.until(lambda d:next((e for e in d.find_elements(By.TAG_NAME,'button') if e.is_displayed() and target in e.text and '·' in e.text),False))
+                      button.click()
+                  english='A Request from the Local Noble Family'
+                  thai='คำขอจากตระกูลขุนนางท้องถิ่น'
+                  title(english)
+                  def options(): return b.execute_script("return [...document.querySelectorAll('.choice')].map(e=>[e.querySelector('strong').textContent,e.querySelector('small').textContent,e.disabled])")
+                  def mode(index): b.find_elements(By.CSS_SELECTOR,'input[name="choice-reading-mode"]')[index].click()
+                  def stored(): return b.execute_script("return JSON.stringify(Object.entries(localStorage))")
+                  def compare(short,full,count):
+                      assert len(short)==len(full)>=count
+                      assert sum(a[1]!=z[1] for a,z in zip(short,full))>=count,(short,full)
+                      assert [(a[0],a[2]) for a in short]==[(a[0],a[2]) for a in full]
+                  initial=stored()
+                  short=options()
+                  mode(1)
+                  full=options()
+                  compare(short,full,4)
+                  assert any(a[2] and a[1]!=z[1] for a,z in zip(short,full))
+                  mode(0)
+                  assert options()==short and stored()==initial
+                  change('ไทย')
+                  title(thai)
+                  assert b.find_elements(By.CSS_SELECTOR,'input[name="choice-reading-mode"]')[0].is_selected()
+                  initial=stored()
+                  short=options()
+                  mode(1)
+                  compare(short,options(),4)
+                  mode(0)
+                  assert stored()==initial
+                  assert b.execute_script('return document.documentElement.scrollWidth <= innerWidth+1')
+                  result=b.execute_async_script("""
+                  const done=arguments[0];
+                  Promise.all([import('/src/game/engine.ts'),import('/src/game/storage.ts')]).then(([e,s])=>{
+                    const l=e.createLife({seed:1,language:'th'});l.phase='alive';l.age=20;l.pending=null;l.coins=0;
+                    delete l.expansion.social;l.expansion.queue=[];l.expansion.economy.familyFunds=0;l.stats.knowledge=40;l.training.magicXp=60;
+                    l.expansion.genetics.magicTalent=false;l.expansion.genetics.academicTalent=false;
+                    const n=e.openActivity(l,'university');s.saveGame(localStorage,{version:1,active:n,archive:[]});done(n.pending);
+                  }).catch(e=>done(String(e)))
+                  """)
+                  assert result=='expanded.university',result
+                  b.refresh()
+                  wait.until(lambda d:len(d.find_elements(By.CSS_SELECTOR,'.choice'))>=3)
+                  initial=stored()
+                  short=options()
+                  mode(1)
+                  full=options()
+                  compare(short,full,2)
+                  assert stored()==initial
+                  audit=b.execute_async_script("""
+                    const done=arguments[0];
+                    Promise.all([import('/src/game/events.ts'),import('/src/game/engine.ts'),import('/src/i18n/current-decision.ts'),
+                      import('/src/i18n/short-option-text.ts'),import('/src/i18n/short-decision-text.ts'),import('/src/i18n/messages.ts'),import('/src/i18n/expanded.ts')]).then(([catalog,engine,ui,opt,previous,msg,expanded])=>{
+                      const rows={};
+                      for (const lang of ['en','th']) {
+                        for (const expandedRules of [false,true]) {
+                          let total=0,old=0,now=0;const long=[];
+                          const life=engine.createLife({seed:1,ruleset:expandedRules?'expanded-1':'legacy-1',language:lang});
+                          life.phase='alive'; life.age=25;
+                          const ids=expandedRules?Object.keys(expanded.EXPANDED_COPY).map(k=>'expanded.'+k):catalog.EVENTS.map(e=>e.id);
+                          for (const id of ids) {
+                            life.pending=id;
+                            const card=engine.getDecision(life);if(!card)continue;
+                            const full=ui.currentDecisionText(card,life,lang);
+                            const compact=ui.currentDecisionText(card,life,lang,true);
+                            compact.choices.forEach((c,i)=>{
+                              const f=msg.translate(lang,full.choices[i].description),s=msg.translate(lang,c.description);
+                              const prior=previous.shortDecisionText(s,lang),after=opt.shortOptionText(s,lang);
+                              total++;if(prior!==f)old++;if(after!==f)now++;else if(f.length>=85)long.push([c.id,f]);
+                            });
+                          }
+                          rows[lang+(expandedRules?'Expanded':'Legacy')]={total,old,now,long};
+                        }
+                      }
+                      done(rows);
+                    }).catch(e=>done(String(e)));
+                  """)
+                  print('Option audit',audit)
+                  print('Verified 4 noble options per language, disabled payment, funding options, unchanged saves and layout at',width)
+          PY
       - name: Test and build production assets
         run: npm run build:vercel
       - name: Check Vercel configuration syntax
