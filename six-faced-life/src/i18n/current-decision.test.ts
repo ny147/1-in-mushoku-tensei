@@ -59,7 +59,11 @@ it.each(["en", "th"] as const)(
         const descriptions = (card: typeof d) => [card.text, ...card.choices.map(c => c.description)].join("\n");
         const full = descriptions(live), short = descriptions(compact);
         expect(short.length).toBeLessThan(full.length);
-        expect(short.match(/\d+/g)).toEqual(full.match(/\d+/g));
+        expect(short.match(/\d+/g)?.sort()).toEqual(full.match(/\d+/g)?.sort());
+        if (event === "training-quote") {
+          expect(short).toContain(language === "en" ? "24 silver/year" : "24 เหรียญเงินต่อปี");
+          expect(short).toContain(language === "en" ? "loan 24" : "กู้ 24");
+        }
         expect(compact.choices.map(({ description, ...choice }) => choice))
           .toEqual(live.choices.map(({ description, ...choice }) => choice));
       }

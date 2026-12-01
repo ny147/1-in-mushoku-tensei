@@ -830,6 +830,7 @@ describe("Ranoa admission reward shortcut", () => {
     expect(link).toBeTruthy();
     const narrative = document.querySelector(".outcome-narrative")!;
     const short = narrative.textContent!;
+    expect(screen.getByRole("status", { name: "" }).textContent).toContain(short);
     toggle(true);
     expect(narrative.textContent!.length).toBeGreaterThan(short.length);
     toggle(false);
