@@ -1,6 +1,6 @@
 # In-game language switch — 2026-12-01
 
-The active chronicle has a language switch under the character’s name. It saves the active life’s language and the preference for future lives. Completed archives keep their recorded language. The local noble-family request has a clearer bilingual title.
+The active chronicle has a language switch under the character’s name. It saves the active life’s language and the preference for future lives. Completed archives keep their recorded language.
 
 # Chronicle reading mode — 2026-12-01
 

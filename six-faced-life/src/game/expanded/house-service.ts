@@ -216,7 +216,7 @@ export function houseServiceDecision(life: ExpandedLife): Decision | null {
   }
   const final = id === standingId, year = worldYear(life);
   const d = courtCard(id, final ? ["The future of your title", "อนาคตของบรรดาศักดิ์"] :
-    ["A Request from the Local Noble Family", "คำขอจากตระกูลขุนนางท้องถิ่น"],
+    ["A request from the local house", "คำขอจากสกุลท้องถิ่น"],
     [`The house asks for an answer in K${year}. You have explicitly refused ${record.refusals} times.`,
      `สกุลขอคำตอบในปี K${year} คุณเลือกปฏิเสธมาแล้ว ${record.refusals} ครั้ง`]);
   courtOption(d, "service", ["Accept one year of service", "รับภาระงานหนึ่งปี"],
