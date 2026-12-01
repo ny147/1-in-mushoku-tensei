@@ -68,7 +68,7 @@ jobs:
                     }).catch(e=>done(String(e)));
                   """)
                   assert result=='expanded.house-request',result
-                  b.refresh()
+                  b.get('http://127.0.0.1:5174/?view=chronicle')
                   wait=WebDriverWait(b,12)
                   def title(expected):
                       wait.until(lambda d:d.find_element(By.ID,'decision-heading').text==expected)

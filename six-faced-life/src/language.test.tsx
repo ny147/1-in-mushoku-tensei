@@ -381,5 +381,10 @@ it("switches a pending chronicle both ways and saves only the language", () => {
   expect(screen.getByRole("heading", { name: "A familiar mind. An unfamiliar world." })).toBeTruthy();
   expect(loadGame(localStorage).data.active).toEqual(life);
   expect(localStorage.getItem("six-faced-life.language")).toBe("en");
+  fireEvent.click(screen.getByRole("button", { name: /^Listen\. Watch\. Learn\./ }));
+  const resolved = loadGame(localStorage).data.active!;
+  fireEvent.click(screen.getByRole("button", { name: /Language · ไทย/ }));
+  expect(screen.getByRole("region", { name: "ทางเลือกของคุณ" }).textContent).toContain("ความรู้ +8");
+  expect(loadGame(localStorage).data.active).toEqual({ ...resolved, language: "th" });
   view.unmount();
 });
