@@ -388,7 +388,7 @@ function year(life: ExpandedLife) {
   if (enrolledYear && studyYear && education.probation) due.push("expanded.school-year");
   // Enrolled years previously occupied the annual event slot, suppressing its RNG draw.
   if (!enrolledYear && !due.length && life.age - life.expansion.lastRandom >= 3) {
-    const factionOfferChance = 0.175;
+    const factionOfferChance = 0.20;
     const orstedLimit = factionEligible(life, "orsted") ? factionOfferChance : 0;
     const hitogamiLimit =
       orstedLimit + (factionEligible(life, "hitogami") ? factionOfferChance : 0);

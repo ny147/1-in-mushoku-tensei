@@ -52,7 +52,11 @@ describe("expanded annual transactions", () => {
       expect(canAutoChoose(life)).toBe(false);
     }
   });
-  it("offers each eligible faction in 15–20% of seeded random-event years", () => {
+  it.each([
+    { label: "both factions", blocked: null, orsted: 0.2, hitogami: 0.2 },
+    { label: "only Orsted", blocked: "hitogami", orsted: 0.2, hitogami: 0 },
+    { label: "only Hitogami", blocked: "orsted", orsted: 0, hitogami: 0.2 },
+  ] as const)("rolls the expected recruitment and ordinary event rates with $label eligible", ({ blocked, orsted, hitogami }) => {
     const life = ready();
     if (life.ruleset !== "expanded-1") throw Error("expanded");
     life.expansion.birthYear = 400;
@@ -60,19 +64,27 @@ describe("expanded annual transactions", () => {
     life.coins = 500;
     life.training.magicXp = 100;
     life.expansion.politics.contact = true;
+    if (blocked) life.expansion.politics.refused[blocked] = 425;
 
     const sampleSize = 2000;
     const offers = { orsted: 0, hitogami: 0 };
+    let randomEvents = 0;
     for (let rng = 0; rng < sampleSize; rng++) {
       const next = advance({ ...life, rng }, "year");
+      if (next.ruleset !== "expanded-1") throw Error("expanded");
       if (next.pending === "expanded.orsted") offers.orsted++;
       if (next.pending === "expanded.hitogami") offers.hitogami++;
+      if (next.expansion.lastRandom === next.age) randomEvents++;
     }
 
-    for (const count of Object.values(offers)) {
-      expect(count / sampleSize).toBeGreaterThanOrEqual(0.15);
-      expect(count / sampleSize).toBeLessThanOrEqual(0.20);
+    for (const [count, rate] of [[offers.orsted, orsted], [offers.hitogami, hitogami]]) {
+      if (rate === 0) expect(count).toBe(0);
+      else expect(Math.abs(count / sampleSize - rate)).toBeLessThan(0.025);
     }
+    const totalOffers = offers.orsted + offers.hitogami;
+    expect(Math.abs(totalOffers / sampleSize - (orsted + hitogami))).toBeLessThan(0.025);
+    const ordinaryRate = (randomEvents - totalOffers) / sampleSize;
+    expect(Math.abs(ordinaryRate - 0.25)).toBeLessThan(0.025);
   });
   it.each(["current", "pre-sword", "captured"])("allows a %s saved rival offer to be declined after reload", (saveVersion) => {
     let life = createExpandedLife({ seed: 2 });
