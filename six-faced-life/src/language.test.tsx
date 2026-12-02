@@ -24,6 +24,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+function selectThaiBirthPractice() {
+  fireEvent.change(screen.getByRole("combobox", { name: "การฝึกเวทแรกเริ่ม" }), {
+    target: { value: "water" },
+  });
+}
+
 describe("new-life language ownership", () => {
   it("contains no untranslated authored text on Thai chronicle, character, world, archive and help pages", () => {
     const life = beginLife(
@@ -117,6 +123,7 @@ describe("new-life language ownership", () => {
       ).toBeTruthy();
       expect(window.localStorage.getItem(SAVE_KEY)).toBeNull();
       expect(window.localStorage.getItem("six-faced-life.language")).toBeNull();
+      selectThaiBirthPractice();
       fireEvent.click(screen.getByRole("button", { name: "เริ่มชีวิตใหม่" }));
       const birth = loadGame(window.localStorage).data.active;
       expect(birth?.language).toBe("th");
@@ -216,6 +223,7 @@ describe("new-life language ownership", () => {
     fireEvent.change(screen.getByLabelText("Language / ภาษา"), {
       target: { value: "th" },
     });
+    selectThaiBirthPractice();
     fireEvent.click(screen.getByRole("button", { name: "เริ่มชีวิตใหม่" }));
     expect(window.localStorage.getItem(SAVE_KEY)).toBe(raw);
     expect(screen.getByRole("alert").textContent).toContain("ชีวิตที่ยังไม่จบ");
@@ -308,6 +316,7 @@ describe("new-life language ownership", () => {
     fireEvent.change(screen.getByLabelText("Language / ภาษา"), {
       target: { value: "th" },
     });
+    selectThaiBirthPractice();
     fireEvent.click(screen.getByRole("button", { name: "เริ่มชีวิตใหม่" }));
     expect(loadGame(window.localStorage).data.active?.language).toBe("th");
     expect(screen.getByText("บันทึกในเบราว์เซอร์นี้แล้ว")).toBeTruthy();
@@ -324,6 +333,7 @@ describe("new-life language ownership", () => {
     fireEvent.change(screen.getByLabelText("Language / ภาษา"), {
       target: { value: "th" },
     });
+    selectThaiBirthPractice();
     fireEvent.click(screen.getByRole("button", { name: "เริ่มชีวิตใหม่" }));
     expect(
       screen.getByRole("button", { name: "ลองบันทึกอีกครั้ง" }),

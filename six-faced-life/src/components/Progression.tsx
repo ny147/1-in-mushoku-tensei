@@ -59,7 +59,9 @@ export function StudyFocus({
         </>
       ) : (
         <p className="study-unlock">
-          {t("Choose your field of study at age eight.")}
+          {life.ruleset === "expanded-1"
+            ? `${t(school.name)} · ${t("You can switch disciplines from age eight.")}`
+            : t("Choose your field of study at age eight.")}
         </p>
       )}
       <p className="study-guidance">

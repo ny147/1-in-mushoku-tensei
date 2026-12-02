@@ -5,7 +5,8 @@ import App from "./App";
 import { BirthRecord } from "./components/NewLife";
 import { OptionalActivities } from "./components/OptionalActivities";
 import { WorldView } from "./components/WorldView";
-import { beginLife, createLife, openActivity } from "./game/engine";
+import { beginLife, choose, createLife, openActivity } from "./game/engine";
+import { setSpecialization } from "./game/simulation";
 import { createExpandedLife } from "./game/expanded/origins";
 import { loadGame, saveGame } from "./game/storage";
 import { LanguageProvider } from "./i18n/context";
@@ -21,6 +22,12 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+function selectBirthPractice(value = "water") {
+  const practice = screen.getByRole<HTMLSelectElement>("combobox", { name: "Initial magic practice" });
+  fireEvent.change(practice, { target: { value } });
+  return practice;
+}
+
 it("shows the chosen birth year on the birth record after reload", () => {
   const setup = render(<App />);
   const year = screen.getByRole<HTMLSelectElement>("combobox", { name: "Birth year" });
@@ -30,6 +37,7 @@ it("shows the chosen birth year on the birth record after reload", () => {
     ...Array.from({ length: 31 }, (_, index) => `K${397 + index}`),
   ]);
   fireEvent.change(year, { target: { value: "427" } });
+  selectBirthPractice();
   fireEvent.click(screen.getByRole("button", { name: "Begin a new life" }));
   expect(screen.getByText(/^You are born in .* K427\.$/)).toBeTruthy();
 
@@ -37,6 +45,34 @@ it("shows the chosen birth year on the birth record after reload", () => {
   render(<App />);
   expect(screen.getByText(/^You are born in .* K427\.$/)).toBeTruthy();
   expect(loadGame(localStorage).data.active).toMatchObject({ expansion: { birthYear: 427 } });
+});
+
+it("requires a birth practice and restores it before the first lesson", () => {
+  const setup = render(<App />);
+  const begin = screen.getByRole("button", { name: "Begin a new life" });
+  const practice = screen.getByRole<HTMLSelectElement>("combobox", { name: "Initial magic practice" });
+  expect(practice.validity.valueMissing).toBe(true);
+  fireEvent.submit(begin.closest("form")!);
+  expect(loadGame(localStorage).data.active).toBeNull();
+  expect(Array.from(practice.options).map((option) => option.value)).toEqual([
+    "", "water", "fire", "earth", "wind", "healing",
+  ]);
+  selectBirthPractice("healing");
+  fireEvent.click(begin);
+  setup.unmount();
+  render(<App />);
+  expect(screen.getByText("Initial magic practice").nextElementSibling?.textContent).toBe("Healing magic");
+  const restored = loadGame(localStorage).data.active;
+  if (restored?.ruleset !== "expanded-1") throw Error("Expected the restored life");
+  expect(restored.expansion.study).toBe("healing");
+  const child = choose(beginLife(restored), "expanded.memory.practice");
+  expect(child.progression!.magic.healing.xp).toBeGreaterThan(0);
+  expect(child.progression!.magic.water.xp).toBe(0);
+  expect(setSpecialization(child, "wind")).toBe(child);
+  child.age = 8;
+  const switched = setSpecialization(child, "wind");
+  expect(switched.progression!.specialization).toBe("wind");
+  expect(switched.progression!.magic.healing.xp).toBe(child.progression!.magic.healing.xp);
 });
 
 it("puts the birth action before the closed household record and keeps liability visible", () => {
@@ -132,6 +168,7 @@ it("describes empty storage once and names the saved life during replacement", (
   render(<App />);
   fireEvent.click(screen.getByRole("button", { name: "New life" }));
   expect(screen.getByText(/Eira .* is saved in this browser/)).toBeTruthy();
+  selectBirthPractice();
   fireEvent.click(screen.getByRole("button", { name: "Begin a new life" }));
   expect(loadGame(localStorage).data.active?.id).toBe(life.id);
   expect(screen.getByRole("button", { name: "Leave this life and begin again" })).toBeTruthy();
@@ -145,6 +182,7 @@ it("requires confirmation even if an imported unfinished life has no display nam
   window.history.replaceState(null, "", "/?view=new");
   render(<App />);
   expect(screen.getByText("Your unfinished life is saved in this browser.")).toBeTruthy();
+  selectBirthPractice();
   fireEvent.click(screen.getByRole("button", { name: "Begin a new life" }));
   expect(screen.getByRole("button", { name: "Leave this life and begin again" })).toBeTruthy();
   expect(loadGame(localStorage).data.active?.id).toBe(life.id);

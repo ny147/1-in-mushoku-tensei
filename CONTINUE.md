@@ -1,3 +1,13 @@
+# Magic practice at birth — 2026-12-02
+
+`codex/65-birth-magic-practice` follows [PR #68](https://github.com/ny147/1-in-mushoku-tensei/pull/68).
+New-life setup requires an initial magic school. The birth record and current
+practice use the saved choice. Switching at age eight still retains each
+discipline's experience and spells.
+
+All 861 tests in 99 files passed, including English and Thai setup flows. The
+production build passed with the existing Vite chunk-size warning.
+
 # Millis priest traineeship — 2026-12-02
 
 `codex/65-millis-traineeship` follows [PR #67](https://github.com/ny147/1-in-mushoku-tensei/pull/67).

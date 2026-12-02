@@ -159,8 +159,8 @@ export const UI_TH: Record<string, string> = {
     "เรียนจากผู้อื่น และเรียนด้วยตัวเอง",
   "Practice earns experience. Higher magic and sword ranks also need instruction or dedicated study. Choices show costs and tradeoffs. When a path carries danger, the outcome is uncertain; taking an unaffordable choice is never required.":
     "การฝึกเพิ่มประสบการณ์ ระดับเวทและดาบที่สูงขึ้นต้องมีการสอนหรือการศึกษาเฉพาะ ทางเลือกแสดงค่าใช้จ่ายและสิ่งที่ต้องแลก เส้นทางอันตรายมีผลลัพธ์ไม่แน่นอน และคุณไม่จำเป็นต้องเลือกสิ่งที่จ่ายไม่ไหว",
-  "At eight, choose a magic discipline: water, fire, earth, wind, or healing. You can change your current study in the training panel. Practice develops that discipline, while spells in your other studies stay learned. Your character page keeps the whole spellbook, including the experience and instruction needed for each next spell.":
-    "อายุแปดปีจะเลือกสาขาเวทได้ ได้แก่ น้ำ ไฟ ดิน ลม หรือรักษา เปลี่ยนสาขาปัจจุบันได้ในส่วนฝึกฝน การฝึกพัฒนาสาขานั้นโดยไม่ลืมเวทในสาขาอื่น หน้าตัวละครเก็บตำราเวททั้งหมด พร้อมประสบการณ์และระดับการสอนที่เวทถัดไปต้องใช้",
+  "Choose your first magic discipline at birth from water, fire, earth, wind, and healing. From age eight you can switch disciplines in the training panel. Practice develops your current discipline and you keep the spells you learned in other schools. Your character page shows the full spellbook and what each spell requires.":
+    "เลือกสาขาเวทแรกเกิดจากน้ำ ไฟ ดิน ลม และการรักษา ตั้งแต่อายุแปดปีเปลี่ยนสาขาได้ในส่วนฝึกฝน การฝึกเพิ่มความชำนาญในสาขาปัจจุบันและยังเก็บเวทที่เรียนจากสาขาอื่น หน้าตัวละครแสดงตำราเวททั้งหมดและเงื่อนไขของแต่ละบท",
   "Let your work become a calling.": "ให้งานกลายเป็นเส้นทางชีวิต",
   "Adventurers, merchants, healers, guards, and teachers gain experience and reputation through their work. Promotion offers need the relevant skills too; your calling panel shows the requirements. Accepting a promotion brings a new title and higher yearly income, with more responsibility. Changing vocation starts a new career track while keeping your savings and learned magic.":
     "นักผจญภัย พ่อค้า ผู้รักษา ยาม และครูได้ประสบการณ์กับชื่อเสียงจากงาน การเลื่อนตำแหน่งต้องมีทักษะที่เกี่ยวข้องด้วย ดูข้อกำหนดได้ในส่วนอาชีพ การรับตำแหน่งให้ชื่อใหม่ รายได้ต่อปีที่สูงขึ้น และความรับผิดชอบมากขึ้น เปลี่ยนอาชีพจะเริ่มความก้าวหน้าสายใหม่ แต่คงเงินออมและเวทที่เรียนแล้ว",
@@ -342,6 +342,9 @@ export const UI_TH: Record<string, string> = {
   "You carry memories of a previous life.": "คุณพกความทรงจำจากชีวิตก่อน",
   "Open my chronicle": "เปิดบันทึกชีวิต",
   "Magic discipline": "สาขาเวทมนตร์",
+  "Initial magic practice": "การฝึกเวทแรกเริ่ม",
+  "Choose a magic discipline": "เลือกสาขาเวทมนตร์",
+  "You can switch disciplines from age eight.": "เปลี่ยนสาขาเวทได้ตั้งแต่อายุแปดปี",
   "Choose your field of study at age eight.":
     "เลือกสาขาที่ศึกษาได้เมื่ออายุแปดปี",
   "Magic practice opens at age three.": "เริ่มฝึกเวทได้เมื่ออายุสามปี",
