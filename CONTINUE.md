@@ -6,7 +6,11 @@ accepting placement. Training and its stipend pause away from Millis. Existing
 earned ranks keep their entry eligibility.
 
 All 860 tests in 99 files passed. The production build passed with the existing
-Vite chunk-size warning.
+Vite chunk-size warning. After correcting the Thai placement result, all 23
+focused training and choice-result tests passed. Chrome on port 5206 verified
+the blocked entry, funded placement after reload, current rank and requirements
+at 1440 px in English and 390 px in Thai, with keyboard use and no console errors
+or horizontal overflow.
 
 # Priest–Healer career — 2026-12-02
 
