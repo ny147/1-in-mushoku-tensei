@@ -58,7 +58,7 @@ export function applyEconomyYear(life: ExpandedLife, service: DebtServiceYear = 
   const householdDeduction = applyHouseholdDebtYear(life);
   const additionalShelterCosts = housingSurcharge(life, year);
   const attending = x.education.stage === "university" && !isRuler(life);
-  const studying = attending && !guildJob;
+  const studying = attending && life.region === "ranoa" && !guildJob;
   const tuition = studying && !x.education.scholarship ? 40 : 0;
   const extras =
     children * 4 + spouses * 6 + (!guildJob && life.focus === "explore" ? 4 : 0) + tuition;

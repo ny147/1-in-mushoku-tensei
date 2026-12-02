@@ -11,7 +11,8 @@ import { ensureEducationAccess } from "./education-access-state";
 import { entry, fact, worldYear } from "./facts";
 import { canRelocate, inCustody } from "./succession-restrictions";
 import { clamp } from "./random";
-import { getProgression } from "../progression";
+import { getProgression, syncSpells } from "../progression";
+import { KING_MAGIC_RANK } from "./magic-rank";
 import { syncCareerNode } from './career-paths';
 import { earnedRikarisuFare } from "./rikarisu-passage";
 import { DEMON_CONTINENT_FARE } from "./balance";
@@ -145,6 +146,7 @@ export function enrollUniversity(
   e.budget = scholarship ? 0 : 232;
   e.stage = "university";
   ensureEducationAccess(life).finance.pauseReason = "university";
+  if (e.successfulYears > 0) e.kingMagicCredit = true;
   e.successfulYears = 0;
   e.probation = false;
   e.previousKnowledge = life.stats.knowledge;
@@ -163,6 +165,11 @@ export function enrollUniversity(
 export function applyEducationYear(life: ExpandedLife, guildJob = false) {
   const e = life.expansion.education;
   if (e.stage !== "university" || inCustody(life)) return;
+  if (life.region !== "ranoa") {
+    e.previousXp = life.training.magicXp;
+    e.previousKnowledge = life.stats.knowledge;
+    return;
+  }
   const successful =
     ["study", "magic"].includes(life.focus) &&
     (life.training.magicXp - e.previousXp >= 9 ||
@@ -174,7 +181,11 @@ export function applyEducationYear(life: ExpandedLife, guildJob = false) {
   e.previousKnowledge = life.stats.knowledge;
   if (guildJob) return;
   if (successful) {
+    const liftsOldCap = e.successfulYears === 0 && !e.kingMagicCredit &&
+      life.training.magicCap >= KING_MAGIC_RANK;
     e.successfulYears++;
+    e.kingMagicCredit = true;
+    if (liftsOldCap) syncSpells(life);
     e.probation = false;
     if (e.successfulYears >= 4) {
       e.stage = "graduated";
@@ -217,7 +228,10 @@ export function recordStudyYear(life: ExpandedLife) {
   const credits = `${successfulYears}/4`;
   let en = `You earned a year of study credit (${credits}).`;
   let th = `คุณได้รับหน่วยกิตประจำปี (สะสม ${credits} ปี)`;
-  if (stage === "graduated") {
+  if (life.region !== "ranoa") {
+    en = `University study is paused outside Ranoa. Study credit: ${credits}.`;
+    th = `พักการเรียนมหาวิทยาลัยระหว่างอยู่นอกราโนอา (เรียนผ่าน ${credits} ปี)`;
+  } else if (stage === "graduated") {
     en += " You graduated from Ranoa.";
     th += " คุณสำเร็จการศึกษาจากราโนอาแล้ว";
   } else if (stage === "withdrawn") {

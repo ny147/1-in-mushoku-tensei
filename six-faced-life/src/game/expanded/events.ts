@@ -75,6 +75,8 @@ import { mentorDecision } from "./beastfolk-mentor";
 import { rikarisuPassageDecision } from "./rikarisu-passage";
 import { ledgerDecision } from "./orsted-ledger";
 import { FAMILY_TUTORING_ID, familyTutoringDecision } from "./family-tutoring";
+import { magicNeedsUniversity } from "./magic-rank";
+import { syncSpells } from "../progression";
 
 export const MANUAL = new Set([
   "orsted",
@@ -91,6 +93,16 @@ export function getExpandedDecision(life: ExpandedLife): Decision | null {
   const decision = getExpandedDecisionSnapshot(life);
   if (!decision) return null;
   const key = decision.id.slice(9);
+  if (key === "instruction" && life.training.magicCap < 6 &&
+      magicNeedsUniversity(life, life.training.magicCap + 1)) {
+    return {
+      ...decision,
+      choices: decision.choices.map((choice) => choice.id === "expanded.instruction.magic"
+        ? { ...choice, disabled: true, description: expandedLabel("king-magic-study"),
+          requirements: [{ id: "king-magic-study", current: 0, required: 1, met: false }] }
+        : choice),
+    };
+  }
   if ((key !== "orsted" && key !== "hitogami") || allegianceAllows(life, key))
     return restrictDestinations(life, decision);
   // A rival offer saved under earlier rules can still be dismissed.
@@ -555,7 +567,11 @@ export function applyExpandedChoice(
         ? { school: x.swords.compatibilityStudy }
         : undefined,
     );
-  if (key === "instruction" && action === "magic") life.training.magicCap++;
+  if (key === "instruction" && action === "magic" && life.training.magicCap < 6 &&
+      !magicNeedsUniversity(life, life.training.magicCap + 1)) {
+    life.training.magicCap++;
+    syncSpells(life);
+  }
   if (key === "instruction" && action === "sword") {
     if (!x.swords) life.training.swordCap++;
     else if (x.swords.compatibilityDecision?.id === "expanded.instruction") {

@@ -48,6 +48,7 @@ import {
 import type { Entry, Focus, Life, MagicSchool, Stat } from "../game/types";
 import { WorldMap } from "./WorldMap";
 import { getProgression, MAGIC_SCHOOLS } from "../game/progression";
+import { magicCapFor } from "../game/expanded/magic-rank";
 import { CareerProgress, Spellbook, StudyFocus } from "./Progression";
 import { shortDecisionText } from "../i18n/short-decision-text";
 import { ChoiceReadingControl, useChoiceReadingMode, ChoiceOutcome, type ChoiceResult } from "./ChoiceOutcome";
@@ -138,7 +139,7 @@ export function Training({
     {
       label: MAGIC_SCHOOLS[studies.specialization].name,
       xp: studies.magic[studies.specialization].xp,
-      cap: life.training.magicCap,
+      cap: magicCapFor(life, studies.specialization),
       icon: Sparkles,
       className: "magic",
     },

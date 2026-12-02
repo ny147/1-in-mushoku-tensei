@@ -2,6 +2,7 @@ import type { ExpandedState } from "./types";
 import { LIMITS, MAX_BIRTH_YEAR, MIN_BIRTH_YEAR, OCCUPATIONS, validEventId } from "./balance";
 import { FAMILY_TUTORING_ID, FAMILY_TUTORING_MIN_AGE, FAMILY_TUTORING_MAX_AGE } from "./family-tutoring";
 import { validateEducationAccess } from "./education-access-state";
+import { KING_MAGIC_RANK } from "./magic-rank";
 const obj = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
 const n = (v: unknown, lo = 0, hi = 1_000_000): v is number =>
@@ -173,6 +174,7 @@ export function validateExpansion(
     ) ||
     !n(v.education.assessment, 0, 100) ||
     !int(v.education.successfulYears, 0, 4) ||
+    (v.education.kingMagicCredit !== undefined && (v.education.kingMagicCredit !== true || age < 16)) ||
     !int(v.education.research, 0, 64) ||
     !n(v.education.previousKnowledge, 0, 100) ||
     !n(v.education.previousXp) ||
@@ -260,6 +262,11 @@ export function validateExpansion(
     !one(v.study, ["water", "fire", "earth", "wind", "healing"])
   )
     return false;
+  if (v.grandfatheredMagicRanks !== undefined && (
+    !obj(v.grandfatheredMagicRanks) ||
+    !Object.entries(v.grandfatheredMagicRanks).every(([school, rank]) =>
+      one(school, ["water", "fire", "earth", "wind", "healing"]) && int(rank, KING_MAGIC_RANK, 6))
+  )) return false;
   if (
     !obj(v.family) ||
     !int(v.family.directBorn, 0, 12) ||

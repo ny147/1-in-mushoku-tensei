@@ -173,6 +173,7 @@ describe("independent review regressions", () => {
   it("supports actual magic-focus university progress and capped academic study", () => {
     for (const focus of ["magic", "study"] as const) {
       let l = adult();
+      l.region = "ranoa";
       l.focus = focus;
       l.stats.knowledge = 100;
       l.expansion.education = {

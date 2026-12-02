@@ -3,6 +3,7 @@ import { careerTitle } from "../../game/simulation";
 import { getProgression, SCHOOL_IDS } from "../../game/progression";
 import { FOCUSES, RANKS, rankFor, lifeStage } from "../../game/world";
 import { OCCUPATIONS } from "../../game/expanded/balance";
+import { magicCapFor } from "../../game/expanded/magic-rank";
 import {
   SWORD_STYLES,
   SWORD_NAMES,
@@ -41,7 +42,7 @@ export function sampleSceneFacts(life: Life): SceneFacts {
   const magicRanks = Object.fromEntries(
     SCHOOL_IDS.map((s) => [
       s,
-      earnedRank(p.magic[s].xp, life.training.magicCap),
+      earnedRank(p.magic[s].xp, magicCapFor(life, s)),
     ]),
   ) as Record<MagicSchool, Rank>;
   const swordRanks = Object.fromEntries(

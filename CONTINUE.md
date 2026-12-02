@@ -1,3 +1,11 @@
+# University credit for King-tier magic — 2026-12-02
+
+`codex/65-king-magic-university` follows [PR #69](https://github.com/ny147/1-in-mushoku-tensei/pull/69).
+King-tier magic and above require one credited year at Ranoa. Leaving or
+re-enrolling retains the credit. Existing characters keep ranks already earned
+in each discipline, along with learned spells. Years outside Ranoa pause credit
+and tuition while the character remains enrolled.
+
 # Magic practice at birth — 2026-12-02
 
 `codex/65-birth-magic-practice` follows [PR #68](https://github.com/ny147/1-in-mushoku-tensei/pull/68).

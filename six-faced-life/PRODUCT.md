@@ -61,6 +61,12 @@ eligible existing prospect. The marriage uses the ordinary family records.
 - New-life setup requires one of five initial magic disciplines. The birth
   record shows the choice and the character uses it for early practice. Players
   may switch disciplines from age eight and keep progress in each school.
+- King-tier magic, Emperor and God require at least one credited year of Ranoa
+  University study, alongside the existing discipline XP and instruction.
+  Enrollment alone and guild-job years award no qualifying credit. Withdrawal
+  and later enrollment retain qualifying credit. Previously earned ranks and
+  spells are retained in the schools that earned them. Study and tuition pause
+  during years outside Ranoa.
 - While a choice blocks time, the chronicle and transport explain what Play or
   Pause will do when decisions are resolved. Watch describes automatic selection
   when an eligible option exists. Manual choices and chained decisions still

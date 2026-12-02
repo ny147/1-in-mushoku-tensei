@@ -4,6 +4,7 @@ import { closeDreamOnDefection } from "./dream-dispatch";
 import { fact, worldYear } from "./facts";
 import { draw, clamp } from "./random";
 import { maxSwordXp, selectedSwordTrack, swordMeets } from "./sword-state";
+import { magicCapFor } from "./magic-rank";
 export function factionEligible(l: ExpandedLife, faction: Faction) {
   return qualifiesForFactionOffer(l, faction) && allegianceAllows(l, faction);
 }
@@ -73,8 +74,8 @@ export function titleEligible(l: ExpandedLife, position: number): boolean {
     l.age >= 18 &&
     (oldOffer
       ? Math.max(l.training.magicXp, l.training.swordXp) >= 2000 &&
-        Math.max(l.training.magicCap, l.training.swordCap) >= 5
-      : (l.training.magicXp >= 2000 && l.training.magicCap >= 5) ||
+        Math.max(magicCapFor(l), l.training.swordCap) >= 5
+      : (l.training.magicXp >= 2000 && magicCapFor(l) >= 5) ||
         swordMeets(l, 2000, 5, "event")) &&
     x.standing.reputation >= 90 &&
     new Set(x.standing.feats).size >= 3

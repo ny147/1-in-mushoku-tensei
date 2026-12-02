@@ -12,6 +12,8 @@ import {
 import { useId, useState } from "react";
 import type { Life, MagicSchool } from "../game/types";
 import { RANKS, rankFor } from "../game/world";
+import { magicCapFor, magicNeedsUniversity } from "../game/expanded/magic-rank";
+import { expandedLabel } from "../i18n/expanded";
 import {
   canPromote,
   CAREER_TITLES,
@@ -33,7 +35,7 @@ export function StudyFocus({
   onChange?: (school: MagicSchool) => void;
   onSpellbook?: () => void;
 }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   const id = useId();
   const p = getProgression(life);
@@ -90,11 +92,11 @@ export function StudyFocus({
               <strong>{t(next.name)}</strong>
               <small>
                 {next.xp} {t(" experience")}
-                {t(
-                  life.training.magicCap < next.rank
+                {magicNeedsUniversity(life, next.rank, p.specialization)
+                  ? ` · ${expandedLabel("king-magic-study", language)}`
+                  : t(magicCapFor(life, p.specialization) < next.rank
                     ? ` · ${RANKS[next.rank]} instruction needed`
-                    : ` · ${Math.max(0, Math.ceil(next.xp - track.xp))} to learn`,
-                )}
+                    : ` · ${Math.max(0, Math.ceil(next.xp - track.xp))} to learn`)}
               </small>
             </>
           ) : (
@@ -258,7 +260,7 @@ export function CareerProgress({ life }: { life: Life }) {
 }
 
 export function Spellbook({ life }: { life: Life }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   const p = getProgression(life);
   const [disclosures, setDisclosures] = useState(() => ({
@@ -286,6 +288,7 @@ export function Spellbook({ life }: { life: Life }) {
         {SCHOOL_IDS.map((id) => {
           const school = MAGIC_SCHOOLS[id];
           const track = p.magic[id];
+          const cap = magicCapFor(life, id);
           const learned = school.spells.filter((s) =>
             track.spells.includes(s.id),
           );
@@ -322,7 +325,7 @@ export function Spellbook({ life }: { life: Life }) {
               <p className="spellbook-rank">
                 {Math.round(track.xp)} {t(" experience ·")}
                 {t(" ")}
-                {t(rankFor(track.xp, life.training.magicCap))}
+                {t(rankFor(track.xp, cap))}
                 {t(id === p.specialization ? " · Current study" : "")}
               </p>
               <p className="school-description">{t(school.description)}</p>
@@ -351,11 +354,11 @@ export function Spellbook({ life }: { life: Life }) {
                     {t(next.name)}
                     <span>
                       {next.xp} {t(" experience")}
-                      {t(
-                        life.training.magicCap < next.rank
+                      {magicNeedsUniversity(life, next.rank, id)
+                        ? ` · ${expandedLabel("king-magic-study", language)}`
+                        : t(cap < next.rank
                           ? ` · ${RANKS[next.rank]} instruction needed`
-                          : ` · ${Math.max(0, Math.ceil(next.xp - track.xp))} to learn`,
-                      )}
+                          : ` · ${Math.max(0, Math.ceil(next.xp - track.xp))} to learn`)}
                     </span>
                   </p>
                 </div>

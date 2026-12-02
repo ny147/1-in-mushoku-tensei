@@ -13,6 +13,7 @@ describe("education access and funded progress", () => {
     delete l.expansion.social; // Existing student compatibility fixture skips childhood decisions.
     l.phase = "alive";
     l.age = 20;
+    l.region = "ranoa";
     l.coins = 500;
     l.expansion.economy.peak = 500;
     l.focus = "study";
