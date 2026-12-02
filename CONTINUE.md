@@ -1,3 +1,14 @@
+# Priest–Healer career — 2026-12-02
+
+The first branch for [issue #65](https://github.com/ny147/1-in-mushoku-tensei/issues/65),
+`codex/65-priest-healer`, combines Healer and Cleric into a three-rank career.
+Existing active lives retain earned titles, recorded work and pay. The next
+branches add Millis traineeship, the birth practice choice and the university
+requirement for King-tier magic, in that order.
+
+All 860 tests in 99 files passed. The production build passed with the existing
+Vite chunk-size warning.
+
 # Faction recruitment rates — 2026-12-02
 
 `codex/faction-recruitment-40` gives each eligible faction a 20% offer chance

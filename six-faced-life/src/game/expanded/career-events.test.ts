@@ -73,7 +73,7 @@ describe("six manual career journeys", () => {
     l = chooseExpanded(l, "expanded.training.path-healing");
     const ids = getExpandedDecision(l)!.choices.map((c) => c.id);
     expect(ids).toContain("expanded.training.course-healer");
-    expect(ids).toContain("expanded.training.course-cleric");
+    expect(ids).not.toContain("expanded.training.course-cleric");
     expect(ids).not.toContain("expanded.training.course-merchant");
   });
   it("freezes a new magic teaching course to its quoted school through reload and study changes", () => {

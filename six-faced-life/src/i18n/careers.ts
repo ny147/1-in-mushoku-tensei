@@ -13,7 +13,7 @@ const pathNames: Record<CareerPathId, [string, string]> = {
   martial: ["Martial service", "งานดาบและการรับใช้"],
   adventure: ["Adventuring", "นักผจญภัย"],
   magic: ["Magic and scholarship", "เวทมนตร์และวิชาการ"],
-  healing: ["Healing and religious service", "การรักษาและศาสนกิจ"],
+  healing: ["Priest–Healer career", "สายอาชีพนักบวชผู้รักษา"],
 };
 const thai: Record<CareerNodeId, string> = {
   laborer: "คนงาน",
@@ -42,8 +42,8 @@ const thai: Record<CareerNodeId, string> = {
   researcher: "นักวิจัย",
   professor: "ศาสตราจารย์",
   "sword-instructor": "ครูสอนดาบ",
-  healer: "ผู้รักษา",
-  "senior-healer": "ผู้รักษาอาวุโส",
+  healer: "นักบวชผู้รักษา",
+  "senior-healer": "นักบวชผู้รักษาอาวุโส",
   "clinic-leader": "ผู้ดูแลสถานรักษา",
   cleric: "นักบวช",
   "senior-cleric": "นักบวชอาวุโส",

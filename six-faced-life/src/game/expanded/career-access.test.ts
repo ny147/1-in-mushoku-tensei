@@ -7,7 +7,7 @@ import { getExpandedDecision } from "./events";
 import { CAREER_NODES, type CareerNodeId } from './career-catalogue';
 import { enterCareerNode } from './career-paths';
 describe("reliable ordinary direct entry", () => {
-  it.each(ORDINARY_ROLES)(
+  it.each(ORDINARY_ROLES.filter((role) => role !== "cleric"))(
     "accepts %s at its ordinary thresholds without consuming availability RNG",
     (role) => {
       for (const seed of [1, 4, 17, 99]) {

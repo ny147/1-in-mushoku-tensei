@@ -172,6 +172,7 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
     }
     for (const role of ORDINARY_ROLES) {
       const selected=l.expansion.careerPaths?.selection;
+      if (role === "cleric" && t.records.cleric.units === 0) continue;
       if(selected && !Object.values(CAREER_NODES).some(n=>n.path===selected && n.occupation===role))continue;
       const r = t.records[role];
       if (r.completedYear !== null) {
