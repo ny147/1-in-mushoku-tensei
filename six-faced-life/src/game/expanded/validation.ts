@@ -1,5 +1,6 @@
 import type { ExpandedState } from "./types";
 import { LIMITS, OCCUPATIONS, validEventId } from "./balance";
+import { FAMILY_TUTORING_ID, FAMILY_TUTORING_MIN_AGE, FAMILY_TUTORING_MAX_AGE } from "./family-tutoring";
 import { validateEducationAccess } from "./education-access-state";
 const obj = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
@@ -176,6 +177,8 @@ export function validateExpansion(
     !n(v.education.previousKnowledge, 0, 100) ||
     !n(v.education.previousXp) ||
     !n(v.education.budget, 0, 232) ||
+    (v.education.tutoringYear !== undefined && (phase === "birth" ||
+      !int(v.education.tutoringYear, birthYear + FAMILY_TUTORING_MIN_AGE, Math.min(year, birthYear + FAMILY_TUTORING_MAX_AGE)))) ||
     (v.education.guildJobYear !== undefined &&
       (phase !== "alive" || v.education.stage !== "university" ||
         v.education.guildJobYear !== year + 1))
@@ -376,6 +379,7 @@ export function validateExpansion(
     v.queue.includes("expanded.beastfolk-mentor") ||
     v.queue.includes("expanded.rikarisu-passage") ||
     v.queue.includes("expanded.guild-jobs") ||
+    v.queue.includes(FAMILY_TUTORING_ID) ||
     v.queue.includes("expanded.hitogami-dream") ||
     v.queue.includes("expanded.orsted-ledger") ||
     new Set(v.queue).size !== v.queue.length ||

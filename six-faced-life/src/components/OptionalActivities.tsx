@@ -6,6 +6,7 @@ import {
   type Activity,
 } from "../game/expanded/activities";
 import { rikarisuPassageTitle } from "../game/expanded/rikarisu-passage";
+import { familyTutoringTitle } from "../game/expanded/family-tutoring";
 import { STUDENT_GUILD_PAY } from "../game/expanded/balance";
 import { useI18n } from "../i18n/context";
 const names: Record<Activity, readonly [string, string]> = {
@@ -24,6 +25,7 @@ const names: Record<Activity, readonly [string, string]> = {
   training: ["Career training", "ฝึกอาชีพ"],
   instruction: ["Seek instruction", "หาผู้สอน"],
   "sword-mentor": ["Seek a sword mentor", "หาอาจารย์ดาบ"],
+  "family-tutoring": familyTutoringTitle,
   assessment: ["Talent assessment", "ประเมินความสามารถ"],
   university: ["University admission", "สมัครมหาวิทยาลัย"],
   "school-year": ["Review university enrollment", "ทบทวนการเรียนมหาวิทยาลัย"],

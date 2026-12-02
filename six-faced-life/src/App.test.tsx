@@ -844,3 +844,54 @@ describe("Ranoa admission reward shortcut", () => {
     expect(loadGame(localStorage).data.active?.pending).toBe("expanded.university");
   });
 });
+
+it.each(["en", "th"] as const)("quotes family tutoring and records the actual gain in %s", (language) => {
+  vi.useFakeTimers();
+  const thai = language === "th";
+  const life = createExpandedLife({ seed: 2, language });
+  life.phase = "alive";
+  life.age = 8;
+  life.expansion.economy.familyFunds = 48;
+  life.expansion.genetics.magicTalent = true;
+  life.expansion.education.assessed = false;
+  saveGame(window.localStorage, { version: 1, active: life, archive: [] });
+  render(<App />);
+
+  fireEvent.click(screen.getByRole("checkbox", { name: thai ? "โหมดเฝ้าดู" : "Watch mode" }));
+  fireEvent.click(screen.getByText(thai ? "กิจกรรมที่เลือกทำได้" : "Optional activities", { exact: true }));
+  fireEvent.click(screen.getByRole("button", { name: thai ? "เรียนพิเศษด้วยทุนครอบครัว" : "Family tutoring" }));
+  const heading = thai ? "เรียนพิเศษด้วยทุนครอบครัว" : "Family tutoring";
+  const panel = screen.getByRole("region", { name: heading });
+  const quote = panel.querySelector(".decision-narrative")!;
+  const checkQuote = () => {
+    const unit = thai ? "เหรียญเงิน" : "silver";
+    expect(quote.textContent).toContain(`48 ${unit}`);
+    expect(quote.textContent?.match(new RegExp(`24 ${unit}`, "g"))).toHaveLength(2);
+  };
+  checkQuote();
+  const shortQuote = quote.textContent;
+  fireEvent.click(screen.getByRole("radio", { name: thai ? "แบบเต็ม" : "Full" }));
+  checkQuote();
+  expect(quote.textContent).not.toBe(shortQuote);
+
+  const magic = within(panel).getByRole("button", { name: thai ? /^เรียนเวทมนตร์/ : /^Magic lesson/ });
+  expect(magic.textContent).toContain("+8");
+  expect(magic.textContent).not.toContain("+10");
+  fireEvent.click(screen.getByRole("button", { name: thai ? "เดินเวลา" : "Play time" }));
+  act(() => vi.advanceTimersByTime(2200));
+  expect(screen.getByRole("heading", { name: heading })).toBeTruthy();
+  fireEvent.click(magic);
+  act(() => vi.advanceTimersByTime(2200));
+
+  const saved = loadGame(window.localStorage).data.active as ExpandedLife;
+  expect(saved.age).toBe(8);
+  expect(saved.progress).toBe(life.progress);
+  expect(screen.getByRole("button", { name: thai ? "เดินเวลา" : "Play time" })).toBeTruthy();
+  expect(saved.focus).toBe(life.focus);
+  expect(saved.expansion.economy.familyFunds).toBe(24);
+  const result = screen.getByRole("region", { name: thai ? "ทางเลือกของคุณ" : "Your choice" });
+  const gain = thai ? /ประสบการณ์เวทมนตร์ \+10/ : /Magic XP \+10/;
+  expect(result.querySelector(".outcome-narrative")?.textContent).toMatch(gain);
+  fireEvent.click(screen.getByRole("radio", { name: thai ? "แบบย่อ" : "Short" }));
+  expect(result.querySelector(".outcome-narrative")?.textContent).toMatch(gain);
+});

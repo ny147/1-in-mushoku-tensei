@@ -43,6 +43,7 @@ import type {
   SaveData,
 } from "./game/types";
 import { setSpecialization, canAutoChoose } from "./game/simulation";
+import { FAMILY_TUTORING_ID } from "./game/expanded/family-tutoring";
 import {
   advance,
   beginLife,
@@ -385,6 +386,7 @@ function Game() {
     if (!current) return;
     const next = choose(current, id);
     if (next === current) return;
+    if (current.pending === FAMILY_TUTORING_ID) setPlaying(false);
     const result = describeChoice(current, next, id);
     const other = language === "en" ? "th" : "en";
     const alternate = describeChoice(current, { ...next, language: other }, id);
@@ -429,7 +431,7 @@ function Game() {
     !!life?.pending && playing && auto && !!watchChoice(life);
   const decisionGuidance = watchingDecision
     ? "Watch mode will choose an affordable option without a danger marker. Pause to decide yourself."
-    : playing
+    : playing && life?.pending !== FAMILY_TUTORING_ID
       ? "Time will resume once your decisions are resolved."
       : "Time will stay paused after you choose.";
   const activeName = life && life.phase !== "ended"

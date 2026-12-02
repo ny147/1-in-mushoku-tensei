@@ -74,6 +74,7 @@ import { roadDecision } from "./long-road-home";
 import { mentorDecision } from "./beastfolk-mentor";
 import { rikarisuPassageDecision } from "./rikarisu-passage";
 import { ledgerDecision } from "./orsted-ledger";
+import { FAMILY_TUTORING_ID, familyTutoringDecision } from "./family-tutoring";
 
 export const MANUAL = new Set([
   "orsted",
@@ -120,6 +121,7 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
   if (life.pending === "expanded.rikarisu-passage") return rikarisuPassageDecision(life);
   if (life.pending === "expanded.hitogami-dream") return dreamDecision(life);
   if (life.pending === "expanded.orsted-ledger") return ledgerDecision(life);
+  if (life.pending === FAMILY_TUTORING_ID) return familyTutoringDecision(life);
   if (life.expansion.house) {
     const house = houseServiceDecision(life) ?? royalMarriageDecision(life);
     if (house) return house;

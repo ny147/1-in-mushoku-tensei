@@ -183,6 +183,7 @@ export interface ExpandedState {
     previousXp: number;
     budget: number;
     guildJobYear?: number;
+    tutoringYear?: number;
   };
   career: {
     role: Occupation;
