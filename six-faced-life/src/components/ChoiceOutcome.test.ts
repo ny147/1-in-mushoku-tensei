@@ -22,7 +22,7 @@ describe("actual expanded consequence feedback", () => {
     training.selection = { role: "healer", mode: "full-time" };
     training.records.healer = {
       units: 6, school: "healing", completedYear: 444,
-      placementAccepted: false, millisCompleted: true,
+      placementAccepted: false, millisUnits: 6,
     };
     const after = choose(l, "expanded.training-placement.accept-healer");
     expect(describeChoice(l, after).changes.filter((change) => change === "อาชีพ → นักบวชผู้รักษา")).toHaveLength(1);

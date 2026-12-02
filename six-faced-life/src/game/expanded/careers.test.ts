@@ -48,6 +48,10 @@ describe("unversioned expanded careers and access", () => {
       allocateSwordStyle(l,'sword-god'); l.expansion.swords!.tracks['sword-god']={xp:500,cap:3}; syncSwordCompatibility(l);
       for (const school of Object.values(l.progression!.magic)) school.xp = 600;
       const x = l.expansion;
+      if (role === "healer" || role === "cleric") x.training!.records.healer = {
+        units: 6, school: "healing", completedYear: x.birthYear + 16,
+        placementAccepted: false, millisUnits: 6,
+      };
       x.standing.trust = 50;
       x.standing.reputation = 70;
       x.standing.service = 5;

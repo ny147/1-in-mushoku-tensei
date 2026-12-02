@@ -12,10 +12,11 @@ import {
   withdrawTraining,
 } from "./training";
 import { careerRequirements, appoint } from "./careers";
-import { advance } from "../engine";
+import { advance, choose } from "../engine";
 import { isLife, loadGame } from "../storage";
 import { enterCareerNode } from "./career-paths";
 import { getExpandedDecision } from "./events";
+import { consumeEducation } from "./education-finance";
 const adult = () => {
   const l = createExpandedLife({ seed: 1 });
   delete l.expansion.social; // Adult training compatibility fixture; childhood was not played.
@@ -37,6 +38,53 @@ const adult = () => {
   return l;
 };
 describe("ordinary career training", () => {
+  it("counts only verified Millis units for an older active course", () => {
+    const life = adult();
+    life.region = "millis";
+    expect(enrollTraining(life, quoteTraining(life, "healer", "full-time"), true)).toBe(true);
+    life.expansion.training!.records.healer.units = 4;
+    expect(consumeEducation(life, "healer", 16)).toBe(true);
+    life.age++;
+    applyTrainingYear(life);
+    expect(enterCareerNode(life, "healer")).toBe(false);
+    expect(acceptTrainingPlacement(life, "healer")).toBe(false);
+    const remaining = quoteTraining(life, "healer", "full-time");
+    expect(remaining.remainingUnits).toBe(4);
+    expect(enrollTraining(life, remaining, true)).toBe(true);
+    for (let year = 0; year < 2; year++) {
+      life.age++;
+      applyTrainingYear(life);
+    }
+    expect(enterCareerNode(life, "healer")).toBe(true);
+  });
+
+  it.each([
+    ["career", "job-healer"],
+    ["career", "job-cleric"],
+    ["training-placement", "accept-healer"],
+    ["training-placement", "accept-cleric"],
+  ])("blocks unverified Millis training through old %s offers (%s)", (event, action) => {
+    const life = adult();
+    delete life.expansion.careerPaths;
+    life.pending = `expanded.${event}`;
+    life.progression!.magic.healing.xp = 25;
+    life.stats.knowledge = 30;
+    life.expansion.standing.trust = 10;
+    const role = action.endsWith("cleric") ? "cleric" : "healer";
+    const course = life.expansion.training!;
+    course.selection = { role, mode: "full-time" };
+    course.records[role] = { units: 6, school: "healing", completedYear: life.expansion.birthYear + life.age, placementAccepted: false };
+    const loaded = loadGame({
+      getItem: () => JSON.stringify({ version: 1, active: life, archive: [] }),
+      setItem: () => {},
+    });
+    expect(loaded.error).toBeNull();
+    const restored = loaded.data.active as typeof life;
+    const id = `expanded.${event}.${action}`;
+    expect(getExpandedDecision(restored)?.choices.find((option) => option.id === id)).toMatchObject({ disabled: true });
+    expect(choose(restored, id)).toBe(restored);
+  });
+
   it("requires Millis training for both direct entry and a course placement", () => {
     const l = adult();
     l.region = "ranoa";

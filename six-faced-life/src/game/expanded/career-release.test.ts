@@ -35,7 +35,7 @@ function qualified() {
   l.progression!.magic.healing.xp = 500;
   l.expansion.training!.records.healer = {
     units: 6, school: "healing", completedYear: l.expansion.birthYear + 24,
-    placementAccepted: false, millisCompleted: true,
+    placementAccepted: false, millisUnits: 6,
   };
   l.expansion.study = "water";
   allocateSwordStyle(l, "sword-god");

@@ -44,7 +44,7 @@ export function careerRequirements(
     if (role === "mage") add("magic", school, c.magic!);
     if (role === "healer" || role === "cleric")
       add("healing", l.progression?.magic.healing.xp ?? 0, c.magic!);
-    if ((role === "healer" || role === "cleric") && x.careerPaths)
+    if (role === "healer" || role === "cleric")
       add("millis-traineeship", millisTraineeshipRequired(l, role) ? 0 : 1, 1);
     if (c.cap)
       add(

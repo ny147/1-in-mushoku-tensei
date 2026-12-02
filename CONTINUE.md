@@ -5,6 +5,10 @@ New Priest–Healers complete the six-unit course in Millis before entering or
 accepting placement. Training and its stipend pause away from Millis. Existing
 earned ranks keep their entry eligibility.
 
+Older pending appointments use the same entry requirement. Only verified Millis
+attendance counts toward the six-unit qualification. The compatibility follow-up
+passed 82 focused tests across training, appointments, migration and choice feedback.
+
 All 860 tests in 99 files passed. The production build passed with the existing
 Vite chunk-size warning. After correcting the Thai placement result, all 23
 focused training and choice-result tests passed. Chrome on port 5206 verified

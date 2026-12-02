@@ -288,6 +288,8 @@ New Priest–Healers must complete six units of priest traineeship in the Holy
 Country of Millis. Full-time study takes three years and part-time takes six.
 Time away from Millis pauses progress and the full-time stipend. Characters
 with an earned rank can return to their career without retraining.
+Older coursework keeps its earned XP. The entry qualification counts attendance
+verified in Millis.
 
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.

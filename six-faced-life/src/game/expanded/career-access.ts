@@ -77,7 +77,7 @@ export interface TrainingState {
       school: MagicSchool | null;
       completedYear: number | null;
       placementAccepted: boolean;
-      millisCompleted?: true;
+      millisUnits?: number;
     }
   >;
 }
@@ -96,10 +96,17 @@ export function fullTimeTraining(life: ExpandedLife): boolean {
 }
 
 export function millisTraineeshipRequired(life: ExpandedLife, role: string): boolean {
-  const { careerPaths, training } = life.expansion;
-  return (role === "healer" || role === "cleric") && !!careerPaths &&
-    !careerPaths.earned.healer && !careerPaths.earned.cleric &&
-    !training?.records.healer.millisCompleted;
+  if (role !== "healer" && role !== "cleric") return false;
+  const { career, careerPaths, training } = life.expansion;
+  if (careerPaths?.earned.healer || careerPaths?.earned.cleric || careerPaths?.earned["senior-cleric"])
+    return false;
+  // A pre-path save may carry an earned occupation while an old offer is pending.
+  if (!careerPaths && (["healer", "cleric"] as const).some((previous) => {
+    const record = career.records[previous];
+    return career.role === previous || record.years > 0 || record.xp > 0 || record.level > 0 ||
+      career.timeline.some((entry) => entry.role === previous && entry.reason === "appointment");
+  })) return false;
+  return (training?.records.healer.millisUnits ?? 0) < ordinaryEntry("healer").units;
 }
 export interface FundingRecord {
   borrowed: number;

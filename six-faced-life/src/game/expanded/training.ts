@@ -65,7 +65,10 @@ export function quoteTraining(
       },
     },
   };
-  const remainingUnits = needsNewMillisCourse(l, role) ? c.units : c.units - r.units;
+  const creditedUnits = role === "healer" && (r.completedYear === null || needsNewMillisCourse(l, role))
+    ? (r.millisUnits ?? 0)
+    : r.units;
+  const remainingUnits = c.units - creditedUnits;
   const school =
     r.school ?? (role==='teacher'?l.expansion.careerPaths?.teacherCourse?.school:null) ??
     (role === "mage"
@@ -129,12 +132,13 @@ export function enrollTraining(
   state.mode = q.mode;
   state.paused = false;
   state.selection = null;
-  if (needsNewMillisCourse(next, role)) {
-    state.records[role].units = 0;
-    state.records[role].completedYear = null;
-    state.records[role].placementAccepted = false;
+  const record = state.records[role];
+  if (role === "healer") {
+    record.units = record.millisUnits ?? 0;
+    record.completedYear = null;
+    record.placementAccepted = false;
   }
-  state.records[role].school = role==='teacher'?null:q.school;
+  record.school = role==='teacher'?null:q.school;
   l.coins = next.coins;
   l.expansion = next.expansion;
   fact(l, "education", "training-enrolled", role);
@@ -185,6 +189,7 @@ export function applyTrainingYear(l: ExpandedLife): void {
   if (!consumeEducation(l, role, tuition, y, tuition)) return;
   t.lastYear = y;
   r.units += units;
+  if (role === "healer") r.millisUnits = (r.millisUnits ?? 0) + units;
   const target = (value: number) => Math.ceil((value * r.units) / c.units);
   if (c.health && l.stats.health > 0)
     l.stats.health = Math.max(l.stats.health, target(c.health));
@@ -237,7 +242,6 @@ export function applyTrainingYear(l: ExpandedLife): void {
   if (r.units === c.units) {
     settleHouseSponsorship(l, role);
     r.completedYear = y;
-    if (role === "healer") r.millisCompleted = true;
     t.active = null;
     t.paused = false;
     fact(l, "education", "training-completed", role);
@@ -256,7 +260,7 @@ export function placementRequirements(
       r?.completedYear !== null && r?.completedYear !== undefined ? 1 : 0,
       1,
     ),
-    ...((role === "healer" || role === "cleric") && l.expansion.careerPaths
+    ...((role === "healer" || role === "cleric")
       ? [requirement("millis-traineeship", millisTraineeshipRequired(l, role) ? 0 : 1, 1)]
       : []),
     ...(c.health ? [requirement("health", l.stats.health, c.health)] : []),
