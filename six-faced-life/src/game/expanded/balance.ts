@@ -151,6 +151,7 @@ export const EXPANDED_EVENT_IDS = [
   "assessment",
   "university",
   "guild-jobs",
+  "family-tutoring",
   "university-graduation",
   "school-year",
   "career",

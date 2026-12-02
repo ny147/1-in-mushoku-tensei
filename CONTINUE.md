@@ -1,3 +1,20 @@
+# Family-funded tutoring — 2026-12-02
+
+`codex/family-funded-tutoring` adds **Family tutoring** to Optional activities
+for expanded lives from ages 8 through 14. The offer quotes the 24-silver fee,
+the family education fund balance and what remains after paying. Reading grants
+4 base Knowledge. Magic grants 8 base XP in the current school. The Chronicle
+records the actual gain after talents and caps. **Not now** is free, and the
+offer can be reopened while eligible. One paid lesson is saved per life. Time
+stays paused and Watch mode leaves the decision to the player.
+
+Isolated Chromium checked English at 1440 px and Thai at 390 px. Both passed
+keyboard navigation, Short and Full text, deferral, pending and paid save
+reloads, horizontal fit and console checks.
+
+Focused tutoring and catalogue checks passed all 18 tests. The full-suite
+rerun and final production build are in progress.
+
 # University study years — 2026-12-01
 
 Ordinary credited years now record actual progress in the Chronicle. First academic failure opens the existing study review. Students can review enrollment and withdraw under Optional activities. Existing pending study choices remain playable.

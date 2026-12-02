@@ -3,6 +3,7 @@ import { creditMentorStudy, resolveMentorChoice } from "./beastfolk-mentor";
 import { creditRikarisuWork, resolveRikarisuChoice } from "./rikarisu-passage";
 import { resolveDreamChoice } from "./dream-warning";
 import { resolveLedgerChoice } from "./orsted-ledger";
+import { FAMILY_TUTORING_ID, settleFamilyTutoring } from "./family-tutoring";
 import { confirmedFactorText } from "../../i18n/factor";
 import { applyTrainingYear, fullTimeTraining } from "./training";
 import { repayEducationYear, closeEducationDebt } from "./education-finance";
@@ -141,6 +142,7 @@ export function chooseExpanded(life: ExpandedLife, id: string): ExpandedLife {
   const decision = getExpandedDecision(life);
   const c = decision?.choices.find((c) => c.id === id);
   if (!c || c.disabled || (c.cost ?? 0) > life.coins) return life;
+  const tutoring = decision?.id === FAMILY_TUTORING_ID;
   const next = structuredClone(life);
   next.pending = null;
   next.expansion.optionalActivity = null;
@@ -163,6 +165,9 @@ export function chooseExpanded(life: ExpandedLife, id: string): ExpandedLife {
   const swordGain =
     (c.swordXp ?? 0) *
     ((c.swordXp ?? 0) > 0 ? talentMultiplier(next, "sword") : 1);
+  // Older saves reconstruct their school track from the pre-lesson XP total.
+  if (tutoring && magicGain > 0 && !next.progression)
+    next.progression = getProgression(next);
   next.training.magicXp += magicGain;
   const action = id.split(".")[2];
   if (
@@ -174,7 +179,8 @@ export function chooseExpanded(life: ExpandedLife, id: string): ExpandedLife {
   )
     allocateSwordStyle(next, action);
   grantSwordXp(next, swordGain);
-  syncLearning(next, magicGain);
+  if (!tutoring || magicGain > 0) syncLearning(next, magicGain);
+  const tutoringOutcome = tutoring ? settleFamilyTutoring(life, next, id) : undefined;
   // The selected card above authorizes the action against the original pending state.
   let cause: string | null = null;
   if (decision?.id === "expanded.long-road-home") resolveRoadChoice(next, id);
@@ -182,7 +188,7 @@ export function chooseExpanded(life: ExpandedLife, id: string): ExpandedLife {
   else if (decision?.id === "expanded.rikarisu-passage") resolveRikarisuChoice(next, id);
   else if (decision?.id === "expanded.hitogami-dream") resolveDreamChoice(next, id);
   else if (decision?.id === "expanded.orsted-ledger") resolveLedgerChoice(next, id);
-  else cause = applyExpandedChoice(next, id);
+  else if (!tutoring) cause = applyExpandedChoice(next, id);
   if (!isDisplaced(next)) closeRoad(next, "left");
   if (next.expansion.swords) {
     next.expansion.swords.compatibilityDecision = null;
@@ -196,14 +202,14 @@ export function chooseExpanded(life: ExpandedLife, id: string): ExpandedLife {
     next,
     id.slice(9),
     c.label,
-    cause ? `The danger ended this life: ${cause}.` : c.outcome,
+    cause ? `The danger ended this life: ${cause}.` : (tutoringOutcome?.[0] ?? c.outcome),
     "choice",
   );
   const educationText = decision?.localized?.choices[id];
   if (educationText)
     next.history[next.history.length - 1].message = {
       key: "expanded.education-choice",
-      params: { title: educationText.label, text: educationText.outcome },
+      params: { title: educationText.label, text: tutoringOutcome?.[1] ?? educationText.outcome },
     };
   if (id === "expanded.discovery.assess" && !life.expansion.genetics.discovered && next.expansion.genetics.discovered) {
     const record = next.history[next.history.length - 1];

@@ -69,6 +69,9 @@ const fixed: Record<Language, Map<string, string>> = {
 
 const amounts: Record<Language, readonly (readonly [RegExp, string])[]> = {
   en: [
+    [/^A local tutor offers a single lesson\. It costs (\d+) silver, paid entirely from family education funds\. The fund has (.+?) silver\. /, "One lesson costs $1 silver from family education funds. Balance $2 silver. "],
+    [/^You worked through a passage with the tutor\. /, "Reading lesson complete. "],
+    [/^You practiced (.+?) with the tutor\. /, "Completed a $1 lesson. "],
     [/^You sorted seedlings for the nursery and earned (\d+) silver\. The mentorship is complete\.$/, "Nursery work paid $1 silver and completed your mentorship."],
     [/^An outfitter in Rikarisu needs help weighing cargo and checking straps\. She offers (\d+) silver for a year’s work, or adds to your pay to cover the (\d+)-silver fare when you enroll at Ranoa\.$/, "Work a year in Rikarisu for $1 silver or the $2-silver fare when you enroll at Ranoa."],
     [/^You collected (\d+) silver from the outfitter and closed the agreement\.$/, "Agreement complete. You collected $1 silver."],
@@ -79,6 +82,9 @@ const amounts: Record<Language, readonly (readonly [RegExp, string])[]> = {
     [/^Earn (\d+) silver when the next year advances\. This job delays graduation by one year without adding academic probation\. Normal living costs still apply\.$/, "Earn $1 silver next year. Graduate a year later, with no new probation; normal living costs apply."],
   ],
   th: [
+    [/^ครูในชุมชนเสนอให้เรียนพิเศษหนึ่งครั้ง ค่าเรียน (\d+) เหรียญเงินจ่ายจากทุนการศึกษาของครอบครัวทั้งหมด ตอนนี้มีทุน (.+?) เหรียญเงิน /, "เรียนได้ 1 ครั้ง ใช้ทุนการศึกษาของครอบครัว $1 เหรียญเงิน ยอดทุน $2 เหรียญเงิน "],
+    [/^คุณอ่านบทเรียนกับครูจนเข้าใจ /, "เรียนการอ่านเสร็จแล้ว "],
+    [/^คุณฝึก(.+?)กับครู /, "เรียน$1เสร็จแล้ว "],
     [/^คุณช่วยคัดต้นกล้าที่เรือนเพาะชำและได้รับ (\d+) เหรียญเงิน การเรียนกับครูสิ้นสุดลงแล้ว$/, "จบการเรียนกับครู ได้ค่าคัดต้นกล้า $1 เหรียญเงิน"],
     [/^เจ้าของร้านจัดเสบียงในริคาริสุต้องการคนช่วยชั่งสินค้าและตรวจสายรัด เธอเสนอค่าจ้าง (\d+) เหรียญเงินสำหรับการทำงานหนึ่งปี หรือจะสมทบให้พอจ่ายค่าเดินทาง (\d+) เหรียญเงินเมื่อคุณเข้าเรียนที่ราโนอา$/, "ทำงานที่ริคาริสุ 1 ปี รับ $1 เหรียญเงินหรือค่าเดินทาง $2 เหรียญเงินเมื่อเข้าเรียนที่ราโนอา"],
     [/^คุณรับเงิน (\d+) เหรียญเงินจากเจ้าของร้านและจบข้อตกลง$/, "จบข้อตกลง รับค่าจ้าง $1 เหรียญเงิน"],

@@ -21,6 +21,7 @@ import { roadAvailable } from "./long-road-home";
 import { mentorAvailable } from "./beastfolk-mentor";
 import { rikarisuPassageAvailable } from "./rikarisu-passage";
 import { canBookGuildJob } from "./education";
+import { FAMILY_TUTORING_MIN_AGE, familyTutoringAvailable } from "./family-tutoring";
 
 export const ACTIVITIES = [
   "discovery",
@@ -39,6 +40,7 @@ export const ACTIVITIES = [
   "instruction",
   "sword-mentor",
   "assessment",
+  "family-tutoring",
   "university",
   "school-year",
   "guild-jobs",
@@ -64,6 +66,7 @@ const minimumAge: Record<Activity, number> = {
   instruction: 8,
   "sword-mentor": 8,
   assessment: 8,
+  "family-tutoring": FAMILY_TUTORING_MIN_AGE,
   university: 15,
   "school-year": 15,
   "guild-jobs": 15,
@@ -81,6 +84,7 @@ export function activitiesBlock(life: ExpandedLife) {
 }
 
 export function activityOpening(life: ExpandedLife, key: Activity) {
+  if (key === "family-tutoring" && !familyTutoringAvailable(life)) return { kind: "irrelevant" } as const;
   if (key === "discovery" && !canAssessObservedSign(life)) return { kind: "irrelevant" } as const;
   if (key === "long-road-home" && !roadAvailable(life)) return {kind:"irrelevant"} as const;
   if (key === "beastfolk-mentor" && !mentorAvailable(life)) return { kind: "irrelevant" } as const;

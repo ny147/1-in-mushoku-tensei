@@ -134,6 +134,7 @@ export function isLife(v: unknown): v is Life {
           "university",
           "school-year",
           "guild-jobs",
+          "family-tutoring",
           "travel",
           "courtship",
           "challenge",
