@@ -12,8 +12,10 @@ Isolated Chromium checked English at 1440 px and Thai at 390 px. Both passed
 keyboard navigation, Short and Full text, deferral, pending and paid save
 reloads, horizontal fit and console checks.
 
-Focused tutoring and catalogue checks passed all 18 tests. The full-suite
-rerun and final production build are in progress.
+GitHub Actions passed all 842 tests in 99 files and built the production app.
+The local production build also passed with Vite’s existing chunk-size warning.
+Focused local checks passed all 18 tutoring and catalogue tests. The branch is
+open for manual review in [PR #60](https://github.com/ny147/1-in-mushoku-tensei/pull/60).
 
 # University study years — 2026-12-01
 
