@@ -45,3 +45,16 @@ it("explains one shared repayment budget separately from education debt", () => 
   expect(screen.getByText(/One shared annual repayment budget/)).toBeTruthy();
   expect(screen.getByText(/Household liability is excluded/)).toBeTruthy();
 });
+
+it.each([
+  ["en", "Royal ancestry", /Asura royal family ancestry/],
+  ["th", "เชื้อสายราชวงศ์", /เชื้อสายราชวงศ์อัสรา/],
+] as const)("shows the new Asura royal birth in %s", (language, label, value) => {
+  const life = createExpandedLife({ seed: 10, region: "asura", language });
+  render(
+    <LanguageProvider language={language}>
+      <StandingDetails life={life} birth />
+    </LanguageProvider>,
+  );
+  expect(screen.getByText(label).nextElementSibling?.textContent).toMatch(value);
+});

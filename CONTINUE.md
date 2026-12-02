@@ -1,3 +1,18 @@
+# Asura royal ancestry — 2026-12-02
+
+`codex/asura-royal-ancestry` targets 10% royal ancestry across all new expanded
+Asura lives. The original royal and ordinary noble results keep their seeded
+outcomes. The additional royal births come from Asuran humans who previously
+rolled as commoners. Saves keep their recorded ancestry and standing.
+[Issue #62](https://github.com/ny147/1-in-mushoku-tensei/issues/62)
+
+Across 10,000 fixed Asura seeds, 987 births had royal ancestry and 468 were
+ordinary nobles, matching the previous ordinary noble count. All 847 tests in
+99 files passed with two workers and a 90-second default timeout. The production
+build passed with Vite’s existing chunk-size warning. Isolated Chromium checked
+the ancestry label after a keyboard start and reload in English at 1440 px and
+Thai at 390 px.
+
 # Family-funded tutoring — 2026-12-02
 
 `codex/family-funded-tutoring` adds **Family tutoring** to Optional activities

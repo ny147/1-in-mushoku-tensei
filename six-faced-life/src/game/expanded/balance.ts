@@ -3,7 +3,8 @@ import type { Occupation, Wealth } from "./types";
 export const SOCIAL_BIRTH = {
   royalSeed: 0x51a7e001,
   debtSeed: 0xdeb70001,
-  royalChance: 1 / 12,
+  royalChance: 0.10,
+  royalNobleChance: 1 / 12,
   debtChance: 0.3,
   debtBalance: 48,
   relationship: 50,

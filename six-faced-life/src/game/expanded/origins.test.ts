@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createExpandedLife } from './origins';
+import { createLife } from '../engine';
 import { isLife, loadGame, SAVE_KEY } from '../storage';
 
 describe('expanded origins and validation', () => {
@@ -11,6 +12,56 @@ describe('expanded origins and validation', () => {
     }
     expect(superd / births).toBeGreaterThan(0.17);
     expect(superd / births).toBeLessThan(0.23);
+  });
+
+  it('rolls about 10% royal ancestry across all Asura births while preserving ordinary nobles and race odds', () => {
+    const births = 10_000;
+    let royal = 0;
+    let ordinaryNoble = 0;
+    let humans = 0;
+    for (let seed = 0; seed < births; seed++) {
+      const life = createExpandedLife({ seed, region: 'asura' });
+      if (life.race === 'human') humans++;
+      if (life.expansion.social?.royalHouse === 'asura') royal++;
+      else if (life.expansion.origin.status === 'noble') ordinaryNoble++;
+    }
+    // The same seed range on the previous build yielded 468 non-royal nobles and 7,488 humans.
+    expect(ordinaryNoble).toBe(468);
+    expect(humans).toBe(7488);
+    expect(royal / births).toBeGreaterThan(0.095);
+    expect(royal / births).toBeLessThan(0.105);
+  }, 30_000);
+
+  it('gives a newly eligible royal birth the existing noble standing and access', () => {
+    const life = createExpandedLife({ seed: 10, region: 'asura' });
+    expect(life.expansion).toMatchObject({
+      origin: { status: 'noble', patron: true },
+      standing: { status: 'noble', title: null },
+      education: { stage: 'basic' },
+      politics: { contact: true },
+      social: { royalHouse: 'asura', association: { id: 'asura-royal', source: 'birth' } },
+    });
+    expect(life.expansion.family.people.every(parent => parent.educated)).toBe(true);
+    expect(isLife(life)).toBe(true);
+    expect(createExpandedLife({ seed: 10, region: 'ranoa' }).expansion.social?.royalHouse).toBeNull();
+    expect(createLife({ seed: 10, region: 'asura', ruleset: 'legacy-1' }).ruleset).not.toBe('expanded-1');
+  });
+
+  it('loads recorded commoner and royal ancestry instead of applying new birth odds to a save', () => {
+    const savedCommoner = createExpandedLife({ seed: 0, region: 'asura' });
+    expect(savedCommoner.expansion.origin.status).toBe('commoner');
+    // Seed 10 gives new Asura lives royal ancestry. A save owns its recorded birth facts.
+    savedCommoner.seed = 10;
+    const savedRoyal = createExpandedLife({ seed: 82, region: 'asura' });
+    expect(savedRoyal.expansion.social?.royalHouse).toBe('asura');
+    for (const life of [savedCommoner, savedRoyal]) {
+      const restored = loadGame({
+        getItem: () => JSON.stringify({ version: 1, active: life, archive: [] }),
+        setItem: () => { throw Error('must not write'); },
+      });
+      expect(restored.error).toBeNull();
+      expect(restored.data.active).toEqual(life);
+    }
   });
 
   it('creates stable independent streams and coherent unequal births over 10,000 seeds', () => {

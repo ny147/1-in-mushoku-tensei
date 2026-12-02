@@ -87,19 +87,13 @@ export function recordNobleAssociation(life: ExpandedLife): void {
   social.association = associationForRegion(life.region, "earned", worldYear(life));
 }
 
-/** Only new births roll these independent streams; callers never consume them. */
-export function createSocialState(life: ExpandedLife): SocialState {
+export function createSocialState(
+  life: ExpandedLife,
+  royalHouse: SocialState["royalHouse"],
+): SocialState {
   const x = life.expansion,
     born = x.birthYear;
-  const royalStream = { rng: (life.seed ^ SOCIAL_BIRTH.royalSeed) >>> 0 };
   const debtStream = { rng: (life.seed ^ SOCIAL_BIRTH.debtSeed) >>> 0 };
-  const royalHouse =
-    life.birthRegion === "asura" &&
-    life.race === "human" &&
-    x.origin.status === "noble" &&
-    draw(royalStream) < SOCIAL_BIRTH.royalChance
-      ? "asura"
-      : null;
   const owes =
     x.origin.wealth === "poor" && draw(debtStream) < SOCIAL_BIRTH.debtChance;
   return {
