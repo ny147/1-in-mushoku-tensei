@@ -19,6 +19,7 @@ import { validSuccession } from "./expanded/succession-validation";
 import { activateHouseState, validateHouseState } from "./expanded/house-state";
 import { mentorAvailable } from "./expanded/beastfolk-mentor";
 import { rikarisuPassageAvailable } from "./expanded/rikarisu-passage";
+import { migrateMagicProgression } from "./expanded/magic-rank";
 
 export const SAVE_KEY = "six-faced-life.v1";
 export interface StorageLike {
@@ -393,10 +394,10 @@ export function loadGame(storage: StorageLike): {
           ? save.active.ruleset === "expanded-1"
             ? save.active.phase === "ended"
               ? save.active
-              : activateHouseState(activateSuccession(activateSocialState(activateCareerPaths(migrateSwordState(
+              : migrateMagicProgression(activateHouseState(activateSuccession(activateSocialState(activateCareerPaths(migrateSwordState(
                   migrateTalents(migrateEducationAccess(save.active)),
                    getExpandedDecisionSnapshot(save.active),
-                )))))
+                ))))))
             : migrateLife(save.active)
           : null,
         archive: save.archive.map((l) =>

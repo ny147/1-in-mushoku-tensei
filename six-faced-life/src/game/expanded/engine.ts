@@ -50,6 +50,7 @@ import { debtServiceYear, creditDebtServiceYear, closeParentalDebt, parentalResp
 import { repayDebtsYear } from "./debt-budget";
 import { LIMITS, STUDENT_GUILD_PAY } from "./balance";
 import { socialChoiceMessage, socialChoiceOutcome } from "../../i18n/social";
+import { magicCapFor } from "./magic-rank";
 function syncLearning(life: ExpandedLife, magicXp = 0) {
   life.progression = getProgression(life);
   const track = life.progression.magic[life.progression.specialization];
@@ -57,7 +58,7 @@ function syncLearning(life: ExpandedLife, magicXp = 0) {
   for (const spell of MAGIC_SCHOOLS[life.progression.specialization].spells)
     if (
       track.xp >= spell.xp &&
-      life.training.magicCap >= spell.rank &&
+      magicCapFor(life, life.progression.specialization) >= spell.rank &&
       !track.spells.includes(spell.id)
     )
       track.spells.push(spell.id);

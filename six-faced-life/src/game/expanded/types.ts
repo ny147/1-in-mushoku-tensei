@@ -178,6 +178,7 @@ export interface ExpandedState {
     scholarship: boolean;
     probation: boolean;
     successfulYears: number;
+    kingMagicCredit?: true;
     research: number;
     previousKnowledge: number;
     previousXp: number;
@@ -239,4 +240,5 @@ export interface ExpandedState {
   serviceContext?: ServiceContext | null;
   summary: CompletedSummary | null;
   study: MagicSchool;
+  grandfatheredMagicRanks?: Partial<Record<MagicSchool, number>>;
 }

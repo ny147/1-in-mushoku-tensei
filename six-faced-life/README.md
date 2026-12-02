@@ -54,6 +54,12 @@ Choose your first magic practice from water, fire, earth, wind, and healing.
 It appears on the birth record and is saved as your starting discipline. From
 age eight you can change your discipline without losing prior XP or spells.
 
+King-tier magic and higher require at least one credited year at Ranoa
+University. The credit carries forward after leaving or re-enrolling. Magic
+experience and instruction still determine the rank. Existing earned ranks and
+learned spells carry forward in their original disciplines.
+Study credit and tuition pause while an enrolled character is outside Ranoa.
+
 New expanded lives roll family wealth independently of noble standing, including
 poor nobles and royal relatives. New Asura births have a 20% chance of ordinary
 nobility, a 10% chance of royal ancestry, and a 70% chance of commoner birth.

@@ -24,6 +24,7 @@ import { fact, worldYear } from "./facts";
 import { talentMultiplier } from "./genetics";
 import { creditSwordCourse } from "./sword-state";
 import type { CourseDefinition } from './career-access';
+import { magicCapFor } from "./magic-rank";
 export function trainingDefinition(l:ExpandedLife,role:OrdinaryRole):Readonly<CourseDefinition> {
   const c=ordinaryEntry(role);
   if(role==='teacher' && l.expansion.careerPaths?.teacherCourse?.kind==='magic')return {...c,sword:undefined,magic:25};
@@ -234,7 +235,7 @@ export function applyTrainingYear(l: ExpandedLife): void {
     for (const spell of MAGIC_SCHOOLS[courseSchool].spells)
       if (
         track.xp >= spell.xp &&
-        l.training.magicCap >= spell.rank &&
+        magicCapFor(l, courseSchool) >= spell.rank &&
         !track.spells.includes(spell.id)
       )
         track.spells.push(spell.id);

@@ -82,6 +82,7 @@ describe("sword learning", () => {
     expect(titleEligible(l, 7)).toBe(false);
     l.training.magicXp = 2500;
     l.training.magicCap = 5;
+    l.expansion.education.kingMagicCredit = true;
     expect(titleEligible(l, 7)).toBe(true);
     l.training.magicCap = 0;
     expect(titleEligible(l, 7)).toBe(false);

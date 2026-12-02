@@ -1,5 +1,6 @@
 import { CAREERS } from "./world";
 import type { Career, Choice, Life, MagicSchool, Progression } from "./types";
+import { magicCapFor } from "./expanded/magic-rank";
 
 export interface Spell {
   id: string;
@@ -304,7 +305,7 @@ export function getProgression(life: Life): Progression {
   ) as Progression["magic"];
   for (const id of SCHOOL_IDS)
     magic[id].spells = MAGIC_SCHOOLS[id].spells
-      .filter((s) => magic[id].xp >= s.xp && life.training.magicCap >= s.rank)
+      .filter((s) => magic[id].xp >= s.xp && magicCapFor(life, id) >= s.rank)
       .map((s) => s.id);
   return {
     version: 1,
@@ -325,7 +326,7 @@ export function syncSpells(life: Life): string[] {
     for (const s of MAGIC_SCHOOLS[id].spells) {
       if (
         p.magic[id].xp >= s.xp &&
-        life.training.magicCap >= s.rank &&
+        magicCapFor(life, id) >= s.rank &&
         !p.magic[id].spells.includes(s.id)
       ) {
         p.magic[id].spells.push(s.id);

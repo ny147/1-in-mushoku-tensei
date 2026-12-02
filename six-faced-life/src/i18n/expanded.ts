@@ -692,6 +692,7 @@ export const EXPANDED_LABELS: Record<string, Pair> = {
   sword: ["Sword experience", "ประสบการณ์ดาบ"],
   skill: ["Relevant experience", "ประสบการณ์ที่เกี่ยวข้อง"],
   instruction: ["Instruction rank", "ระดับการเรียนกับครู"],
+  "king-magic-study": ["King-tier magic and above require one credited year at Ranoa University.", "เวทขั้นราชาขึ้นไปต้องได้รับหน่วยกิตหนึ่งปีที่มหาวิทยาลัยราโนอา"],
   magic: ["Discipline experience", "ประสบการณ์สายเวท"],
   healing: ["Healing experience", "ประสบการณ์เวทรักษา"],
   trust: ["Institutional trust", "ความไว้ใจจากสถาบัน"],
@@ -867,7 +868,9 @@ export function expandedDecisionText(
       return {
         ...c,
         label: text?.[1] ?? dynamic ?? c.label,
-        description: c.requirements
+        description: c.requirements?.some((r) => r.id === "king-magic-study")
+          ? expandedLabel("king-magic-study", language)
+          : c.requirements
           ? describeCareerRequirements(
               c.requirements,
               c.vacancy === true,

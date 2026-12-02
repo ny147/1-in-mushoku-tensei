@@ -17,6 +17,7 @@ import type { Life } from "../game/types";
 import { languageOf } from "../i18n/locale";
 import { translate } from "../i18n/messages";
 import { CAREERS, RACES, REGIONS, rankFor } from "../game/world";
+import { magicCapFor } from "../game/expanded/magic-rank";
 import { SwordProgress } from "./SwordProgress";
 import { LifeRecord, LifeTimeline } from "./LifeView";
 import { archiveRowId } from '../navigation';
@@ -81,7 +82,7 @@ export function Ending({
           <div>
             <Sparkles size={18} />
             <strong>
-              {t(rankFor(life.training.magicXp, life.training.magicCap))}
+              {t(rankFor(life.training.magicXp, magicCapFor(life)))}
             </strong>
             <span>{t("Magic rank")}</span>
           </div>

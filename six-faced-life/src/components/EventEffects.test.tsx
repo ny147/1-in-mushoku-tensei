@@ -108,6 +108,7 @@ describe("consequences before choosing", () => {
     duel.age = 30;
     duel.training.magicXp = 2000;
     duel.training.magicCap = 5;
+    duel.expansion.education.kingMagicCredit = true;
     duel.expansion.standing.reputation = 90;
     duel.expansion.standing.feats = ["one", "two", "three"];
     show(duel);
