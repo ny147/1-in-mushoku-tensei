@@ -1,5 +1,5 @@
 import type { ExpandedState } from "./types";
-import { LIMITS, OCCUPATIONS, validEventId } from "./balance";
+import { LIMITS, MAX_BIRTH_YEAR, MIN_BIRTH_YEAR, OCCUPATIONS, validEventId } from "./balance";
 import { FAMILY_TUTORING_ID, FAMILY_TUTORING_MIN_AGE, FAMILY_TUTORING_MAX_AGE } from "./family-tutoring";
 import { validateEducationAccess } from "./education-access-state";
 const obj = (v: unknown): v is Record<string, unknown> =>
@@ -89,7 +89,7 @@ export function validateExpansion(
   if (
     !obj(v) ||
     v.version !== 1 ||
-    !int(v.birthYear, 397, 427) ||
+    !int(v.birthYear, MIN_BIRTH_YEAR, MAX_BIRTH_YEAR) ||
     !int(age, 0, 1000) ||
     !int(v.worldSeed, 0, 4294967295) ||
     !int(v.familyRng, 0, 4294967295) ||

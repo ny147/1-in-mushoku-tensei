@@ -113,6 +113,7 @@ export interface LifeOptions {
   seed?: number;
   region?: RegionId;
   language?: Language;
+  birthYear?: number;
   ruleset?: "legacy-1" | "expanded-1";
 }
 export interface Choice {

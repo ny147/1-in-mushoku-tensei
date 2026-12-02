@@ -46,6 +46,10 @@ npm run dev -- --port 5174
 
 ## Playing
 
+When starting a new life, choose a birth year from K397 to K427 or leave
+**Let fate decide** selected for a random year. Your birth year sets your age
+when world events occur and appears on your birth record.
+
 New expanded lives roll family wealth independently of noble standing, including
 poor nobles and royal relatives. New Asura births have a 20% chance of ordinary
 nobility, a 10% chance of royal ancestry, and a 70% chance of commoner birth.

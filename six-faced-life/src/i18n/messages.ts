@@ -9,6 +9,7 @@ export const UI_TH: Record<string, string> = {
   Unwritten: "ยังไม่ได้เขียน",
   "A memory": "ความทรงจำ",
   "You are born in {region}.": "คุณเกิดใน{region}",
+  "You are born in {region} in {year}.": "คุณเกิดใน{region} เมื่อปี {year}",
   "Family resources": "ทรัพยากรครอบครัว",
   "Not assessed": "ยังไม่ได้ประเมิน",
   "Origins and household": "ชาติกำเนิดและครัวเรือน",
@@ -316,6 +317,7 @@ export const UI_TH: Record<string, string> = {
   optional: "ไม่จำเป็นต้องกรอก",
   "Let this world name you": "ให้โลกนี้ตั้งชื่อให้",
   "Where your story begins": "จุดเริ่มต้นเรื่องราว",
+  "Birth year": "ปีเกิด",
   "Let fate decide": "ให้โชคชะตาเลือก",
   "Your family, race, and gifts are drawn by fate.":
     "ครอบครัว เผ่าพันธุ์ และพรสวรรค์ถูกกำหนดโดยโชคชะตา",

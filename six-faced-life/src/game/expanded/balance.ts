@@ -1,5 +1,9 @@
 import type { RaceId } from "../types";
 import type { Occupation, Wealth } from "./types";
+
+export const MIN_BIRTH_YEAR = 397;
+export const MAX_BIRTH_YEAR = 427;
+
 export const SOCIAL_BIRTH = {
   royalSeed: 0x51a7e001,
   asuraOrdinaryNobleSeed: 0x6e6f626c,
