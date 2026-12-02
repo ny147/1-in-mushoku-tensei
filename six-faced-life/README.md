@@ -47,7 +47,9 @@ npm run dev -- --port 5174
 ## Playing
 
 New expanded lives roll family wealth independently of noble standing, including
-poor nobles and rare Asura royal relatives. **Standing and household obligations**
+poor nobles and royal relatives. New Asura births have a 20% chance of ordinary
+nobility, a 10% chance of royal ancestry, and a 70% chance of commoner birth.
+**Standing and household obligations**
 separates birth facts, present legal standing, royal ancestry, house access and debt.
 Earned nobles have the same ordinary funding access as born nobles; qualifications
 and actual family funds still apply.

@@ -2,7 +2,7 @@ import { createLife as legacyBirth } from "../legacy/engine";
 import { REGIONS, RACES } from "../world";
 import type { ExpandedLife, LifeOptions, RegionId, RaceId } from "../types";
 import type { WorkRecord, Occupation, Relative } from "./types";
-import { WEALTH, SUPPORT, PURSE, FAMILY_FUNDS, OCCUPATIONS } from "./balance";
+import { WEALTH, SUPPORT, PURSE, FAMILY_FUNDS, OCCUPATIONS, SOCIAL_BIRTH } from "./balance";
 import { draw, weighted } from "./random";
 
 import { generateGenetics as initialGenetics } from "./genetics";
@@ -11,6 +11,33 @@ import { emptySwordState, syncSwordCompatibility } from './sword-state';
 import { emptyCareerPaths } from './career-state';
 import { createSocialState } from './social-state';
 import { newSuccessionState } from "./succession-state";
+
+const ASURA_HUMAN_NOBLE_CHANCE = 0.06;
+const asuraNobleChances: Partial<Record<RaceId, number>> = {
+  human: ASURA_HUMAN_NOBLE_CHANCE,
+  elf: 0.02,
+};
+const asuraRaces = REGIONS.asura.races.filter(race => race !== "migurd");
+const asuraHumanShare = asuraRaces.filter(race => race === "human").length / asuraRaces.length;
+// Keep the original royal outcomes among rolled nobles. Fill the gap to the
+// overall Asura target using human births whose noble roll did not succeed.
+const royalCommonerChance =
+  (SOCIAL_BIRTH.royalChance / asuraHumanShare -
+    ASURA_HUMAN_NOBLE_CHANCE * SOCIAL_BIRTH.royalNobleChance) /
+  (1 - ASURA_HUMAN_NOBLE_CHANCE);
+
+const asuraNobleRollShare = asuraRaces.reduce(
+  (sum, race) => sum + (asuraNobleChances[race] ?? 0),
+  0,
+) / asuraRaces.length;
+// Some of the original noble rolls were royal. Add ordinary nobles only from
+// the births left after the existing noble and royal rolls.
+const existingOrdinaryNobleShare = asuraNobleRollShare -
+  asuraHumanShare * ASURA_HUMAN_NOBLE_CHANCE * SOCIAL_BIRTH.royalNobleChance;
+const additionalOrdinaryNobleChance =
+  (SOCIAL_BIRTH.asuraOrdinaryNobleChance - existingOrdinaryNobleShare) /
+  (1 - existingOrdinaryNobleShare - SOCIAL_BIRTH.royalChance);
+
 export function createExpandedLife(options: LifeOptions = {}): ExpandedLife {
   const base = legacyBirth(options);
   const stream = { rng: (base.seed ^ 0xa71c09ef) >>> 0 };
@@ -30,11 +57,17 @@ export function createExpandedLife(options: LifeOptions = {}): ExpandedLife {
   const nobleChance: Partial<
     Record<RegionId, Partial<Record<RaceId, number>>>
   > = {
-    asura: { human: 0.06, elf: 0.02 },
+    asura: asuraNobleChances,
     ranoa: { human: 0.03, elf: 0.02, dwarf: 0.01 },
     millis: { human: 0.04, dwarf: 0.01 },
   };
-  const noble = draw(stream) < (nobleChance[region]?.[race] ?? 0);
+  const nobleRoll = draw(stream) < (nobleChance[region]?.[race] ?? 0);
+  const royalStream = { rng: (base.seed ^ SOCIAL_BIRTH.royalSeed) >>> 0 };
+  const royal = region === "asura" && race === "human" &&
+    draw(royalStream) < (nobleRoll ? SOCIAL_BIRTH.royalNobleChance : royalCommonerChance);
+  const noble = nobleRoll || royal || (region === "asura" &&
+    draw({ rng: (base.seed ^ SOCIAL_BIRTH.asuraOrdinaryNobleSeed) >>> 0 }) <
+      additionalOrdinaryNobleChance);
   const wealth = weighted(stream, WEALTH[race]);
   const locality =
     region === "asura"
@@ -186,6 +219,6 @@ export function createExpandedLife(options: LifeOptions = {}): ExpandedLife {
   ensureEducationAccess(life);
   syncSwordCompatibility(life);
   life.expansion.careerPaths=emptyCareerPaths(life.expansion.birthYear);
-  life.expansion.social=createSocialState(life);
+  life.expansion.social = createSocialState(life, royal ? "asura" : null);
   return life;
 }

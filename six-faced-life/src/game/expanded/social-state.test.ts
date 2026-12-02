@@ -7,13 +7,14 @@ describe("social birth facts", () => {
   it("uses actual parents and leaves all established random streams untouched", () => {
     const l = createExpandedLife({ seed: 42 });
     const before = structuredClone(l);
-    const s = createSocialState(l);
+    const royalHouse = l.expansion.social!.royalHouse;
+    const s = createSocialState(l, royalHouse);
     expect(l).toEqual(before);
     expect(s.household.parentIds).toEqual(["mother", "father"]);
     expect(s.household.home).toBe(l.birthRegion);
     expect(s.activatedYear).toBe(l.expansion.birthYear);
     expect(s).toEqual(l.expansion.social);
-    expect(createSocialState(l)).toEqual(s);
+    expect(createSocialState(l, royalHouse)).toEqual(s);
   });
   it("keeps ordinary noble access independent from wealth and royal ancestry", () => {
     let checked = false;

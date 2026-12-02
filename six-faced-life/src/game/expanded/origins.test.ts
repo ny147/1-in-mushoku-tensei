@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { createExpandedLife } from './origins';
+import { createLife } from '../engine';
 import { isLife, loadGame, SAVE_KEY } from '../storage';
+
+async function cohortDigest(values: unknown[]) {
+  const data = new TextEncoder().encode(JSON.stringify(values));
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, '0')).join('');
+}
 
 describe('expanded origins and validation', () => {
   it('rolls Superd for about one in five Demon Continent births', () => {
@@ -11,6 +18,84 @@ describe('expanded origins and validation', () => {
     }
     expect(superd / births).toBeGreaterThan(0.17);
     expect(superd / births).toBeLessThan(0.23);
+  });
+
+  it('targets 20% ordinary nobles, 10% royal ancestry and 70% commoners across Asura births', async () => {
+    const births = 10_000;
+    const royalSeeds: number[] = [];
+    let ordinaryNoble = 0;
+    let commoner = 0;
+    for (let seed = 0; seed < births; seed++) {
+      const life = createExpandedLife({ seed, region: 'asura' });
+      if (life.expansion.social?.royalHouse === 'asura') royalSeeds.push(seed);
+      else if (life.expansion.origin.status === 'noble') ordinaryNoble++;
+      else commoner++;
+    }
+
+    // This digest represents the exact royal seeds from the previous PR revision.
+    expect(await cohortDigest(royalSeeds)).toBe('5ead07c3f825630fb02c1c84161e7038017eb64fdd79e0e495aad09590c765f6');
+    expect(royalSeeds).toHaveLength(987);
+    expect(ordinaryNoble / births).toBeGreaterThan(0.19);
+    expect(ordinaryNoble / births).toBeLessThan(0.21);
+    expect(commoner / births).toBeGreaterThan(0.69);
+    expect(commoner / births).toBeLessThan(0.71);
+  }, 30_000);
+
+  it('preserves the birth region and race for each seed and standing outside Asura', async () => {
+    const outcomes = Array.from({ length: 10_000 }, (_, seed) => {
+      const life = createExpandedLife({ seed });
+      return [
+        life.birthRegion,
+        life.race,
+        life.birthRegion === 'asura' ? null : life.expansion.origin.status,
+      ];
+    });
+    expect(await cohortDigest(outcomes)).toBe('14151645a40b7e7ebcce8a13d07dcacf8fba49013b0b07eae33a0b04f9f3daa3');
+  }, 30_000);
+
+  it('gives a newly eligible ordinary noble local house access', () => {
+    const life = createExpandedLife({ seed: 5, region: 'asura' });
+    expect(life.expansion).toMatchObject({
+      origin: { status: 'noble', patron: true },
+      standing: { status: 'noble', title: null },
+      education: { stage: 'basic' },
+      politics: { contact: true },
+      social: { royalHouse: null, association: { id: 'asura-local', source: 'birth' } },
+    });
+    expect(life.expansion.family.people.every(parent => parent.educated)).toBe(true);
+    expect(isLife(life)).toBe(true);
+  });
+
+  it('gives a newly eligible royal birth the existing noble standing and access', () => {
+    const life = createExpandedLife({ seed: 10, region: 'asura' });
+    expect(life.expansion).toMatchObject({
+      origin: { status: 'noble', patron: true },
+      standing: { status: 'noble', title: null },
+      education: { stage: 'basic' },
+      politics: { contact: true },
+      social: { royalHouse: 'asura', association: { id: 'asura-royal', source: 'birth' } },
+    });
+    expect(life.expansion.family.people.every(parent => parent.educated)).toBe(true);
+    expect(isLife(life)).toBe(true);
+    expect(createExpandedLife({ seed: 10, region: 'ranoa' }).expansion.social?.royalHouse).toBeNull();
+    expect(createLife({ seed: 10, region: 'asura', ruleset: 'legacy-1' }).ruleset).not.toBe('expanded-1');
+  });
+
+  it('loads recorded commoner and royal ancestry instead of applying new birth odds to a save', () => {
+    const savedCommoner = createExpandedLife({ seed: 0, region: 'asura' });
+    expect(savedCommoner.expansion.origin.status).toBe('commoner');
+    // Seed 5 now produces an ordinary noble. A save owns its recorded birth facts.
+    savedCommoner.seed = 5;
+    const savedRoyal = createExpandedLife({ seed: 82, region: 'asura' });
+    expect(savedRoyal.expansion.social?.royalHouse).toBe('asura');
+    for (const life of [savedCommoner, savedRoyal]) {
+      const restored = loadGame({
+        getItem: () => JSON.stringify({ version: 1, active: life, archive: [] }),
+        setItem: () => { throw Error('must not write'); },
+      });
+      expect(restored.error).toBeNull();
+      expect(restored.data.active).toEqual(life);
+    }
   });
 
   it('creates stable independent streams and coherent unequal births over 10,000 seeds', () => {

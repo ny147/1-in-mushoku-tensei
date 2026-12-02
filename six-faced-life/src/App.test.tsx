@@ -223,6 +223,7 @@ it.each(["en", "th"] as const)("keeps a royal proposal manual and saves the marr
   life.phase = "alive";
   life.age = 425 - life.expansion.birthYear;
   life.expansion.social!.debt = null;
+  life.expansion.social!.household.housing = "unrecorded";
   applySuccessionYear(life);
   life.pending = dueCrisisDecision(life);
   life = choose(life, "expanded.asura-result.read") as ExpandedLife;
