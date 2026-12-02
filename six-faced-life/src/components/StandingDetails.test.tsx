@@ -47,14 +47,17 @@ it("explains one shared repayment budget separately from education debt", () => 
 });
 
 it.each([
-  ["en", "Royal ancestry", /Asura royal family ancestry/],
-  ["th", "เชื้อสายราชวงศ์", /เชื้อสายราชวงศ์อัสรา/],
-] as const)("shows the new Asura royal birth in %s", (language, label, value) => {
-  const life = createExpandedLife({ seed: 10, region: "asura", language });
+  ["en", 5, "Birth rank", /^Noble/, "Royal ancestry", /No royal ancestry recorded/],
+  ["en", 10, "Birth rank", /^Noble/, "Royal ancestry", /Asura royal family ancestry/],
+  ["th", 5, "ฐานันดรเมื่อเกิด", /^ขุนนาง/, "เชื้อสายราชวงศ์", /ไม่มีบันทึกเชื้อสายราชวงศ์/],
+  ["th", 10, "ฐานันดรเมื่อเกิด", /^ขุนนาง/, "เชื้อสายราชวงศ์", /เชื้อสายราชวงศ์อัสรา/],
+] as const)("shows noble rank and the recorded ancestry in %s for Asura seed %i", (language, seed, rank, rankValue, ancestry, ancestryValue) => {
+  const life = createExpandedLife({ seed, region: "asura", language });
   render(
     <LanguageProvider language={language}>
       <StandingDetails life={life} birth />
     </LanguageProvider>,
   );
-  expect(screen.getByText(label).nextElementSibling?.textContent).toMatch(value);
+  expect(screen.getByText(rank).nextElementSibling?.textContent).toMatch(rankValue);
+  expect(screen.getByText(ancestry).nextElementSibling?.textContent).toMatch(ancestryValue);
 });

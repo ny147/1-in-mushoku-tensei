@@ -89,9 +89,9 @@ eligible existing prospect. The marriage uses the ordinary family records.
   compact sizes. The phone disclosure menu follows the actual header height and
   can scroll. Existing game rules, save format and browser-local ownership remain.
 
-- Wealth, present noble standing and Asura royal ancestry are distinct. Royal
-  ancestry occurs in 10% of new Asura births. Ordinary noble birth odds stay the
-  same. New poor nobles/royals retain ordinary noble access; earned titles give
+- Wealth, present noble standing and Asura royal ancestry are distinct. New Asura
+  births target 20% ordinary nobles, 10% royal ancestry and 70% commoners. New
+  poor nobles/royals retain ordinary noble access; earned titles give
   the same funding rights while preserving birth history and actual
   qualification/funding gates.
 - Some new poor households have parental liability. Childhood support payments

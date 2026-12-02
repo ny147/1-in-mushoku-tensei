@@ -1,17 +1,17 @@
-# Asura royal ancestry — 2026-12-02
+# Asura birth odds — 2026-12-02
 
-`codex/asura-royal-ancestry` targets 10% royal ancestry across all new expanded
-Asura lives. The original royal and ordinary noble results keep their seeded
-outcomes. The additional royal births come from Asuran humans who previously
-rolled as commoners. Saves keep their recorded ancestry and standing.
-[Issue #62](https://github.com/ny147/1-in-mushoku-tensei/issues/62)
+New expanded Asura lives target 20% ordinary noble, 10% royal and 70%
+commoner. A separate roll adds ordinary nobles from the prior commoner outcomes.
+The existing royal seeds, region and race rolls, non-Asura births and saved
+origins are preserved. [Issue #62](https://github.com/ny147/1-in-mushoku-tensei/issues/62) ·
+[PR #63](https://github.com/ny147/1-in-mushoku-tensei/pull/63)
 
-Across 10,000 fixed Asura seeds, 987 births had royal ancestry and 468 were
-ordinary nobles, matching the previous ordinary noble count. All 847 tests in
-99 files passed with two workers and a 90-second default timeout. The production
-build passed with Vite’s existing chunk-size warning. Isolated Chromium checked
-the ancestry label after a keyboard start and reload in English at 1440 px and
-Thai at 390 px.
+The 10,000 fixed Asura seeds yielded 2,005 ordinary nobles, 987 royals and
+7,008 commoners. All 851 tests in 99 files passed with two workers and a
+90-second default timeout. The production build passed with the existing Vite
+chunk-size warning. Isolated Chromium verified both ordinary noble and royal
+birth records after keyboard creation and reload in English at 1440 px and Thai
+at 390 px.
 
 # Family-funded tutoring — 2026-12-02
 

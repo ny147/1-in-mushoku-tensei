@@ -2,8 +2,10 @@ import type { RaceId } from "../types";
 import type { Occupation, Wealth } from "./types";
 export const SOCIAL_BIRTH = {
   royalSeed: 0x51a7e001,
+  asuraOrdinaryNobleSeed: 0x6e6f626c,
   debtSeed: 0xdeb70001,
   royalChance: 0.10,
+  asuraOrdinaryNobleChance: 0.20,
   royalNobleChance: 1 / 12,
   debtChance: 0.3,
   debtBalance: 48,
