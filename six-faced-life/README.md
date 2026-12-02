@@ -171,9 +171,10 @@ marriage with an eligible local prospect after the succession. The alliance
 records temporary protection alongside the existing family record.
 To qualify, be at least 18, have no faction, choose **Develop a friendship** in
 **The people beside you**, and reach 100 magic XP, 100 XP in one sword style, or
-20 standing reputation. Each eligible faction has a 17.5% chance to offer
-allegiance in a year open to random events. Random events are at least three
-years apart. Accepting sets your side for that life. Defection leaves you
+20 standing reputation. Each eligible faction has a 20% chance to offer
+allegiance in a year open to random events, for a 40% chance of either offer
+when both qualify. Ordinary random events have a 25% chance. Random events are
+at least three years apart. Accepting sets your side for that life. Defection leaves you
 unaffiliated, and any later offer can only come from your former faction.
 
 Family details retain adult marriages, separations, widowhood, individual children,

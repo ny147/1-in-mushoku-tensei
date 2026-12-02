@@ -1,3 +1,16 @@
+# Faction recruitment rates — 2026-12-02
+
+`codex/faction-recruitment-40` gives each eligible faction a 20% offer chance
+in a year open to random events. When both qualify, the chance of either offer
+is 40%. Ordinary random events keep their 25% chance.
+
+All 860 tests in 99 files passed with two workers. The production build passed
+with the existing Vite chunk-size warning.
+Isolated Chrome on port 5203 verified the K426 Orsted offer in English at 1440 px
+and the K426 Hitogami offer in Thai at 390 px. Watch mode left the offers for the
+player to decide. Both offers survived reload and saved keyboard acceptance.
+Neither layout overflowed, and Chrome reported no browser errors.
+
 # Choose a birth year — 2026-12-02
 
 `codex/choose-birth-year` adds a birth-year picker to new-life setup in English
