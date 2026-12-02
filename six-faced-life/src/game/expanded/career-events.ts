@@ -27,6 +27,7 @@ import { currentRequirementText } from "../../i18n/current-requirements";
 import { moneyText } from "../../i18n/money";
 import { worldYear } from "./facts";
 import { nobleFamilyFunds } from "./careers";
+import { needsNewMillisCourse } from "./training";
 
 export function careerDecision(l: ExpandedLife): Decision | null {
   const s = l.expansion.careerPaths,
@@ -296,7 +297,7 @@ export function applyCareerChoice(l: ExpandedLife, id: string): boolean {
     queue(
       t.active === role
         ? "training"
-        : t.records[role].completedYear !== null
+        : t.records[role].completedYear !== null && !needsNewMillisCourse(l, role)
           ? "training-placement"
           : "training-quote",
     );

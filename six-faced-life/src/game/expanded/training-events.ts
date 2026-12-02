@@ -1,5 +1,5 @@
 import type { Choice, Decision, ExpandedLife, Language } from "../types";
-import { ORDINARY_ROLES, isOrdinaryRole, type TrainingMode } from "./career-access";
+import { ORDINARY_ROLES, canTrainInRegion, isOrdinaryRole, type TrainingMode } from "./career-access";
 import { ensureEducationAccess, emptyTraining } from "./education-access-state";
 import {
   quoteTraining,
@@ -9,6 +9,7 @@ import {
   withdrawTraining,
   placementRequirements,
   acceptTrainingPlacement,
+  needsNewMillisCourse,
 } from "./training";
 import {
   educationRequirements,
@@ -30,6 +31,11 @@ import { houseSponsorName } from "../../i18n/houses";
 import { moneyText } from "../../i18n/money";
 import type { EducationQuote } from "./education-finance";
 import { earnedRikarisuFare } from "./rikarisu-passage";
+
+const millisAttendance: EducationPair = [
+  "Attend in the Holy Country of Millis. Training and its stipend pause while you are away.",
+  "ต้องฝึกที่ศาสนจักรมิลิส เมื่อเดินทางออกนอกแคว้นจะพักการฝึกและเบี้ยเลี้ยง",
+];
 
 // The live decision binds the displayed terms to its action ID. A stale button
 // can therefore never agree to a different provider, loan or course on refresh.
@@ -140,6 +146,7 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
         `${expandedLabel(t.active)} · ${r.units} units. ${ew("refund")}`,
         `${expandedLabel(t.active, "th")} · ${r.units} หน่วย ${ew("refund", "th")}`,
       ];
+      if (t.active === "healer") text = [`${text[0]} ${millisAttendance[0]}`, `${text[1]} ${millisAttendance[1]}`];
       option(
         t.paused ? "resume" : "pause",
         t.paused
@@ -175,7 +182,7 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
       if (role === "cleric" && t.records.cleric.units === 0) continue;
       if(selected && !Object.values(CAREER_NODES).some(n=>n.path===selected && n.occupation===role))continue;
       const r = t.records[role];
-      if (r.completedYear !== null) {
+      if (r.completedYear !== null && !needsNewMillisCourse(l, role)) {
         option(
           `placement-${role}`,
           [
@@ -191,13 +198,12 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
       const q = quoteTraining(l, role, "full-time");
       option(
         `course-${role}`,
-        [
-          `Train as ${expandedLabel(role)}`,
-          `ฝึกเป็น${expandedLabel(role, "th")}`,
+        role === "healer" ? [expandedLabel("millis-traineeship"), expandedLabel("millis-traineeship", "th")] : [
+          `Train as ${expandedLabel(role)}`, `ฝึกเป็น${expandedLabel(role, "th")}`,
         ],
         [
-          `${courseDescription(q, "en")} ${t.active ? "Switching refunds unused funds and retains progress." : ""}`,
-          `${courseDescription(q, "th")} ${t.active ? "เปลี่ยนหลักสูตรจะคืนเงินที่ยังไม่ใช้และเก็บความก้าวหน้าเดิมไว้" : ""}`,
+          `${courseDescription(q, "en")} ${role === "healer" ? millisAttendance[0] : ""} ${t.active ? "Switching refunds unused funds and retains progress." : ""}`,
+          `${courseDescription(q, "th")} ${role === "healer" ? millisAttendance[1] : ""} ${t.active ? "เปลี่ยนหลักสูตรจะคืนเงินที่ยังไม่ใช้และเก็บความก้าวหน้าเดิมไว้" : ""}`,
         ],
         l.expansion.education.stage === "university",
       );
@@ -206,6 +212,7 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
     if (!t.selection) return null;
     const { role, mode } = t.selection,
       q = quoteTraining(l, role, mode);
+    const local = canTrainInRegion(l, role);
     title = [
       `${ew("quote")}: ${expandedLabel(role)}`,
       `${ew("quote", "th")}: ${expandedLabel(role, "th")}`,
@@ -214,6 +221,7 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
       `${courseDescription(q, "en")} ${fundingDescription(q, "en")} ${ew("policy")}`,
       `${courseDescription(q, "th")} ${fundingDescription(q, "th")} ${ew("policy", "th")}`,
     ];
+    if (role === "healer") text = [`${text[0]} ${millisAttendance[0]}`, `${text[1]} ${millisAttendance[1]}`];
     option(
       "full-time",
       [ew("full"), ew("full", "th")],
@@ -235,8 +243,9 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
           ]
         : ["Use quoted funds and enroll", "ใช้เงินตามใบเสนอและเริ่มฝึก"],
       [trainingRefundDescription(l, "en"), trainingRefundDescription(l, "th")],
+      !local,
     );
-    sponsorOption(quoteTraining(l, role, mode, true));
+    if (local) sponsorOption(quoteTraining(l, role, mode, true));
     option("back", [ew("back"), ew("back", "th")]);
   } else if (key === "training-placement") {
     const role = t.selection?.role;

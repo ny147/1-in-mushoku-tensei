@@ -284,6 +284,11 @@ the current rank and what the next requires. Existing Healers and Clerics keep
 their earned rank, work progress and pay. Qualified sword specialists can teach
 without becoming mages.
 
+New Priest–Healers must complete six units of priest traineeship in the Holy
+Country of Millis. Full-time study takes three years and part-time takes six.
+Time away from Millis pauses progress and the full-time stipend. Characters
+with an earned rank can return to their career without retraining.
+
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.
 Only one occupation pays. Full-time training pays24 silver instead of wages;

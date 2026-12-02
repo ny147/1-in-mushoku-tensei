@@ -1,6 +1,7 @@
 import type { Choice, Decision, ExpandedLife } from "../types";
 import { socialEffects } from "../../i18n/social";
 import { acceptParentalDebt, exitDebtService, parentalResponsibilityDue } from "./parental-debt";
+import { fullTimeTraining } from "./career-access";
 
 export function debtServiceExitAvailable(life: ExpandedLife): boolean {
   const d = life.expansion.social?.debt;
@@ -29,7 +30,7 @@ export function socialDecision(life: ExpandedLife): Decision | null {
     option("accept", "Accept affordable instalments", "รับหนี้และผ่อนตามกำลัง", "accept");
     option("service", "Accept creditor service", "รับสัญญาทำงานใช้หนี้", "service");
     const service = choices.at(-1)!;
-    const studying = life.expansion.education.stage === "university" || life.expansion.training?.active && !life.expansion.training.paused && life.expansion.training.mode === "full-time";
+    const studying = life.expansion.education.stage === "university" || fullTimeTraining(life);
     const pause = studying || life.stats.health < 20 || life.region !== life.expansion.social!.household.home;
     if (pause) {
       service.description += " Service starts paused until health, study, location and laborer work permit participation. Existing education and its reserves remain intact.";

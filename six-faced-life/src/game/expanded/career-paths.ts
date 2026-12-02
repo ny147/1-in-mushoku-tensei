@@ -11,6 +11,7 @@ import { maxSwordXp } from "./sword-state";
 import { worldYear } from "./facts";
 import { draw } from "./random";
 import { consumesWorkThisYear } from "./house-service";
+import { fullTimeTraining } from "./career-access";
 
 export function careerNode(l: ExpandedLife): CareerNode | null {
   const id = l.expansion.careerPaths?.active;
@@ -91,8 +92,7 @@ export function pathRequirements(
 }
 export function pathIncome(l: ExpandedLife): number {
   if (l.age < 15 || l.expansion.education.stage === "university") return 0;
-  const t = l.expansion.training;
-  if (t?.active && !t.paused && t.mode === "full-time") return 24;
+  if (fullTimeTraining(l)) return 24;
   const n = careerNode(l);
   return n
     ? Math.max(n.pay, l.expansion.careerPaths?.payFloor[n.occupation] ?? 0)

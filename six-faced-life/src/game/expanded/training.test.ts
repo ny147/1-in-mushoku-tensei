@@ -14,6 +14,8 @@ import {
 import { careerRequirements, appoint } from "./careers";
 import { advance } from "../engine";
 import { isLife, loadGame } from "../storage";
+import { enterCareerNode } from "./career-paths";
+import { getExpandedDecision } from "./events";
 const adult = () => {
   const l = createExpandedLife({ seed: 1 });
   delete l.expansion.social; // Adult training compatibility fixture; childhood was not played.
@@ -35,11 +37,52 @@ const adult = () => {
   return l;
 };
 describe("ordinary career training", () => {
-  it.each(ORDINARY_ROLES)(
+  it("requires Millis training for both direct entry and a course placement", () => {
+    const l = adult();
+    l.region = "ranoa";
+    l.progression!.magic.healing.xp = 25;
+    l.pending = "expanded.career-path";
+    l.expansion.careerPaths!.selection = "healing";
+    const entry = getExpandedDecision(l)?.choices.find((c) => c.id.endsWith(".enter-healer"));
+    expect(entry).toMatchObject({ disabled: true });
+    expect(entry?.description).toContain("Holy Country of Millis");
+    expect(enterCareerNode(l, "healer")).toBe(false);
+    expect(enrollTraining(l, quoteTraining(l, "healer", "full-time"), true)).toBe(false);
+    l.pending = null;
+    Object.assign(l.expansion.training!.records.healer, {
+      units: 6, school: "healing", completedYear: l.expansion.birthYear + l.age,
+    });
+    expect(acceptTrainingPlacement(l, "healer")).toBe(false);
+
+    l.region = "millis";
+    const quote = quoteTraining(l, "healer", "full-time");
+    expect(quote.remainingUnits).toBe(6);
+    expect(enrollTraining(l, quote, true)).toBe(true);
+    l.region = "ranoa";
+    l.age++;
+    applyTrainingYear(l);
+    expect(l.expansion.training!.records.healer.units).toBe(0);
+
+    l.region = "millis";
+    for (let year = 0; year < 3; year++) {
+      l.age++;
+      applyTrainingYear(l);
+    }
+    const restored = loadGame({
+      getItem: () => JSON.stringify({ version: 1, active: l, archive: [] }),
+      setItem: () => {},
+    }).data.active;
+    if (restored?.ruleset !== "expanded-1") throw Error("Expected the restored life");
+    expect(enterCareerNode(structuredClone(restored), "healer")).toBe(true);
+    expect(acceptTrainingPlacement(restored, "healer")).toBe(true);
+  });
+
+  it.each(ORDINARY_ROLES.filter((role) => role !== "cleric"))(
     "qualifies an ordinary beginner as %s in either attendance mode",
     (role) => {
       for (const mode of ["full-time", "part-time"] as const) {
         const l = adult();
+        l.region = "millis";
         const q = quoteTraining(l, role, mode);
         expect(enrollTraining(l, q, true)).toBe(true);
         const years =

@@ -3,6 +3,9 @@ import { getProgression, MAGIC_SCHOOLS } from "../progression";
 import {
   ordinaryEntry,
   isOrdinaryRole,
+  canTrainInRegion,
+  attendingCareerTraining,
+  millisTraineeshipRequired,
   type OrdinaryRole,
   type TrainingMode,
 } from "./career-access";
@@ -31,10 +34,10 @@ export interface TrainingQuote extends EducationQuote {
   remainingYears: number;
   income: number;
 }
-export const fullTimeTraining = (l: ExpandedLife) =>
-  !!l.expansion.training?.active &&
-  !l.expansion.training.paused &&
-  l.expansion.training.mode === "full-time";
+export function needsNewMillisCourse(life: ExpandedLife, role: OrdinaryRole): boolean {
+  return role === "healer" && millisTraineeshipRequired(life, role) &&
+    life.expansion.training?.records.healer.completedYear != null;
+}
 export function quoteTraining(
   l: ExpandedLife,
   role: OrdinaryRole,
@@ -62,7 +65,7 @@ export function quoteTraining(
       },
     },
   };
-  const remainingUnits = c.units - r.units;
+  const remainingUnits = needsNewMillisCourse(l, role) ? c.units : c.units - r.units;
   const school =
     r.school ?? (role==='teacher'?l.expansion.careerPaths?.teacherCourse?.school:null) ??
     (role === "mage"
@@ -92,6 +95,7 @@ export function canEnrollTraining(l: ExpandedLife, role: unknown): role is Ordin
     l.age < 15 ||
     l.expansion.education.stage === "university" ||
     !isOrdinaryRole(role) ||
+    !canTrainInRegion(l, role) ||
     (!!l.expansion.swords &&
       !!trainingDefinition(l, role).sword &&
       !l.expansion.swords.selected &&
@@ -99,7 +103,7 @@ export function canEnrollTraining(l: ExpandedLife, role: unknown): role is Ordin
   )
     return false;
   const t = l.expansion.training;
-  return t?.active !== role && (t?.records[role].completedYear ?? null) === null;
+  return t?.active !== role && (t?.records[role].completedYear == null || needsNewMillisCourse(l, role));
 }
 export function enrollTraining(
   l: ExpandedLife,
@@ -125,6 +129,11 @@ export function enrollTraining(
   state.mode = q.mode;
   state.paused = false;
   state.selection = null;
+  if (needsNewMillisCourse(next, role)) {
+    state.records[role].units = 0;
+    state.records[role].completedYear = null;
+    state.records[role].placementAccepted = false;
+  }
   state.records[role].school = role==='teacher'?null:q.school;
   l.coins = next.coins;
   l.expansion = next.expansion;
@@ -163,7 +172,7 @@ export function applyTrainingYear(l: ExpandedLife): void {
   if (
     l.phase !== "alive" ||
     !t?.active ||
-    t.paused ||
+    !attendingCareerTraining(l) ||
     t.lastYear >= y ||
     l.expansion.education.stage === "university"
   )
@@ -228,6 +237,7 @@ export function applyTrainingYear(l: ExpandedLife): void {
   if (r.units === c.units) {
     settleHouseSponsorship(l, role);
     r.completedYear = y;
+    if (role === "healer") r.millisCompleted = true;
     t.active = null;
     t.paused = false;
     fact(l, "education", "training-completed", role);
@@ -246,6 +256,9 @@ export function placementRequirements(
       r?.completedYear !== null && r?.completedYear !== undefined ? 1 : 0,
       1,
     ),
+    ...((role === "healer" || role === "cleric") && l.expansion.careerPaths
+      ? [requirement("millis-traineeship", millisTraineeshipRequired(l, role) ? 0 : 1, 1)]
+      : []),
     ...(c.health ? [requirement("health", l.stats.health, c.health)] : []),
   ];
 }

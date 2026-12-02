@@ -1,5 +1,5 @@
 import { consumeEducation } from "./education-finance";
-import { ordinaryEntry } from "./career-access";
+import { attendingCareerTraining, ordinaryEntry } from "./career-access";
 import type { EducationYear } from "./education-finance";
 import type { ExpandedLife } from "../types";
 import { inCustody } from "./succession-restrictions";
@@ -111,7 +111,7 @@ export function applyEconomyYear(life: ExpandedLife, service: DebtServiceYear = 
   const t = x.training,
     course = t?.active ? ordinaryEntry(t.active) : null;
   const trainingCost =
-    course && t && !t.paused && course.tuition
+    course && t && attendingCareerTraining(life) && course.tuition
       ? Math.min(
           course.units - t.records[t.active!].units,
           t.mode === "full-time" ? 2 : 1,

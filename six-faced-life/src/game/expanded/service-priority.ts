@@ -4,6 +4,7 @@ import { worldYear } from "./facts";
 import { isRuler } from "./governance";
 import type { HouseAssociation } from "./social-state";
 import { inCustody, permanentlyExiled } from "./succession-restrictions";
+import { fullTimeTraining } from "./career-access";
 
 type Provider = HouseAssociation["id"];
 export type ServiceAssignment = "creditor" | "crown" | "duty" | "sponsorship" | "marriage" | null;
@@ -17,8 +18,7 @@ export function servicePause(life: ExpandedLife, region: RegionId): Exclude<Serv
   if (inCustody(life)) return "custody";
   if (isRuler(life)) return "governing";
   if (life.stats.health < PARENTAL_DEBT.serviceHealth) return "health";
-  const { education, training } = life.expansion;
-  if (education.stage === "university" || training?.active && !training.paused && training.mode === "full-time")
+  if (life.expansion.education.stage === "university" || fullTimeTraining(life))
     return "study";
   if (region === "asura" && permanentlyExiled(life)) return "exile";
   return life.region === region ? null : "region";

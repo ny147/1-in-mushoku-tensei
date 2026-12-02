@@ -1,4 +1,4 @@
-import type { MagicSchool } from "../types";
+import type { ExpandedLife, MagicSchool } from "../types";
 export const ORDINARY_ROLES = [
   "laborer",
   "farmer",
@@ -77,8 +77,29 @@ export interface TrainingState {
       school: MagicSchool | null;
       completedYear: number | null;
       placementAccepted: boolean;
+      millisCompleted?: true;
     }
   >;
+}
+
+export function canTrainInRegion(life: ExpandedLife, role: OrdinaryRole): boolean {
+  return role !== "healer" || life.region === "millis";
+}
+
+export function attendingCareerTraining(life: ExpandedLife): boolean {
+  const training = life.expansion.training;
+  return !!training?.active && !training.paused && canTrainInRegion(life, training.active);
+}
+
+export function fullTimeTraining(life: ExpandedLife): boolean {
+  return life.expansion.training?.mode === "full-time" && attendingCareerTraining(life);
+}
+
+export function millisTraineeshipRequired(life: ExpandedLife, role: string): boolean {
+  const { careerPaths, training } = life.expansion;
+  return (role === "healer" || role === "cleric") && !!careerPaths &&
+    !careerPaths.earned.healer && !careerPaths.earned.cleric &&
+    !training?.records.healer.millisCompleted;
 }
 export interface FundingRecord {
   borrowed: number;
