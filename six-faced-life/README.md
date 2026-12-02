@@ -275,11 +275,14 @@ uses the original painted landscape as a complete fallback. The new-life cover s
 ## Six career paths
 
 Expanded lives now browse six paths: Farming/everyday work, Trade, Martial service,
-Adventuring, Magic/scholarship, and Healing/religious service. Related jobs become
+Adventuring, Magic/scholarship, and the Priest–Healer career. Related jobs become
 branches and earned titles. Adventurers use only F → D → B → S, an authored
 simplification. Professional mages can work without university; Professor retains
-degree/research/teaching and vacancy requirements. Healing has secular and cleric
-branches. Qualified sword specialists can teach without becoming mages.
+degree/research/teaching and vacancy requirements. Priest–Healers advance to
+Senior Priest–Healer and then Clinic Leader. The Work and opportunity panel shows
+the current rank and what the next requires. Existing Healers and Clerics keep
+their earned rank, work progress and pay. Qualified sword specialists can teach
+without becoming mages.
 
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.

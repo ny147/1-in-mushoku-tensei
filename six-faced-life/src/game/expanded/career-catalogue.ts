@@ -21,7 +21,7 @@ export const CAREER_PATHS = [
   { id: "martial", branches: ["sword", "guard", "knight", "instructor"] },
   { id: "adventure", branches: ["adventure"] },
   { id: "magic", branches: ["mage", "academic"] },
-  { id: "healing", branches: ["healer", "cleric"] },
+  { id: "healing", branches: ["healer"] },
 ] as const satisfies readonly {
   id: string;
   branches: readonly CareerBranchId[];
@@ -292,14 +292,14 @@ export const CAREER_NODES: Readonly<Record<CareerNodeId, CareerNode>> =
         28,
         "Sword Instructor",
       ),
-      node("healer", "healing", "healer", "healer", 30, "Healer"),
+      node("healer", "healing", "healer", "healer", 30, "Priest–Healer"),
       node(
         "senior-healer",
         "healing",
         "healer",
         "healer",
         48,
-        "Senior Healer",
+        "Senior Priest–Healer",
         "healer",
         1,
       ),
@@ -313,10 +313,11 @@ export const CAREER_NODES: Readonly<Record<CareerNodeId, CareerNode>> =
         "senior-healer",
         2,
       ),
-      node("cleric", "healing", "cleric", "cleric", 28, "Cleric"),
+      // Retained to read old careers and their recorded history.
+      node("cleric", null, "cleric", "cleric", 28, "Cleric"),
       node(
         "senior-cleric",
-        "healing",
+        null,
         "cleric",
         "cleric",
         60,

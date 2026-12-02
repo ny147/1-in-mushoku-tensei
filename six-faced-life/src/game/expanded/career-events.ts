@@ -244,7 +244,7 @@ export function applyCareerChoice(l: ExpandedLife, id: string): boolean {
       const n = Object.values(CAREER_NODES).find(
         (n) => n.occupation === l.expansion.training!.active && n.path,
       );
-      s.selection = n?.path ?? "magic";
+      s.selection = l.expansion.training.active === "cleric" ? "healing" : n?.path ?? "magic";
       queue("training");
       return true;
     }

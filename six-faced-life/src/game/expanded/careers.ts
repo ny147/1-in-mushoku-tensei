@@ -105,6 +105,7 @@ export function appoint(
     isRuler(l) || replacesCareerWork(l) ||
     l.expansion.education.stage === "university" ||
     !OCCUPATIONS.includes(role) ||
+    (role === "cleric" && l.expansion.careerPaths && !funded) ||
     (!!l.expansion.careerPaths && !careerVacancy(l,role)) ||
     (options?.funding && !funded) ||
     (!funded &&

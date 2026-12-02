@@ -649,7 +649,7 @@ export const EXPANDED_LABELS: Record<string, Pair> = {
   adventurer: ["Adventurer", "นักผจญภัย"],
   swordsman: ["Swordsman", "นักดาบ"],
   mage: ["Mage", "จอมเวท"],
-  healer: ["Healer", "ผู้รักษา"],
+  healer: ["Priest–Healer", "นักบวชผู้รักษา"],
   cleric: ["Cleric", "นักบวช"],
   knight: ["Knight", "อัศวิน"],
   teacher: ["Teacher", "ครู"],

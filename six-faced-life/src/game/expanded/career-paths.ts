@@ -157,6 +157,7 @@ export function enterCareerNode(
   )
     return false;
   const n = CAREER_NODES[id];
+  if (n.occupation === "cleric") return false;
   if (n.predecessor && !s.earned[id] && id !== "knight" && id !== "professor")
     return false;
   const next = structuredClone(l),
@@ -189,6 +190,7 @@ export function promoteCareerNode(l: ExpandedLife, id: CareerNodeId): boolean {
     return false;
   const n = CAREER_NODES[id];
   if (
+    n.occupation === "cleric" ||
     !s.active ||
     n.predecessor !== s.active ||
     s.earned[id] ||

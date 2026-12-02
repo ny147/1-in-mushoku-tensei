@@ -9,7 +9,9 @@ import {
   careerVacancy,
 } from "./career-paths";
 import { CAREER_NODES, type CareerNodeId } from "./career-catalogue";
+import { careerNodeText } from "../../i18n/careers";
 import { loadGame, saveGame, isLife } from "../storage";
+import { getProgression } from "../progression";
 import { allocateSwordStyle, syncSwordCompatibility } from "./sword-state";
 import type { ExpandedLife } from "../types";
 import { activateCareerPaths } from './career-migration';
@@ -66,6 +68,53 @@ function settle(l: ExpandedLife) {
   return l;
 }
 describe("complete career journeys and save futures", () => {
+  it("offers a single Priest–Healer track with its current and next ranks", () => {
+    let l = qualified();
+    expect(enterCareerNode(l, "cleric")).toBe(false);
+    expect(enterCareerNode(l, "healer")).toBe(true);
+    l = openExpandedActivity(l, "career");
+    l = chooseExpanded(l, "expanded.career.path-healing");
+    const decision = getExpandedDecision(l)!;
+    expect(decision.choices.map((option) => option.id)).toEqual([
+      "expanded.career-path.enter-healer",
+      "expanded.career-path.promote-senior-healer",
+      "expanded.career-path.enter-clinic-leader",
+      "expanded.career-path.train-healer",
+      "expanded.career-path.back",
+      "expanded.career-path.later",
+    ]);
+    expect(decision.choices[0].label).toBe("Current: Priest–Healer");
+    expect(decision.choices[1].requirements).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: "career-years", required: 2 }),
+      expect.objectContaining({ id: "work-units", required: 6 }),
+      expect.objectContaining({ id: "milestones", required: 1 }),
+    ]));
+    expect(careerNodeText("healer", "th")).toBe("นักบวชผู้รักษา");
+  });
+
+  it("restores a former Cleric's earned rank, progress and pay exactly once", () => {
+    const l = qualified();
+    const paths = l.expansion.careerPaths!;
+    const year = l.expansion.birthYear + l.age;
+    l.career = "healer";
+    l.progression = getProgression(l);
+    l.expansion.career.role = "cleric";
+    paths.active = "senior-cleric";
+    paths.earned.cleric = { year: year - 5, source: "earned" };
+    paths.earned["senior-cleric"] = { year, source: "earned" };
+    paths.work.healer = { years: 1, units: 2, milestones: 1 };
+    paths.work.cleric = { years: 5, units: 14, milestones: 3 };
+    const restored = reload(l);
+    expect(restored.expansion.career.role).toBe("healer");
+    const migrated = restored.expansion.careerPaths!;
+    expect(migrated.active).toBe("senior-healer");
+    expect(migrated.earned["senior-healer"]).toEqual({ year, source: "earned" });
+    expect(migrated.work.healer).toEqual({ years: 6, units: 16, milestones: 4 });
+    expect(migrated.payFloor.healer).toBe(60);
+    expect(isLife(restored)).toBe(true);
+    expect(reload(restored)).toEqual(restored);
+  });
+
   it.each(['professor','knight'] as const)('re-enters ordinary work after %s without restoring a different occupation or bypassing vacancies',prestige=>{
     for(const inherited of [false,true]) {
       let l=qualified();l.expansion.education.stage='graduated';l.expansion.education.successfulYears=4;l.expansion.education.research=2;l.expansion.career.records.teacher.years=5;
@@ -91,7 +140,6 @@ describe("complete career journeys and save futures", () => {
     ["guard", "guard-captain", 5],
     ["mage", "senior-mage", 2],
     ["healer", "senior-healer", 2],
-    ["cleric", "senior-cleric", 5],
   ])(
     "earns %s → %s through work and manual acceptance",
     (start, target, years) => {

@@ -245,11 +245,15 @@ migration accompanies these presentation changes.
 ## Six career paths
 
 Expanded lives now browse six paths: Farming/everyday work, Trade, Martial service,
-Adventuring, Magic/scholarship, and Healing/religious service. Related jobs become
+Adventuring, Magic/scholarship, and the Priest–Healer career. Related jobs become
 branches and earned titles. Adventurers use only F → D → B → S, an authored
 simplification. Professional mages can work without university; Professor retains
-degree/research/teaching and vacancy requirements. Healing has secular and cleric
-branches. Qualified sword specialists can teach without becoming mages.
+degree/research/teaching and vacancy requirements. Priest–Healer entry requires
+age 15 and 25 Healing XP. Senior requires 2 career years, 6 work units and 1
+project. Clinic Leader requires 5 career years, 16 work units, 2 projects and
+150 Healing XP. Existing active Clerics transfer their earned rank, combined work
+progress and prior pay into the unified path. Qualified sword specialists can
+teach without becoming mages.
 
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.

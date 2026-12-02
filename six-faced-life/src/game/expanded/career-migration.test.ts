@@ -34,7 +34,9 @@ describe("lossless career recognition", () => {
         const migrated = activateCareerPaths(life);
         const { careerPaths, ...expansion } = migrated.expansion;
         expect(life, label).toEqual(before);
-        expect({ ...migrated, expansion }, label).toEqual(before);
+        const expected = structuredClone(before);
+        if (role === "cleric") expected.expansion.career.role = "healer";
+        expect({ ...migrated, expansion }, label).toEqual(expected);
         expect(careerPaths?.requests, label).toBe(0);
         expect(activateCareerPaths(migrated), label).toBe(migrated);
         if (PAY[role]) {

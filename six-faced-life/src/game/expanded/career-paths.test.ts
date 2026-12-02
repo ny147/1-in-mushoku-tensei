@@ -39,7 +39,7 @@ describe("career paths and visible qualifications", () => {
     ).toEqual(["adventure-f", "adventure-d", "adventure-b", "adventure-s"]);
     expect(CAREER_NODES["adventure-s"].pay).toBe(64);
     expect(CAREER_NODES.professor.path).toBe("magic");
-    expect(CAREER_NODES.cleric.path).toBe("healing");
+    expect(CAREER_NODES.cleric.path).toBeNull();
   });
   it("makes ordinary entry reliable without predecessor employment", () => {
     const l = applicant();
