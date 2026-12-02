@@ -373,8 +373,9 @@ function Game() {
     region?: RegionId,
     selectedLanguage: Language = draftLanguage,
     birthYear?: number,
+    magicPractice?: MagicSchool,
   ) {
-    updateLife(() => createLife({ name, region, language: selectedLanguage, birthYear }));
+    updateLife(() => createLife({ name, region, language: selectedLanguage, birthYear, magicPractice }));
     rememberLanguage(selectedLanguage);
     setAuto(false);
     setPlaying(false);
@@ -965,7 +966,7 @@ function Help({ onPlay }: { onPlay: () => void }) {
         </p>
         <p>
           {t(
-            "At eight, choose a magic discipline: water, fire, earth, wind, or healing. You can change your current study in the training panel. Practice develops that discipline, while spells in your other studies stay learned. Your character page keeps the whole spellbook, including the experience and instruction needed for each next spell.",
+            "Choose your first magic discipline at birth from water, fire, earth, wind, and healing. From age eight you can switch disciplines in the training panel. Practice develops your current discipline and you keep the spells you learned in other schools. Your character page shows the full spellbook and what each spell requires.",
           )}
         </p>
       </section>

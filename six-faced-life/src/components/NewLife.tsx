@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { MAX_BIRTH_YEAR, MIN_BIRTH_YEAR } from "../game/expanded/balance";
-import type { Language, Life, RegionId } from "../game/types";
+import type { Language, Life, MagicSchool, RegionId } from "../game/types";
+import { MAGIC_SCHOOLS, SCHOOL_IDS } from "../game/progression";
 import { RACES, REGIONS } from "../game/world";
 import { Landscape } from "./Landscape";
 
@@ -28,7 +29,7 @@ export function NewLife({
   language = "en",
   onLanguageChange,
 }: {
-  onCreate: (name: string, region?: RegionId, language?: Language, birthYear?: number) => void;
+  onCreate: (name: string, region: RegionId | undefined, language: Language, birthYear: number | undefined, magicPractice: MagicSchool) => void;
   activeName?: string;
   onCancel: () => void;
   saved?: boolean;
@@ -41,6 +42,7 @@ export function NewLife({
   const [name, setName] = useState("");
   const [region, setRegion] = useState("");
   const [birthYear, setBirthYear] = useState("");
+  const [magicPractice, setMagicPractice] = useState<MagicSchool | "">("");
   const [replace, setReplace] = useState(false);
   return (
     <div className="new-life page-enter">
@@ -79,6 +81,7 @@ export function NewLife({
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            if (!magicPractice) return;
             if (hasActive && !replace) {
               setReplace(true);
               return;
@@ -88,6 +91,7 @@ export function NewLife({
               region ? (region as RegionId) : undefined,
               language,
               birthYear ? Number(birthYear) : undefined,
+              magicPractice,
             );
           }}
         >
@@ -156,6 +160,27 @@ export function NewLife({
               ))}
             </select>
           </div>
+          <label htmlFor="birth-magic-practice">{t("Initial magic practice")}</label>
+          <div className="select-wrap">
+            <Sparkles size={16} aria-hidden="true" />
+            <select
+              id="birth-magic-practice"
+              value={magicPractice}
+              required
+              aria-describedby="birth-magic-practice-help"
+              onChange={(event) => {
+                setMagicPractice(SCHOOL_IDS.find((id) => id === event.target.value) ?? "");
+              }}
+            >
+              <option value="" disabled>{t("Choose a magic discipline")}</option>
+              {SCHOOL_IDS.map((id) => (
+                <option value={id} key={id}>{t(MAGIC_SCHOOLS[id].name)}</option>
+              ))}
+            </select>
+          </div>
+          <p id="birth-magic-practice-help" className="language-help">
+            {t("You can switch disciplines from age eight.")}
+          </p>
           <p className="fate-note">
             <Dices size={16} />{" "}
             {t(" Your family, race, and gifts are drawn by fate.")}
@@ -258,6 +283,12 @@ export function BirthRecord({
                 : t(life.aptitude)}
             </dd>
           </div>
+          {life.ruleset === "expanded-1" && (
+            <div>
+              <dt>{t("Initial magic practice")}</dt>
+              <dd>{t(MAGIC_SCHOOLS[life.expansion.study].name)}</dd>
+            </div>
+          )}
         </dl>
         {life.ruleset === "expanded-1" && <OriginWarnings life={life} birth />}
         <button className="button primary" type="button" onClick={onBegin}>

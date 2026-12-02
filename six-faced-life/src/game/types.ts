@@ -114,6 +114,7 @@ export interface LifeOptions {
   region?: RegionId;
   language?: Language;
   birthYear?: number;
+  magicPractice?: MagicSchool;
   ruleset?: "legacy-1" | "expanded-1";
 }
 export interface Choice {

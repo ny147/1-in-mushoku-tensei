@@ -1,5 +1,6 @@
 import { createLife as legacyBirth } from "../legacy/engine";
 import { REGIONS, RACES } from "../world";
+import { getProgression, MAGIC_SCHOOLS } from "../progression";
 import type { ExpandedLife, LifeOptions, RegionId, RaceId } from "../types";
 import type { WorkRecord, Occupation, Relative } from "./types";
 import { WEALTH, SUPPORT, PURSE, FAMILY_FUNDS, OCCUPATIONS, SOCIAL_BIRTH, MIN_BIRTH_YEAR, MAX_BIRTH_YEAR } from "./balance";
@@ -201,6 +202,12 @@ export function createExpandedLife(options: LifeOptions = {}): ExpandedLife {
       study: "water",
     },
   };
+  if (options.magicPractice && Object.hasOwn(MAGIC_SCHOOLS, options.magicPractice)) {
+    const school = options.magicPractice;
+    life.expansion.study = school;
+    life.progression = { ...getProgression(life), specialization: school };
+    life.training.discipline = MAGIC_SCHOOLS[school].name;
+  }
   life.rng = stream.rng;
   life.family = people.map((p) => ({
     id: p.id,

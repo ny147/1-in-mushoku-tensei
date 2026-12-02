@@ -58,6 +58,9 @@ eligible existing prospect. The marriage uses the ordinary family records.
 - The birth record places the chronicle action before the origins and household
   disclosure. It keeps identity, known aptitude or assessment state, and any
   immediate survival, material or household liability warning in view.
+- New-life setup requires one of five initial magic disciplines. The birth
+  record shows the choice and the character uses it for early practice. Players
+  may switch disciplines from age eight and keep progress in each school.
 - While a choice blocks time, the chronicle and transport explain what Play or
   Pause will do when decisions are resolved. Watch describes automatic selection
   when an eligible option exists. Manual choices and chained decisions still
