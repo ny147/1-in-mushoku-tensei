@@ -1,6 +1,6 @@
 import { moneyText } from "../i18n/money";
 import type { ExpandedLife } from "../game/types";
-import { ORDINARY_ROLES, ordinaryEntry } from "../game/expanded/career-access";
+import { ORDINARY_ROLES, canTrainInRegion, ordinaryEntry } from "../game/expanded/career-access";
 import { expandedLabel } from "../i18n/expanded";
 import { ew } from "../i18n/education";
 import { useI18n } from "../i18n/context";
@@ -19,6 +19,7 @@ export function EducationProgress({
   if (life.age < 15) return null;
   const active = t?.active,
     record = active ? t.records[active] : null;
+  const outsideCourseRegion = !!active && !canTrainInRegion(life, active);
   const sponsorship = houseEducationText(life, language);
   const complete = ORDINARY_ROLES.filter(
     (role) => t?.records[role].completedYear != null,
@@ -44,7 +45,7 @@ export function EducationProgress({
         <>
           <h3>
             {expandedLabel(active, language)} ·{" "}
-            {t.paused
+            {t.paused || outsideCourseRegion
               ? th
                 ? "พักการฝึก"
                 : "Paused"
@@ -69,7 +70,9 @@ export function EducationProgress({
             }
           />
           <p>
-            {t.paused
+            {outsideCourseRegion
+              ? th ? "กลับไปที่ศาสนจักรมิลิสเพื่อฝึกต่อ" : "Return to the Holy Country of Millis to continue training."
+              : t.paused
               ? th
                 ? "พักความก้าวหน้าและเบี้ยเลี้ยง คงรายได้จากงานปัจจุบัน"
                 : "Progress and stipend paused; normal job income applies."

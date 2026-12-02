@@ -1,3 +1,21 @@
+# Millis priest traineeship — 2026-12-02
+
+`codex/65-millis-traineeship` follows [PR #67](https://github.com/ny147/1-in-mushoku-tensei/pull/67).
+New Priest–Healers complete the six-unit course in Millis before entering or
+accepting placement. Training and its stipend pause away from Millis. Existing
+earned ranks keep their entry eligibility.
+
+Older pending appointments use the same entry requirement. Only verified Millis
+attendance counts toward the six-unit qualification. The compatibility follow-up
+passed 82 focused tests across training, appointments, migration and choice feedback.
+
+All 860 tests in 99 files passed. The production build passed with the existing
+Vite chunk-size warning. After correcting the Thai placement result, all 23
+focused training and choice-result tests passed. Chrome on port 5206 verified
+the blocked entry, funded placement after reload, current rank and requirements
+at 1440 px in English and 390 px in Thai, with keyboard use and no console errors
+or horizontal overflow.
+
 # Priest–Healer career — 2026-12-02
 
 The first branch for [issue #65](https://github.com/ny147/1-in-mushoku-tensei/issues/65),

@@ -25,6 +25,10 @@ describe("reliable ordinary direct entry", () => {
         l.training.magicXp = 30;
         l.progression!.magic.water.xp = 30;
         l.progression!.magic.healing.xp = 25;
+        if (role === "healer") l.expansion.training!.records.healer = {
+          units: 6, school: "healing", completedYear: l.expansion.birthYear + 15,
+          placementAccepted: false, millisUnits: 6,
+        };
         l.expansion.standing.trust = 10;
         l.expansion.standing.reputation = 5;
         const rng = l.rng;

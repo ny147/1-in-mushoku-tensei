@@ -293,7 +293,11 @@ function expandedChanges(
         `อันดับเจ็ดมหาอำนาจ → ${b.standing.title ?? "ไม่มี"}`,
       ),
     );
-  if (a.career.role !== b.career.role)
+  const activeRank = b.careerPaths?.active;
+  const titleAlreadyShown = a.careerPaths && activeRank &&
+    a.careerPaths.active !== activeRank &&
+    careerNodeText(activeRank, language) === expandedLabel(b.career.role, language);
+  if (a.career.role !== b.career.role && !titleAlreadyShown)
     changes.push(
       text(
         `Occupation → ${expandedLabel(b.career.role)}`,

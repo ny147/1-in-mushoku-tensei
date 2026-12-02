@@ -1,7 +1,7 @@
 import { consumeEducation, reservedTotal } from "./education-finance";
 import type { ExpandedLife, Career, MagicSchool } from "../types";
 import type { Occupation } from "./types";
-import { isOrdinaryRole, ordinaryEntry } from "./career-access";
+import { fullTimeTraining, isOrdinaryRole, millisTraineeshipRequired, ordinaryEntry } from "./career-access";
 import { PAY, OCCUPATIONS } from "./balance";
 import { requirement, type Requirement } from "./education";
 import { fact, worldYear } from "./facts";
@@ -44,6 +44,8 @@ export function careerRequirements(
     if (role === "mage") add("magic", school, c.magic!);
     if (role === "healer" || role === "cleric")
       add("healing", l.progression?.magic.healing.xp ?? 0, c.magic!);
+    if (role === "healer" || role === "cleric")
+      add("millis-traineeship", millisTraineeshipRequired(l, role) ? 0 : 1, 1);
     if (c.cap)
       add(
         "instruction",
@@ -105,6 +107,7 @@ export function appoint(
     isRuler(l) || replacesCareerWork(l) ||
     l.expansion.education.stage === "university" ||
     !OCCUPATIONS.includes(role) ||
+    millisTraineeshipRequired(l, role) ||
     (role === "cleric" && l.expansion.careerPaths && !funded) ||
     (!!l.expansion.careerPaths && !careerVacancy(l,role)) ||
     (options?.funding && !funded) ||
@@ -170,8 +173,7 @@ export function careerIncomeExpanded(l: ExpandedLife, creditorService = false, a
   if (isRuler(l)) return worldYear(l) > l.expansion.succession!.court.office!.accessionYear ? 60 : 0;
   if (assignment || creditorService) return 0;
   if(l.expansion.careerPaths)return pathIncome(l);
-  const t = l.expansion.training;
-  if (t?.active && !t.paused && t.mode === "full-time") return 24;
+  if (fullTimeTraining(l)) return 24;
   const c = l.expansion.career;
   return (
     PAY[c.role] +
@@ -184,8 +186,7 @@ export function annualIncomeExpanded(l: ExpandedLife, creditorService = false, a
   if (isRuler(l)) return careerIncomeExpanded(l, creditorService, assignment);
   if (assignment || creditorService) return 0;
   if (l.age < 15 || l.expansion.education.stage === "university") return 0;
-  const t = l.expansion.training;
-  if (t?.active && !t.paused && t.mode === "full-time") return 24;
+  if (fullTimeTraining(l)) return 24;
   return (
     careerIncomeExpanded(l, creditorService, assignment) +
     (l.focus === "work" && PAY[l.expansion.career.role] > 0 ? 6 : 0)

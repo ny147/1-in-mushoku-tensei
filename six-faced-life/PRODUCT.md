@@ -249,7 +249,9 @@ Adventuring, Magic/scholarship, and the Priest–Healer career. Related jobs bec
 branches and earned titles. Adventurers use only F → D → B → S, an authored
 simplification. Professional mages can work without university; Professor retains
 degree/research/teaching and vacancy requirements. Priest–Healer entry requires
-age 15 and 25 Healing XP. Senior requires 2 career years, 6 work units and 1
+age 15, 25 Healing XP and a six-unit priest traineeship in the Holy Country of
+Millis. Attendance pauses outside Millis. Earned ranks keep their eligibility.
+Senior requires 2 career years, 6 work units and 1
 project. Clinic Leader requires 5 career years, 16 work units, 2 projects and
 150 Healing XP. Existing active Clerics transfer their earned rank, combined work
 progress and prior pay into the unified path. Qualified sword specialists can

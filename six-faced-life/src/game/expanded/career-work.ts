@@ -6,6 +6,7 @@ import { draw, clamp } from "./random";
 import { grantSwordXp } from "./sword-state";
 import { talentMultiplier } from "./genetics";
 import { serviceAssignment } from "./service-priority";
+import { fullTimeTraining } from "./career-access";
 export type CareerProjectKind = "safe" | "risk" | "research";
 export interface CareerProjectQuote {
   branch: CareerBranchId;
@@ -74,8 +75,7 @@ export function careerProject(
   kind: CareerProjectKind,
 ): CareerProjectQuote | null {
   const s = l.expansion.careerPaths,
-    n = careerNode(l),
-    t = l.expansion.training;
+    n = careerNode(l);
   if (
     !s ||
     !n ||
@@ -85,7 +85,7 @@ export function careerProject(
     serviceAssignment(l) !== null ||
     l.expansion.education.stage === "university" ||
     s.lastProjectYear >= worldYear(l) ||
-    (t?.active && !t.paused && t.mode === "full-time")
+    fullTimeTraining(l)
   )
     return null;
   if (

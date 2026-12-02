@@ -1,4 +1,4 @@
-import type { MagicSchool } from "../types";
+import type { ExpandedLife, MagicSchool } from "../types";
 export const ORDINARY_ROLES = [
   "laborer",
   "farmer",
@@ -77,8 +77,36 @@ export interface TrainingState {
       school: MagicSchool | null;
       completedYear: number | null;
       placementAccepted: boolean;
+      millisUnits?: number;
     }
   >;
+}
+
+export function canTrainInRegion(life: ExpandedLife, role: OrdinaryRole): boolean {
+  return role !== "healer" || life.region === "millis";
+}
+
+export function attendingCareerTraining(life: ExpandedLife): boolean {
+  const training = life.expansion.training;
+  return !!training?.active && !training.paused && canTrainInRegion(life, training.active);
+}
+
+export function fullTimeTraining(life: ExpandedLife): boolean {
+  return life.expansion.training?.mode === "full-time" && attendingCareerTraining(life);
+}
+
+export function millisTraineeshipRequired(life: ExpandedLife, role: string): boolean {
+  if (role !== "healer" && role !== "cleric") return false;
+  const { career, careerPaths, training } = life.expansion;
+  if (careerPaths?.earned.healer || careerPaths?.earned.cleric || careerPaths?.earned["senior-cleric"])
+    return false;
+  // A pre-path save may carry an earned occupation while an old offer is pending.
+  if (!careerPaths && (["healer", "cleric"] as const).some((previous) => {
+    const record = career.records[previous];
+    return career.role === previous || record.years > 0 || record.xp > 0 || record.level > 0 ||
+      career.timeline.some((entry) => entry.role === previous && entry.reason === "appointment");
+  })) return false;
+  return (training?.records.healer.millisUnits ?? 0) < ordinaryEntry("healer").units;
 }
 export interface FundingRecord {
   borrowed: number;

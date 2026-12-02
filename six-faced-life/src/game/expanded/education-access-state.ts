@@ -85,6 +85,7 @@ export function validateEducationAccess(
         !(r.completedYear === null || int(r.completedYear, year, born + 15)) ||
         (r.completedYear !== null) !==
           (r.units === ordinaryEntry(role).units) ||
+        (r.millisUnits !== undefined && (role !== "healer" || !int(r.millisUnits, r.units))) ||
         (r.placementAccepted && r.completedYear === null) ||
         (r.units > 0 &&
           ["mage", "healer", "cleric"].includes(role) &&

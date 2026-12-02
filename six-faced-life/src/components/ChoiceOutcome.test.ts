@@ -16,6 +16,18 @@ function expanded(event: string, language: Language = "en"): ExpandedLife {
 }
 
 describe("actual expanded consequence feedback", () => {
+  it("shows the new Priest–Healer title once in a Thai placement result", () => {
+    const l = expanded("training-placement", "th");
+    const training = l.expansion.training!;
+    training.selection = { role: "healer", mode: "full-time" };
+    training.records.healer = {
+      units: 6, school: "healing", completedYear: 444,
+      placementAccepted: false, millisUnits: 6,
+    };
+    const after = choose(l, "expanded.training-placement.accept-healer");
+    expect(describeChoice(l, after).changes.filter((change) => change === "อาชีพ → นักบวชผู้รักษา")).toHaveLength(1);
+  });
+
   it("confirms protection expiry and focus without pretending there was a stat gain", () => {
     const l = expanded("protection");
     const after = choose(l, "expanded.protection.accept");

@@ -10,6 +10,7 @@ import { educationRequirements } from "../game/expanded/education";
 import { careerIncomeExpanded } from "../game/expanded/careers";
 import { creditorServiceReplacesWork } from "../game/expanded/parental-debt";
 import { worldYear } from "../game/expanded/facts";
+import { fullTimeTraining } from "../game/expanded/career-access";
 
 export function CareerPaths({ life }: { life: ExpandedLife }) {
   const { language } = useI18n(),
@@ -20,8 +21,7 @@ export function CareerPaths({ life }: { life: ExpandedLife }) {
   const next = n
     ? Object.values(CAREER_NODES).filter((v) => v.predecessor === n.id)
     : [];
-  const training =
-    x.training?.active && !x.training.paused && x.training.mode === "full-time";
+  const training = fullTimeTraining(life);
   const serviceWork = creditorServiceReplacesWork(life, worldYear(life));
   const acceptingService =
     x.social?.debt?.status === "service" &&

@@ -20,7 +20,7 @@ import {
   syncSwordCompatibility,
   isSwordStyle,
 } from "./sword-state";
-import { isOrdinaryRole, ordinaryEntry } from "./career-access";
+import { isOrdinaryRole, millisTraineeshipRequired, ordinaryEntry } from "./career-access";
 import type { Choice, Decision, ExpandedLife, RegionId } from "../types";
 import {
   EXPANDED_COPY,
@@ -143,6 +143,17 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
   if (saved?.id === life.pending) {
     if (["expanded.service", "expanded.assignment"].includes(saved.id) && serviceAssignment(life))
       return { ...saved, choices: saved.choices.map(c => c.id.endsWith(".later") ? c : { ...c, disabled: true }) };
+    if (saved.id === "expanded.career") {
+      return { ...saved, choices: saved.choices.map((choice) => {
+        const role = choice.id.split(".job-")[1];
+        if (!role || !millisTraineeshipRequired(life, role) ||
+            choice.requirements?.some((item) => item.id === "millis-traineeship")) return choice;
+        const requirements = [...(choice.requirements ?? []),
+          { id: "millis-traineeship", current: 0, required: 1, met: false }];
+        return { ...choice, requirements, vacancy: true, disabled: true,
+          description: describeCareerRequirements(requirements, true, "en") };
+      }) };
+    }
     return saved;
   }
   const career=careerDecision(life);
