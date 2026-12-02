@@ -3,15 +3,22 @@ import { ExpandedDetails, OriginWarnings } from "./ExpandedDetails";
 import { expandedLabel } from "../i18n/expanded";
 import {
   ArrowRight,
+  Calendar,
   Dices,
   Leaf,
   MapPin,
   Sparkles,
 } from "lucide-react";
 import { useState } from "react";
+import { MAX_BIRTH_YEAR, MIN_BIRTH_YEAR } from "../game/expanded/balance";
 import type { Language, Life, RegionId } from "../game/types";
 import { RACES, REGIONS } from "../game/world";
 import { Landscape } from "./Landscape";
+
+const birthYears = Array.from(
+  { length: MAX_BIRTH_YEAR - MIN_BIRTH_YEAR + 1 },
+  (_, index) => MIN_BIRTH_YEAR + index,
+);
 
 export function NewLife({
   onCreate,
@@ -21,7 +28,7 @@ export function NewLife({
   language = "en",
   onLanguageChange,
 }: {
-  onCreate: (name: string, region?: RegionId, language?: Language) => void;
+  onCreate: (name: string, region?: RegionId, language?: Language, birthYear?: number) => void;
   activeName?: string;
   onCancel: () => void;
   saved?: boolean;
@@ -33,6 +40,7 @@ export function NewLife({
 
   const [name, setName] = useState("");
   const [region, setRegion] = useState("");
+  const [birthYear, setBirthYear] = useState("");
   const [replace, setReplace] = useState(false);
   return (
     <div className="new-life page-enter">
@@ -75,7 +83,12 @@ export function NewLife({
               setReplace(true);
               return;
             }
-            onCreate(name, region ? (region as RegionId) : undefined, language);
+            onCreate(
+              name,
+              region ? (region as RegionId) : undefined,
+              language,
+              birthYear ? Number(birthYear) : undefined,
+            );
           }}
         >
           <label htmlFor="life-language">Language / ภาษา</label>
@@ -123,6 +136,22 @@ export function NewLife({
               {Object.entries(REGIONS).map(([id, r]) => (
                 <option value={id} key={id}>
                   {t(r.name)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <label htmlFor="birth-year">{t("Birth year")}</label>
+          <div className="select-wrap">
+            <Calendar size={16} aria-hidden="true" />
+            <select
+              id="birth-year"
+              value={birthYear}
+              onChange={(event) => setBirthYear(event.target.value)}
+            >
+              <option value="">{t("Let fate decide")}</option>
+              {birthYears.map((year) => (
+                <option value={year} key={year}>
+                  K{year}
                 </option>
               ))}
             </select>
@@ -199,9 +228,12 @@ export function BirthRecord({
           {life.name} {life.surname}
         </div>
         <p>
-          {t("You are born in {region}.", {
-            region: birthplace,
-          })}
+          {life.ruleset === "expanded-1"
+            ? t("You are born in {region} in {year}.", {
+                region: birthplace,
+                year: `K${life.expansion.birthYear}`,
+              })
+            : t("You are born in {region}.", { region: birthplace })}
         </p>
         <div className="memory-seal">
           <Sparkles size={17} aria-hidden="true" />

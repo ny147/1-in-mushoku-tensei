@@ -2,7 +2,7 @@ import { createLife as legacyBirth } from "../legacy/engine";
 import { REGIONS, RACES } from "../world";
 import type { ExpandedLife, LifeOptions, RegionId, RaceId } from "../types";
 import type { WorkRecord, Occupation, Relative } from "./types";
-import { WEALTH, SUPPORT, PURSE, FAMILY_FUNDS, OCCUPATIONS, SOCIAL_BIRTH } from "./balance";
+import { WEALTH, SUPPORT, PURSE, FAMILY_FUNDS, OCCUPATIONS, SOCIAL_BIRTH, MIN_BIRTH_YEAR, MAX_BIRTH_YEAR } from "./balance";
 import { draw, weighted } from "./random";
 
 import { generateGenetics as initialGenetics } from "./genetics";
@@ -41,7 +41,11 @@ const additionalOrdinaryNobleChance =
 export function createExpandedLife(options: LifeOptions = {}): ExpandedLife {
   const base = legacyBirth(options);
   const stream = { rng: (base.seed ^ 0xa71c09ef) >>> 0 };
-  const birthYear = 397 + Math.floor(draw(stream) * 31);
+  // Preserve the later origin rolls for this seed even when the year is chosen.
+  const rolledYear = MIN_BIRTH_YEAR + Math.floor(draw(stream) * (MAX_BIRTH_YEAR - MIN_BIRTH_YEAR + 1));
+  const chosenYear = options.birthYear;
+  const birthYear = chosenYear !== undefined && Number.isInteger(chosenYear) &&
+    chosenYear >= MIN_BIRTH_YEAR && chosenYear <= MAX_BIRTH_YEAR ? chosenYear : rolledYear;
   const region = base.birthRegion;
   const pool =
     region === "demon"

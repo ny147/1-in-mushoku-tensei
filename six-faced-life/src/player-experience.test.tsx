@@ -21,6 +21,24 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+it("shows the chosen birth year on the birth record after reload", () => {
+  const setup = render(<App />);
+  const year = screen.getByRole<HTMLSelectElement>("combobox", { name: "Birth year" });
+  expect(year.selectedOptions[0].textContent).toBe("Let fate decide");
+  expect(Array.from(year.options, (option) => option.textContent)).toEqual([
+    "Let fate decide",
+    ...Array.from({ length: 31 }, (_, index) => `K${397 + index}`),
+  ]);
+  fireEvent.change(year, { target: { value: "427" } });
+  fireEvent.click(screen.getByRole("button", { name: "Begin a new life" }));
+  expect(screen.getByText(/^You are born in .* K427\.$/)).toBeTruthy();
+
+  setup.unmount();
+  render(<App />);
+  expect(screen.getByText(/^You are born in .* K427\.$/)).toBeTruthy();
+  expect(loadGame(localStorage).data.active).toMatchObject({ expansion: { birthYear: 427 } });
+});
+
 it("puts the birth action before the closed household record and keeps liability visible", () => {
   const life = Array.from({ length: 100 }, (_, seed) => createExpandedLife({ seed }))
     .find((candidate) => candidate.expansion.social?.debt);

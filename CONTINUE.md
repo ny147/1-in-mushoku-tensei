@@ -1,3 +1,16 @@
+# Choose a birth year — 2026-12-02
+
+`codex/choose-birth-year` adds a birth-year picker to new-life setup in English
+and Thai. Players can choose K397–K427 or leave **Let fate decide** selected
+for the existing seeded roll. The birth record shows the year, and the game
+uses it to date the chronicle and family records. The save format is unchanged.
+
+All 858 tests in 99 files passed with two workers. The production build passed
+with Vite's existing chunk-size warning. Isolated Chrome on port 5202 verified
+keyboard selection, the saved birth record after reload, the dated chronicle,
+and no horizontal overflow or browser errors at 1440 px in English (K427) and
+390 px in Thai (K397).
+
 # Asura birth odds — 2026-12-02
 
 New expanded Asura lives target 20% ordinary noble, 10% royal and 70%

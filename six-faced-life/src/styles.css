@@ -1759,6 +1759,9 @@ button svg {
 .select-wrap {
   position: relative;
 }
+.opening-copy .select-wrap + label {
+  margin-top: 21px;
+}
 .select-wrap > svg {
   position: absolute;
   left: 12px;

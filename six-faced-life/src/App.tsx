@@ -372,8 +372,9 @@ function Game() {
     name: string,
     region?: RegionId,
     selectedLanguage: Language = draftLanguage,
+    birthYear?: number,
   ) {
-    updateLife(() => createLife({ name, region, language: selectedLanguage }));
+    updateLife(() => createLife({ name, region, language: selectedLanguage, birthYear }));
     rememberLanguage(selectedLanguage);
     setAuto(false);
     setPlaying(false);

@@ -10,6 +10,26 @@ async function cohortDigest(values: unknown[]) {
 }
 
 describe('expanded origins and validation', () => {
+  it.each([397, 427])('starts a valid K%i birth without shifting the seed streams', (birthYear) => {
+    const options = { seed: 42, region: 'asura' } as const;
+    const randomBirth = createExpandedLife(options);
+    const chosenBirth = createExpandedLife({ ...options, birthYear });
+
+    expect(chosenBirth.expansion.birthYear).toBe(birthYear);
+    expect(chosenBirth.expansion.processedYear).toBe(birthYear - 1);
+    expect(chosenBirth.expansion.family.people.map(parent => parent.born - birthYear))
+      .toEqual(randomBirth.family.map(parent => parent.bornAt));
+    expect(chosenBirth.expansion.origin).toEqual(randomBirth.expansion.origin);
+    expect(chosenBirth.expansion.worldSeed).toBe(randomBirth.expansion.worldSeed);
+    expect(chosenBirth.expansion.familyRng).toBe(randomBirth.expansion.familyRng);
+    expect(chosenBirth.rng).toBe(randomBirth.rng);
+    expect(isLife(chosenBirth)).toBe(true);
+  });
+
+  it.each([396, 428, 417.5, NaN])('uses the seeded random year for an invalid choice of %s', (birthYear) => {
+    expect(createExpandedLife({ seed: 42, birthYear })).toEqual(createExpandedLife({ seed: 42 }));
+  });
+
   it('rolls Superd for about one in five Demon Continent births', () => {
     const births = 2_000;
     let superd = 0;
