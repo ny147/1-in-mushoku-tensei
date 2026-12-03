@@ -251,7 +251,7 @@ export const MAGIC_SCHOOLS: Record<
 };
 export const SCHOOL_IDS = Object.keys(MAGIC_SCHOOLS) as MagicSchool[];
 export const PROMOTION_XP = [25, 75, 150];
-const PROMOTION_REPUTATION = [15, 30, 50];
+export const PROMOTION_REPUTATION = [15, 30, 50];
 export const CAREER_TITLES: Partial<Record<Career, string[]>> = {
   adventurer: [
     "Guild adventurer",

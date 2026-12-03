@@ -57,15 +57,23 @@ import { archiveLife, loadGame, saveGame } from "./game/storage";
 import { RACES, REGIONS, lifeStage } from "./game/world";
 import { BirthRecord, NewLife } from "./components/NewLife";
 import { CharacterView, LifeView } from "./components/LifeView";
+import { LifeAtAGlance, type CharacterLink } from "./components/LifeAtAGlance";
 import {PixelLifeScene} from './components/life-scene/PixelLifeScene';
 import {useLifeScene} from './components/life-scene/useLifeScene';
 import { selectSwordStyle } from "./game/engine";
 import { Archive, Ending } from "./components/Archive";
 import { WorldView } from "./components/WorldView";
 import { ChoiceReadingProvider, useChoiceReadingMode, resultReadingText, describeChoice, type ChoiceResult } from "./components/ChoiceOutcome";
-import { routeHref, type Page } from './navigation';
+import { characterHeading, routeHref, type AppRoute, type Page } from './navigation';
 import { useAppNavigation } from './useAppNavigation';
 import type { MouseEvent as ReactMouseEvent } from 'react';
+
+function interceptLink(event: ReactMouseEvent<HTMLAnchorElement>) {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+    (event.currentTarget.target && event.currentTarget.target !== '_self') || event.currentTarget.hasAttribute('download')) return false;
+  event.preventDefault();
+  return true;
+}
 
 function focusContent(id: string) {
   const target = document.getElementById(id);
@@ -347,12 +355,15 @@ function Game() {
   }
   const hrefFor = (next: Page, lifeId?: string) => routeHref(next === 'archive' ? {page: next, lifeId} : {page: next}, new URL(window.location.href));
   function followLink(event: ReactMouseEvent<HTMLAnchorElement>, next: Page, lifeId?: string) {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
-      (event.currentTarget.target && event.currentTarget.target !== '_self') || event.currentTarget.hasAttribute('download')) return;
-    event.preventDefault();
+    if (!interceptLink(event)) return;
     if (preview && next === 'archive' && !lifeId) { navigation.returnToArchive(); return; }
     navigate(next, {lifeId});
   }
+  const openCharacterSection: CharacterLink = (event, section) => {
+    if (!interceptLink(event)) return;
+    const route: AppRoute = { page: "character", section };
+    navigation.navigate(route, { focusTarget: characterHeading(section) });
+  };
   function rememberLanguage(selectedLanguage: Language) {
     setPreferredLanguage(selectedLanguage);
     try {
@@ -656,6 +667,7 @@ function Game() {
                   )}
                 </header>
               )}
+            {showTime && !life.pending && <LifeAtAGlance life={life} onOpen={openCharacterSection} />}
             {showTime && (
               <section className="time-bar" aria-label={t("Time controls")}>
                 <div className="time-guidance" id="time-guidance">
@@ -871,6 +883,7 @@ function Game() {
                 decisionGuidance={decisionGuidance}
                 onReviewDecision={reviewDecision}
                 onSpellbook={openSpellbook}
+                onCharacterSection={openCharacterSection}
               />
             ) : (
               <NewLife

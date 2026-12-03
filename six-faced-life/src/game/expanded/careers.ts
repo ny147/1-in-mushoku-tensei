@@ -192,17 +192,19 @@ export function annualIncomeExpanded(l: ExpandedLife, creditorService = false, a
     (l.focus === "work" && PAY[l.expansion.career.role] > 0 ? 6 : 0)
   );
 }
+export function expandedPromotionRequirements(l: ExpandedLife): Requirement[] {
+  const career = l.expansion.career;
+  const { level, xp, years, reputation } = career.records[career.role];
+  if (l.expansion.careerPaths || PAY[career.role] <= 0 || level >= 3) return [];
+  return [
+    requirement("career-experience", xp, [60, 180, 400][level]),
+    requirement("years-in-role", years, [2, 5, 10][level]),
+    requirement("reputation", reputation, [10, 25, 50][level]),
+  ];
+}
 export function promotionReady(l: ExpandedLife) {
-  if(l.expansion.careerPaths)return false;
-  const c = l.expansion.career.records[l.expansion.career.role],
-    level = c.level;
-  return (
-    PAY[l.expansion.career.role] > 0 &&
-    level < 3 &&
-    c.xp >= [60, 180, 400][level] &&
-    c.years >= [2, 5, 10][level] &&
-    c.reputation >= [10, 25, 50][level]
-  );
+  const requirements = expandedPromotionRequirements(l);
+  return requirements.length > 0 && requirements.every(r => r.met);
 }
 export function promote(l: ExpandedLife): boolean {
   if (!promotionReady(l)) return false;

@@ -60,6 +60,8 @@ export function careerPathText(id: CareerPathId, language: Language): string {
   return pathNames[id][language === "th" ? 1 : 0];
 }
 const requirementNames: Record<string, [string, string]> = {
+  "career-experience": ["Career experience", "ประสบการณ์อาชีพ"],
+  "years-in-role": ["Years in this role", "ปีที่ทำงานในอาชีพนี้"],
   "career-years": ["Years in this branch", "ปีที่ทำงานในสายนี้"],
   "knight-years": ["Years as a knight", "ปีที่เป็นอัศวิน"],
   "work-units": ["Work progress", "ความก้าวหน้างาน"],

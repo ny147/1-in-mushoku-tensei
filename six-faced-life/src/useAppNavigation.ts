@@ -6,6 +6,7 @@ import {
   readNavigationEntry,
   mergeNavigationEntry,
   archiveRowId,
+  characterHeading,
   type NavigationEntry,
   type AppRoute,
   type NavigationContext,
@@ -151,10 +152,11 @@ export function useAppNavigation(
         setNotice(navigationError);
       }
       const skipTarget = initialLoad && location.hash === "#main-content";
+      const section = result.route.page === "character" ? result.route.section : undefined;
       apply(
         result.route,
-        { focusTarget: skipTarget ? "main-content" : undefined },
-        !!skipTarget,
+        { focusTarget: skipTarget ? "main-content" : section && characterHeading(section) },
+        !!skipTarget || (initialLoad && !!section),
       );
       if (
         (changed || initialLoad) &&

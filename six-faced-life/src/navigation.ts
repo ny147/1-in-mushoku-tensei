@@ -1,8 +1,18 @@
 /** View navigation only. Never store simulation state in URLs or history entries. */
 export type Page =
   "chronicle" | "character" | "world" | "archive" | "new" | "help";
+const characterSections = ["standing", "career", "marriage", "relationships"] as const;
+export type CharacterSection = (typeof characterSections)[number];
+export const characterHeading = (section: CharacterSection) => `${section}-heading`;
+
 export type AppRoute =
-  { page: Exclude<Page, "archive"> } | { page: "archive"; lifeId?: string };
+  | { page: Exclude<Page, "archive" | "character"> }
+  | { page: "character"; section?: CharacterSection }
+  | { page: "archive"; lifeId?: string };
+
+function sectionAt(hash: string): CharacterSection | undefined {
+  return characterSections.find(section => hash === `#${characterHeading(section)}`);
+}
 export type NavigationContext = {
   hasLife: boolean;
   archiveIds: readonly string[];
@@ -29,6 +39,10 @@ export function routeHref(route: AppRoute, base: URL): string {
   url.searchParams.delete("life");
   if (route.page === "archive" && route.lifeId !== undefined)
     url.searchParams.set("life", route.lifeId);
+  if (route.page === "character" && route.section)
+    url.hash = characterHeading(route.section);
+  else if (sectionAt(url.hash))
+    url.hash = "";
   return url.pathname + url.search + url.hash;
 }
 
@@ -45,7 +59,8 @@ export function resolveRoute(
       : defaultPage;
   if (page === "chronicle" && !context.hasLife && !context.loadFailed)
     page = "new";
-  let route: AppRoute = { page };
+  const section = page === "character" && context.hasLife ? sectionAt(url.hash) : undefined;
+  let route: AppRoute = section ? { page: "character", section } : { page };
   let notice: RouteNotice = null;
   if (page === "archive" && url.searchParams.has("life")) {
     const ids = url.searchParams.getAll("life");
@@ -63,7 +78,8 @@ export function resolveRoute(
 export function sameRoute(a: AppRoute, b: AppRoute): boolean {
   return (
     a.page === b.page &&
-    (a.page !== "archive" || b.page !== "archive" || a.lifeId === b.lifeId)
+    (a.page !== "archive" || b.page !== "archive" || a.lifeId === b.lifeId) &&
+    (a.page !== "character" || b.page !== "character" || a.section === b.section)
   );
 }
 
