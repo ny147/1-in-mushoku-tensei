@@ -1,3 +1,4 @@
+import { characterHeading } from "../navigation";
 import { moneyText } from "../i18n/money";
 import { useI18n } from "../i18n/context";
 import { ExpandedCareer } from "./ExpandedDetails";
@@ -22,6 +23,7 @@ import {
   getProgression,
   MAGIC_SCHOOLS,
   PROMOTION_XP,
+  PROMOTION_REPUTATION,
   promotionSkill,
   SCHOOL_IDS,
 } from "../game/progression";
@@ -130,16 +132,16 @@ export function StudyFocus({
   );
 }
 
-export function CareerProgress({ life }: { life: Life }) {
+export function CareerProgress({ life, character = false }: { life: Life; character?: boolean }) {
   const { t, language } = useI18n();
-  if (life.ruleset === "expanded-1") return <ExpandedCareer life={life} />;
+  if (life.ruleset === "expanded-1") return <ExpandedCareer life={life} character={character} />;
 
   const p = getProgression(life);
   const c = p.career;
   const ladder = CAREER_TITLES[life.career];
   const skill = promotionSkill(life);
   const target = ladder && c.level < 3 ? PROMOTION_XP[c.level] : null;
-  const repTarget = [15, 30, 50][Math.min(c.level, 2)];
+  const repTarget = PROMOTION_REPUTATION[Math.min(c.level, 2)];
   const conditions =
     target === null
       ? []
@@ -162,7 +164,7 @@ export function CareerProgress({ life }: { life: Life }) {
         ];
   return (
     <section className="rail-section career-section">
-      <h2>
+      <h2 id={character ? characterHeading("career") : undefined} tabIndex={character ? -1 : undefined}>
         {t("Your calling")}
         <TrendingUp size={16} />
       </h2>

@@ -12,10 +12,10 @@ import App from "./App";
 import { beginLife, choose, createLife, openActivity } from "./game/engine";
 import { loadGame, saveGame, SAVE_KEY } from "./game/storage";
 import { createExpandedLife } from "./game/expanded/origins";
-import { introducePartner } from "./game/expanded/family";
+import { addSocialTie, introducePartner, marry } from "./game/expanded/family";
 import { applySuccessionYear, dueCrisisDecision } from "./game/expanded/succession-events";
 import { getDecision } from "./game/engine";
-import { enterCareerNode } from './game/expanded/career-paths';
+import { enterCareerNode, promoteCareerNode } from './game/expanded/career-paths';
 import type { ExpandedLife } from "./game/types";
 
 function responsibilitySave(): ExpandedLife {
@@ -895,4 +895,92 @@ it.each(["en", "th"] as const)("quotes family tutoring and records the actual ga
   expect(result.querySelector(".outcome-narrative")?.textContent).toMatch(gain);
   fireEvent.click(screen.getByRole("radio", { name: thai ? "แบบย่อ" : "Short" }));
   expect(result.querySelector(".outcome-narrative")?.textContent).toMatch(gain);
+});
+
+it.each([
+  ["en", "Life at a glance", ["Standing", "Career", "Marriage", "Relationships"]],
+  ["th", "ชีวิตโดยสรุป", ["ฐานันดร", "อาชีพ", "การสมรส", "ความสัมพันธ์"]],
+] as const)("links the Chronicle summary to Character sections in %s and retains the pending choice", (language, label, rows) => {
+  const life = createExpandedLife({ seed: 32, language });
+  life.phase = "alive";
+  life.pending = "expanded.memory";
+  const decision = getDecision(life);
+  expect(decision).toBeTruthy();
+  saveGame(window.localStorage, { version: 1, active: life, archive: [] });
+  const view = render(<App />);
+  const glance = screen.getByRole("region", { name: label });
+  const heading = document.getElementById("decision-heading")!;
+  expect(heading.compareDocumentPosition(glance) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const links = within(glance).getAllByRole("link");
+  expect(links).toHaveLength(4);
+  rows.forEach((row, index) => expect(links[index].textContent).toContain(row));
+  fireEvent.click(links[2]);
+  expect(document.activeElement?.textContent).toBe(rows[2]);
+  expect(location.hash).toBe("#marriage-heading");
+  expect(loadGame(window.localStorage).data.active?.pending).toBe(life.pending);
+
+  view.unmount();
+  render(<App />);
+  expect(document.activeElement?.textContent).toBe(rows[2]);
+  act(() => {
+    window.history.replaceState({}, "", "/?view=chronicle");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
+  expect(document.activeElement?.id).toBe("page-title");
+  expect(document.getElementById("decision-heading")?.textContent).toBe(heading.textContent);
+  expect(loadGame(window.localStorage).data.active?.pending).toBe(life.pending);
+});
+
+it("shows actual recorded changes without treating appointments and declined choices as changes", () => {
+  let life = createExpandedLife({ seed: 4, region: "ranoa", language: "en", birthYear: 410 });
+  life.phase = "alive";
+  life.age = 30;
+  life.pending = null;
+  life.stats.health = 90;
+  life.coins = 500;
+  life.expansion.economy.peak = 500;
+  life.expansion.standing.status = "commoner";
+  life.expansion.standing.reputation = 80;
+  life.expansion.standing.feats = ["one", "two", "three", "four", "five"];
+  expect(enterCareerNode(life, "farmhand")).toBe(true);
+  life.pending = "expanded.grant";
+  const declined = choose(life, "expanded.grant.later");
+  saveGame(window.localStorage, { version: 1, active: declined, archive: [] });
+  window.history.replaceState({}, "", "/?view=character");
+  const view = render(<App />);
+  const recent = () => screen.getByRole("region", { name: "Recent changes" });
+  expect(recent().textContent).toContain("No changes recorded yet.");
+  view.unmount();
+
+  life = choose(life, "expanded.grant.accept") as ExpandedLife;
+  life.expansion.careerPaths!.work.farming = { years: 2, units: 6, milestones: 1 };
+  life.age++;
+  expect(promoteCareerNode(life, "farmer")).toBe(true);
+  const partner = introducePartner(life)!;
+  partner.strength = 100;
+  life.age++;
+  expect(marry(life, partner.id)).toBe(true);
+  life.age++;
+  expect(addSocialTie(life, "friend")).toBe(true);
+  saveGame(window.localStorage, { version: 1, active: life, archive: [] });
+  render(<App />);
+  const changes = within(recent()).getAllByRole("listitem").map(item => item.textContent);
+  expect(changes).toEqual([
+    expect.stringContaining("K443Befriended"),
+    `K442Married ${partner.name}`,
+    "K441Promoted to Farmer",
+    `K441Met ${partner.name}`,
+    "K440Granted noble standing",
+  ]);
+});
+
+it("shows recorded creditor service underneath the name in normal play", () => {
+  const life = choose(responsibilitySave(), "expanded.parental-debt.service");
+  expect(life.pending).toBeNull();
+  saveGame(window.localStorage, { version: 1, active: life, archive: [] });
+  render(<App />);
+  const summary = screen.getByRole("region", { name: "Life at a glance" });
+  expect(document.getElementById("page-title")?.closest("header")?.nextElementSibling).toBe(summary);
+  expect(within(summary).getByRole("link", { name: /^Standing/ }).textContent)
+    .toContain("Creditor service remaining: 4");
 });

@@ -6,7 +6,7 @@ import type { SwordStyle } from "../game/expanded/sword-state";
 import { selectedSwordTrack } from "../game/expanded/sword-state";
 import { swordStyleName } from "../i18n/sword";
 import { useI18n } from "../i18n/context";
-import { ExpandedDetails, ExpandedFamily } from "./ExpandedDetails";
+import { ExpandedDetails, ExpandedFamily, MarriageSection } from "./ExpandedDetails";
 import { careerTitle } from "../game/simulation";
 import { confirmedFactorText } from "../i18n/factor";
 import { expandedLabel } from "../i18n/expanded";
@@ -53,6 +53,9 @@ import { CareerProgress, Spellbook, StudyFocus } from "./Progression";
 import { shortDecisionText } from "../i18n/short-decision-text";
 import { ChoiceReadingControl, useChoiceReadingMode, ChoiceOutcome, type ChoiceResult } from "./ChoiceOutcome";
 import { Landscape } from "./Landscape";
+import { LifeAtAGlance, relationshipSummary, type CharacterLink } from "./LifeAtAGlance";
+import { RecentChanges } from "./RecentChanges";
+import { characterHeading } from "../navigation";
 import { OptionalActivities } from "./OptionalActivities";
 import { activityAvailable, type Activity } from "../game/expanded/activities";
 
@@ -223,13 +226,17 @@ export function Training({
     </section>
   );
 }
-export function Family({ life }: { life: Life }) {
-  const { t } = useI18n();
-  if (life.ruleset === "expanded-1") return <ExpandedFamily life={life} />;
+export function Family({ life, character = false }: { life: Life; character?: boolean }) {
+  const i18n = useI18n();
+  const { t } = i18n;
+  if (life.ruleset === "expanded-1") return <ExpandedFamily life={life} character={character} />;
 
   return (
     <section className="rail-section family-section">
-      <h2>{t("The people beside you")}</h2>
+      <h2 id={character ? characterHeading("relationships") : undefined} tabIndex={character ? -1 : undefined}>
+        {t("The people beside you")}
+      </h2>
+      {character && <p>{relationshipSummary(life, i18n)}</p>}
       {life.family.map((p) => (
         <div className="family-person" key={p.id}>
           <span
@@ -613,6 +620,7 @@ export function LifeView({
   decisionGuidance,
   onReviewDecision,
   onSpellbook,
+  onCharacterSection,
   onActivity,
   onSwordStyle,
   scene,
@@ -625,6 +633,7 @@ export function LifeView({
   decisionGuidance?: string;
   onReviewDecision?: () => void;
   onSpellbook?: () => void;
+  onCharacterSection?: CharacterLink;
   onActivity?: (key: Activity) => void;
   onSwordStyle?: (style: SwordStyle) => void;
   scene?: ReactNode;
@@ -691,6 +700,7 @@ export function LifeView({
           onActivity={onActivity}
           decisionGuidance={decisionGuidance}
         />
+        {life.pending && onCharacterSection && <LifeAtAGlance life={life} onOpen={onCharacterSection} />}
         <FocusPicker life={life} onFocus={onFocus} />
         {life.ruleset === "expanded-1" && onActivity && (
           <OptionalActivities life={life} onOpen={onActivity} onReviewDecision={onReviewDecision} />
@@ -776,11 +786,17 @@ export function CharacterView({
       </div>
       <div className="character-detail-grid">
         <CharacterStats life={life} />
+        <RecentChanges life={life} />
         <div
           className="character-background"
           aria-label={t("Life and background")}
         >
-          {life.ruleset === "expanded-1" && <ExpandedDetails life={life} />}
+          {life.ruleset === "expanded-1" ? <ExpandedDetails life={life} character /> : (
+            <section className="rail-section">
+              <h2 id={characterHeading("standing")} tabIndex={-1}>{t("Standing")}</h2>
+              <p>{t("Standing not recorded")}</p>
+            </section>
+          )}
           <section>
             <h2>{t("The life you were given")}</h2>
             <dl className="detail-list">
@@ -860,10 +876,11 @@ export function CharacterView({
           {life.ruleset === "expanded-1" && (
             <SwordProgress life={life} onSelect={onSwordStyle} />
           )}
-          <CareerProgress life={life} />
+          <CareerProgress life={life} character />
           {life.ruleset === "expanded-1" && <EducationProgress life={life} />}
         </div>
-        <Family life={life} />
+        <MarriageSection life={life} />
+        <Family life={life} character />
         <Spellbook life={life} />
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { currentRequirementText } from "../i18n/current-requirements";
 import { moneyText } from "../i18n/money";
-import type { ExpandedLife } from "../game/types";
+import type { ExpandedLife, Life } from "../game/types";
 import { useI18n } from "../i18n/context";
 import { expandedLabel } from "../i18n/expanded";
 import { talentAssessmentText } from "../i18n/education";
@@ -9,11 +9,14 @@ import { materialNeeds } from "../game/expanded/economy";
 import {
   careerIncomeExpanded,
   careerRequirements,
+  expandedPromotionRequirements,
 } from "../game/expanded/careers";
 import { educationRequirements } from "../game/expanded/education";
 import { OCCUPATIONS } from "../game/expanded/balance";
 import { descendantCounts } from "../game/expanded/family";
 import { CareerPaths } from './CareerPaths';
+import { characterHeading } from "../navigation";
+import { marriageRecords, relationshipSummary, standingSummary } from "./LifeAtAGlance";
 import { StandingDetails } from './StandingDetails';
 
 export function OriginWarnings({ life, birth = false }: { life: ExpandedLife; birth?: boolean }) {
@@ -49,11 +52,14 @@ export function OriginWarnings({ life, birth = false }: { life: ExpandedLife; bi
 export function ExpandedDetails({
   life,
   birth = false,
+  character = false,
 }: {
   life: ExpandedLife;
   birth?: boolean;
+  character?: boolean;
 }) {
-  const { language } = useI18n(),
+  const i18n = useI18n();
+  const { language, t } = i18n,
     th = language === "th",
     x = life.expansion;
   const label = (key: string) => expandedLabel(key, language);
@@ -81,10 +87,12 @@ export function ExpandedDetails({
             <dd>{label(x.origin.wealth)}</dd>
           </div>
         )}
-        <div>
-          <dt>{th ? "ฐานะ" : "Standing"}</dt>
-          <dd>{label(x.standing.status)}</dd>
-        </div>
+        {!character && (
+          <div>
+            <dt>{th ? "ฐานะ" : "Standing"}</dt>
+            <dd>{label(x.standing.status)}</dd>
+          </div>
+        )}
         <div>
           <dt>{th ? "ถิ่นที่อยู่" : "Locality"}</dt>
           <dd>
@@ -102,6 +110,12 @@ export function ExpandedDetails({
           <dd>{label(x.education.stage)}</dd>
         </div>
       </dl>
+      {character && (
+        <>
+          <h3 id={characterHeading("standing")} tabIndex={-1}>{t("Standing")}</h3>
+          <p>{standingSummary(life, i18n).join(" · ")}</p>
+        </>
+      )}
       <StandingDetails life={life} birth={birth}/>
       {!birth && <p>{talentAssessmentText(life, language)}</p>}
       {!birth && <OriginWarnings life={life} />}
@@ -149,16 +163,19 @@ export function ExpandedDetails({
     </section>
   );
 }
-export function ExpandedCareer({ life }: { life: ExpandedLife }) {
+export function ExpandedCareer({ life, character = false }: { life: ExpandedLife; character?: boolean }) {
   const { language } = useI18n(),
     th = language === "th",
     x = life.expansion,
     label = (key: string) => expandedLabel(key, language),
     record = x.career.records[x.career.role];
-  if(x.careerPaths)return <CareerPaths life={life}/>;
+  if (x.careerPaths) return <CareerPaths life={life} character={character} />;
+  const promotion = character ? expandedPromotionRequirements(life) : [];
   return (
     <section className="rail-section expanded-career">
-      <h2>{th ? "งานและโอกาส" : "Work and opportunity"}</h2>
+      <h2 id={character ? characterHeading("career") : undefined} tabIndex={character ? -1 : undefined}>
+        {th ? "งานและโอกาส" : "Work and opportunity"}
+      </h2>
       <h3>{label(x.career.role)}</h3>
       <p>
         {moneyText(careerIncomeExpanded(life), language)}{" "}
@@ -175,6 +192,19 @@ export function ExpandedCareer({ life }: { life: ExpandedLife }) {
         {th ? "จ่ายจริง" : "Actually spent"}{" "}
         {moneyText(x.economy.lastExpenses, language)}
       </p>
+      {promotion.length > 0 && (
+        <>
+          <h3>{th ? "เงื่อนไขการเลื่อนตำแหน่ง" : "Promotion requirements"}</h3>
+          <ul className="requirement-list">
+            {promotion.map(row => (
+              <li key={row.id} data-met={row.met}>
+                {row.met ? (th ? "ผ่าน" : "Met") : th ? "ยังไม่ผ่าน" : "Unmet"}{" · "}
+                {currentRequirementText(row, language)}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <details>
         <summary>
           {th
@@ -214,16 +244,19 @@ export function ExpandedCareer({ life }: { life: ExpandedLife }) {
     </section>
   );
 }
-export function ExpandedFamily({ life }: { life: ExpandedLife }) {
-  const { language } = useI18n(),
+export function ExpandedFamily({ life, character = false }: { life: ExpandedLife; character?: boolean }) {
+  const i18n = useI18n();
+  const { language } = i18n,
     th = language === "th",
     x = life.expansion,
     c = descendantCounts(life);
   return (
     <section className="rail-section expanded-family">
-      <h2>{th ? "ผู้คนข้างกาย" : "The people beside you"}</h2>
+      <h2 id={character ? characterHeading("relationships") : undefined} tabIndex={character ? -1 : undefined}>
+        {th ? "ผู้คนข้างกาย" : "The people beside you"}
+      </h2>
       <p>
-        {th ? "บุตรที่เกิด" : "Children born"} {c.born} ·{" "}
+        {character ? relationshipSummary(life, i18n) : `${th ? "บุตรที่เกิด" : "Children born"} ${c.born}`} ·{" "}
         {th ? "ผู้สืบสกุลที่ยังมีชีวิต" : "Surviving descendants"}{" "}
         {c.survivingDescendants}
       </p>
@@ -236,7 +269,9 @@ export function ExpandedFamily({ life }: { life: ExpandedLife }) {
       )}
       <details>
         <summary>
-          {th ? "ครอบครัวและประวัติการสมรส" : "Family and marriage record"}
+          {character
+            ? th ? "บันทึกครอบครัวและความสัมพันธ์" : "Family and relationship record"
+            : th ? "ครอบครัวและประวัติการสมรส" : "Family and marriage record"}
         </summary>
         <ul className="family-ledger">
           {x.family.people.map((p) => (
@@ -252,15 +287,7 @@ export function ExpandedFamily({ life }: { life: ExpandedLife }) {
             </li>
           ))}
         </ul>
-        {x.family.marriages.map((m, i) => (
-          <p key={`${m.person}-${i}`}>
-            {x.family.people.find((p) => p.id === m.person)?.name} · K{m.start}–
-            {m.end ?? (th ? "ปัจจุบัน" : "present")}
-            {m.reason
-              ? ` · ${m.reason === "widowhood" ? (th ? "คู่เสียชีวิต" : "widowed") : th ? "หย่า" : "divorced"}`
-              : ""}
-          </p>
-        ))}
+        {!character && <MarriageRecords life={life} />}
         {x.family.friends.map((p) => (
           <p key={p.id}>
             {p.name} · {expandedLabel(p.role, language)} ·{" "}
@@ -273,6 +300,31 @@ export function ExpandedFamily({ life }: { life: ExpandedLife }) {
             : "The simulation supports six distinct lifetime spouses and twelve direct children. Later generations may use demographic cohorts while retaining living counts."}
         </p>
       </details>
+    </section>
+  );
+}
+
+
+function MarriageRecords({ life }: { life: ExpandedLife }) {
+  const { language, t } = useI18n();
+  const th = language === "th";
+  return marriageRecords(life).map((m, i) => (
+    <p key={`${m.person}-${i}`}>
+      {m.name ?? t("Spouse")} · K{m.start}–{m.end === null
+        ? th ? "ปัจจุบัน" : "present"
+        : `K${m.end}`}
+      {m.reason && ` · ${m.reason === "widowhood" ? (th ? "คู่เสียชีวิต" : "widowed") : th ? "หย่า" : "divorced"}`}
+    </p>
+  ));
+}
+
+export function MarriageSection({ life }: { life: Life }) {
+  const { t } = useI18n();
+  const hasRecord = life.ruleset === "expanded-1" && life.expansion.family.marriages.length > 0;
+  return (
+    <section className="rail-section expanded-family">
+      <h2 id={characterHeading("marriage")} tabIndex={-1}>{t("Marriage")}</h2>
+      {hasRecord ? <MarriageRecords life={life} /> : <p>{t("No marriages recorded")}</p>}
     </section>
   );
 }

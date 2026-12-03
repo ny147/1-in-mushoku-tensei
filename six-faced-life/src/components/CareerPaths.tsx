@@ -12,7 +12,9 @@ import { creditorServiceReplacesWork } from "../game/expanded/parental-debt";
 import { worldYear } from "../game/expanded/facts";
 import { fullTimeTraining } from "../game/expanded/career-access";
 
-export function CareerPaths({ life }: { life: ExpandedLife }) {
+import { characterHeading } from "../navigation";
+
+export function CareerPaths({ life, character = false }: { life: ExpandedLife; character?: boolean }) {
   const { language } = useI18n(),
     th = language === "th",
     x = life.expansion,
@@ -38,7 +40,9 @@ export function CareerPaths({ life }: { life: ExpandedLife }) {
   );
   return (
     <section className="rail-section expanded-career career-paths">
-      <h2>{th ? "งานและโอกาส" : "Work and opportunity"}</h2>
+      <h2 id={character ? characterHeading("career") : undefined} tabIndex={character ? -1 : undefined}>
+        {th ? "งานและโอกาส" : "Work and opportunity"}
+      </h2>
       {n?.path && (
         <p className="career-path-label">{careerPathText(n.path, language)}</p>
       )}

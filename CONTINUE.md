@@ -1,3 +1,26 @@
+# Life at a glance · 2026-12-03
+
+[PR #72](https://github.com/ny147/1-in-mushoku-tensei/pull/72) is open
+against `main` from `codex/next-feature`. The previous branch tip was an
+ancestor of the fetched `origin/main` at `19bea76`. The feature is in
+`0dad0ea`. Review and merge manually.
+
+The Chronicle places Standing, Career, Marriage, and Relationships below the
+name in normal play and below the decision when a choice is pending. Each row
+opens and focuses its matching Character heading. Character shows up to five
+recent changes using recorded promotions, standing and title changes,
+marriages, and new relationships. Older saves display dated facts when those
+facts exist. The save format, gameplay rules, and completed-life archive remain
+the same.
+
+All 876 tests in 100 files passed. The production build passed with the
+existing Vite bundle-size warning. Isolated Chromium profiles at 1440 px and
+390 px passed in English and Thai. Checks covered all four keyboard heading
+targets, Back navigation, reload, row order, and exact preservation of the
+pending save. The checked views had no horizontal overflow or console errors.
+`git diff --check` passed. Account usage readings were unavailable through the
+tools in this session.
+
 # University credit for King-tier magic — 2026-12-02
 
 `codex/65-king-magic-university` is [PR #70](https://github.com/ny147/1-in-mushoku-tensei/pull/70),
