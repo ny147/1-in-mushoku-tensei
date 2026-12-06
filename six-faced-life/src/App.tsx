@@ -57,7 +57,7 @@ import { archiveLife, loadGame, saveGame } from "./game/storage";
 import { RACES, REGIONS, lifeStage } from "./game/world";
 import { BirthRecord, NewLife } from "./components/NewLife";
 import { CharacterView, LifeView } from "./components/LifeView";
-import { LifeAtAGlance, type CharacterLink } from "./components/LifeAtAGlance";
+import type { CharacterLink } from "./components/LifeAtAGlance";
 import {PixelLifeScene} from './components/life-scene/PixelLifeScene';
 import {useLifeScene} from './components/life-scene/useLifeScene';
 import { selectSwordStyle } from "./game/engine";
@@ -651,25 +651,20 @@ function Game() {
                       )}
                     </p>
                     {showTime && (
-                      <button type="button" className="button secondary" onClick={switchLanguage}>
-                        {language === "th" ? "ภาษา" : "Language"} · <span lang={language === "th" ? "en" : "th"}>
-                          {language === "th" ? "English" : "ไทย"}
-                        </span>
-                      </button>
+                      <div className="chronicle-meta">
+                        <span className="chronicle-age">{t("Age")} {life.age} {t("years")}</span>
+                        <button type="button" className="button secondary" onClick={switchLanguage}>
+                          {language === "th" ? "ภาษา" : "Language"} · <span lang={language === "th" ? "en" : "th"}>
+                            {language === "th" ? "English" : "ไทย"}
+                          </span>
+                        </button>
+                      </div>
                     )}
                   </div>
-                  {showTime && (
-                    <div className="age-display">
-                      <span>{t("Age")}</span>
-                      <strong>{life.age}</strong>
-                      <span>{t("years")}</span>
-                    </div>
-                  )}
                 </header>
               )}
-            {showTime && !life.pending && <LifeAtAGlance life={life} onOpen={openCharacterSection} />}
             {showTime && (
-              <section className="time-bar" aria-label={t("Time controls")}>
+              <section className={`time-bar${life.pending ? " waiting" : ""}`} aria-label={t("Time controls")}>
                 <div className="time-guidance" id="time-guidance">
                   <div>
                     <strong>

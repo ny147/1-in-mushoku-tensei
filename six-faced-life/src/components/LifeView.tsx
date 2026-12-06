@@ -34,7 +34,7 @@ import {
   Wallet,
   Wind,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { getDecision } from "../game/engine";
 import {
   FOCUSES,
@@ -370,20 +370,16 @@ export function DecisionPanel({
       </section>
     );
   return (
-    <>
+    <div className="chronicle-moment">
       <ChoiceReadingControl />
       {decision ? (
         <section className="decision-panel" aria-labelledby="decision-heading">
-          <div className="decision-heading">
-            <span>
-              <Sparkles size={17} />
-              {t("A choice awaits")}
-            </span>
+          <div className="decision-title">
+            <h2 id="decision-heading" tabIndex={-1}>
+              {t(decision.title)}
+            </h2>
             <span>{t(decision.kind)}</span>
           </div>
-          <h2 id="decision-heading" tabIndex={-1}>
-            {t(decision.title)}
-          </h2>
           <p className="decision-narrative">{readingText(decision.text)}</p>
           <p className="decision-note" aria-live="polite">
             <span className="tiny-dot" />
@@ -413,7 +409,6 @@ export function DecisionPanel({
                   key={choice.id}
                   onClick={() => onChoose(choice.id)}
                 >
-                  <span className="choice-dot" />
                   <span>
                     <strong>{t(choice.label)}</strong>
                     {(description || cost > 0) && <small>
@@ -444,7 +439,7 @@ export function DecisionPanel({
         onOpenAdmission={outcome.opensAdmission && onActivity && life.ruleset === "expanded-1" && activityAvailable(life, "university")
           ? () => onActivity("university") : undefined}
       />}
-    </>
+    </div>
   );
 }
 const entryIcons: Record<Entry["kind"], typeof Heart> = {
@@ -640,71 +635,78 @@ export function LifeView({
 }) {
   const { t } = useI18n();
 
-  return (
-    <div
-      className={`life-columns page-enter ${life.pending ? "has-decision" : ""}`}
-    >
-      <div className="story-column">
-        {scene ?? (
-          <section className="scene">
-            <Landscape
-              alt={t(
-                "An imagined countryside of the Six-Faced World, painted in warm morning light",
-              )}
-            />
-            <div className="scene-shade" />
-            <div className="scene-top">
-              <span>
-                <MapPin size={13} />
-                {t(REGIONS[life.region].name)}
-              </span>
-              <span>
-                {life.ruleset === "expanded-1"
-                  ? `K${life.expansion.birthYear + life.age} · `
-                  : t("Scenario year ")}
-                {life.ruleset === "expanded-1"
-                  ? `${t("Age")} ${life.age}`
-                  : life.age + 1}
-              </span>
-            </div>
-            <div className="scene-caption">
-              <span>{t(lifeStage(life.age, life.race))}</span>
-              <h2>
-                {t(
-                  life.age < 3
-                    ? "Everything is new. Except you."
-                    : life.age < 15
-                      ? "A whole world to grow into."
-                      : life.age < 45
-                        ? "Make this life your own."
-                        : "The things that stay with us.",
-                )}
-              </h2>
-              <p>
-                {t(
-                  life.age < 3
-                    ? "Small hands. Old memories. Endless possibility."
-                    : careerTitle(life) + " · " + REGIONS[life.region].short,
-                )}
-              </p>
-            </div>
-            <span className="scene-art-note">
-              {t("An imagined view of Asura")}
+  const illustration = (
+    <Fragment key="scene">
+      {scene ?? (
+        <section className="scene">
+          <Landscape
+            alt={t(
+              "An imagined countryside of the Six-Faced World, painted in warm morning light",
+            )}
+          />
+          <div className="scene-shade" />
+          <div className="scene-top">
+            <span>
+              <MapPin size={13} />
+              {t(REGIONS[life.region].name)}
             </span>
-          </section>
-        )}
-        <DecisionPanel
-          life={life}
-          onChoose={onChoose}
-          outcome={outcome}
-          onActivity={onActivity}
-          decisionGuidance={decisionGuidance}
-        />
-        {life.pending && onCharacterSection && <LifeAtAGlance life={life} onOpen={onCharacterSection} />}
+            <span>
+              {life.ruleset === "expanded-1"
+                ? `K${life.expansion.birthYear + life.age} · `
+                : t("Scenario year ")}
+              {life.ruleset === "expanded-1"
+                ? `${t("Age")} ${life.age}`
+                : life.age + 1}
+            </span>
+          </div>
+          <div className="scene-caption">
+            <span>{t(lifeStage(life.age, life.race))}</span>
+            <h2>
+              {t(
+                life.age < 3
+                  ? "Everything is new. Except you."
+                  : life.age < 15
+                    ? "A whole world to grow into."
+                    : life.age < 45
+                      ? "Make this life your own."
+                      : "The things that stay with us.",
+              )}
+            </h2>
+            <p>
+              {t(
+                life.age < 3
+                  ? "Small hands. Old memories. Endless possibility."
+                  : careerTitle(life) + " · " + REGIONS[life.region].short,
+              )}
+            </p>
+          </div>
+          <span className="scene-art-note">
+            {t("An imagined view of Asura")}
+          </span>
+        </section>
+      )}
+    </Fragment>
+  );
+  const moment = (
+    <DecisionPanel
+      key="moment"
+      life={life}
+      onChoose={onChoose}
+      outcome={outcome}
+      onActivity={onActivity}
+      decisionGuidance={decisionGuidance}
+    />
+  );
+
+  return (
+    <div className={`life-columns page-enter ${life.pending ? "has-decision" : ""}`}>
+      <div className="story-column">
+        {life.pending || outcome ? [moment, illustration] : [illustration, moment]}
         <FocusPicker life={life} onFocus={onFocus} />
         {life.ruleset === "expanded-1" && onActivity && (
           <OptionalActivities life={life} onOpen={onActivity} onReviewDecision={onReviewDecision} />
         )}
+        {onCharacterSection && <LifeAtAGlance life={life} onOpen={onCharacterSection} />}
         {life.ruleset === "expanded-1" && <ExpandedDetails life={life} />}
         <LifeRecord life={life} />
         <LifeTimeline life={life} />

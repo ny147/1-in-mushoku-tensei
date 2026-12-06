@@ -911,6 +911,8 @@ it.each([
   const glance = screen.getByRole("region", { name: label });
   const heading = document.getElementById("decision-heading")!;
   expect(heading.compareDocumentPosition(glance) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const scene = document.querySelector(".story-column > .scene")!;
+  expect(heading.compareDocumentPosition(scene) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   const links = within(glance).getAllByRole("link");
   expect(links).toHaveLength(4);
   rows.forEach((row, index) => expect(links[index].textContent).toContain(row));
@@ -974,13 +976,16 @@ it("shows actual recorded changes without treating appointments and declined cho
   ]);
 });
 
-it("shows recorded creditor service underneath the name in normal play", () => {
+it("puts time and the scene before the life summary in normal play", () => {
   const life = choose(responsibilitySave(), "expanded.parental-debt.service");
   expect(life.pending).toBeNull();
   saveGame(window.localStorage, { version: 1, active: life, archive: [] });
   render(<App />);
   const summary = screen.getByRole("region", { name: "Life at a glance" });
-  expect(document.getElementById("page-title")?.closest("header")?.nextElementSibling).toBe(summary);
+  const transport = screen.getByRole("region", { name: "Time controls" });
+  const scene = document.querySelector(".story-column > .scene")!;
+  expect(transport.compareDocumentPosition(scene) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(scene.compareDocumentPosition(summary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(within(summary).getByRole("link", { name: /^Standing/ }).textContent)
     .toContain("Creditor service remaining: 4");
 });
