@@ -501,7 +501,7 @@ export function appointmentAvailable(life: ExpandedLife, role: string) {
   return draw(stream) < (role === "professor" ? 0.02 : 0.1);
 }
 const workDecisions = new Set(["expanded.work", "expanded.career", "expanded.career-path",
-  "expanded.career-work", "expanded.training", "expanded.training-quote", "expanded.training-placement"]);
+  "expanded.career-work", "expanded.millis-clinic", "expanded.training", "expanded.training-quote", "expanded.training-placement"]);
 function careerDecisionDeferred(life: ExpandedLife, id: string): boolean {
   return workDecisions.has(id) && consumesWorkThisYear(life);
 }

@@ -1,4 +1,5 @@
 import type { ExpandedLife } from "../types";
+import { getProgression } from "../progression";
 import type { CareerBranchId } from "./career-catalogue";
 import { careerNode } from "./career-paths";
 import { worldYear, fact } from "./facts";
@@ -7,10 +8,18 @@ import { grantSwordXp } from "./sword-state";
 import { talentMultiplier } from "./genetics";
 import { serviceAssignment } from "./service-priority";
 import { fullTimeTraining } from "./career-access";
-export type CareerProjectKind = "safe" | "risk" | "research";
+export const CLINIC_PROJECTS = ["healing-touch", "supplies", "volunteers"] as const;
+export type ClinicProjectKind = (typeof CLINIC_PROJECTS)[number];
+export type CareerProjectKind = "safe" | "risk" | "research" | ClinicProjectKind;
+
+export function isClinicProject(kind: string): kind is ClinicProjectKind {
+  return CLINIC_PROJECTS.some((project) => project === kind);
+}
+
 export interface CareerProjectQuote {
   branch: CareerBranchId;
   cost: number;
+  disabled?: boolean;
   successChance: number;
   failureHealth: number;
   success: {
@@ -76,10 +85,11 @@ export function careerProject(
 ): CareerProjectQuote | null {
   const s = l.expansion.careerPaths,
     n = careerNode(l);
+  const clinic = isClinicProject(kind);
   if (
     !s ||
     !n ||
-    !["safe", "risk", "research"].includes(kind) ||
+    (!clinic && !["safe", "risk", "research"].includes(kind)) ||
     l.phase !== "alive" ||
     l.age < 15 ||
     serviceAssignment(l) !== null ||
@@ -112,6 +122,17 @@ export function careerProject(
       research: 0,
     },
   };
+  if (clinic) {
+    if (branch !== "healer" || l.region !== "millis") return null;
+    if (kind === "healing-touch") {
+      q.disabled = !getProgression(l).magic.healing.spells.includes("healing-touch");
+      q.success.units = 3;
+    } else if (kind === "supplies") {
+      q.cost = 8;
+      q.success.units = 4;
+    }
+    return q;
+  }
   if (kind === "research" || (risk && branch === "academic")) {
     if (
       l.expansion.education.stage !== "graduated" ||
@@ -184,7 +205,7 @@ export function applyCareerProject(
   const q = careerProject(l, kind),
     s = l.expansion.careerPaths,
     n = careerNode(l);
-  if (!q || !s || !n || l.coins < q.cost) return false;
+  if (!q || q.disabled || !s || !n || l.coins < q.cost) return false;
   const y = worldYear(l);
   s.lastProjectYear = y;
   l.coins -= q.cost;

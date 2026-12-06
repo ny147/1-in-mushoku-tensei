@@ -5,7 +5,7 @@ import {
   type CareerPathId,
   type CareerBranchId,
 } from "../game/expanded/career-catalogue";
-import type { CareerProjectQuote } from "../game/expanded/career-work";
+import type { CareerProjectQuote, ClinicProjectKind } from "../game/expanded/career-work";
 import { moneyText } from "./money";
 const pathNames: Record<CareerPathId, [string, string]> = {
   livelihood: ["Farming and everyday work", "เกษตรและงานทั่วไป"],
@@ -113,6 +113,67 @@ export function careerProjectName(
 ): string {
   return (risk ? riskyNames : projectNames)[branch][language === "th" ? 1 : 0];
 }
+
+export const MILLIS_CLINIC_COPY = {
+  title: ["The Millis clinic case", "เวรที่สถานรักษาในมิลิส"],
+  text: [
+    "The clinic fills up on market day. One patient needs care right away, and families are still lining up outside. Choose how to help as your career project for the year.",
+    "วันตลาดคนไข้แน่นสถานรักษา ผู้ป่วยคนหนึ่งต้องได้รับการดูแลทันที และยังมีครอบครัวต่อแถวอยู่ด้านนอก เลือกวิธีช่วยเป็นโครงการอาชีพของคุณในปีนี้",
+  ],
+} as const;
+
+const clinicChoices: Record<ClinicProjectKind, {
+  label: readonly [string, string];
+  description: readonly [string, string];
+  outcome: readonly [string, string];
+}> = {
+  "healing-touch": {
+    label: ["Cast Healing Touch", "ร่ายเวทสัมผัสเยียวยา"],
+    description: [
+      "Requires Healing Touch. Treat the most urgent patient while the other families wait.",
+      "ต้องเรียนรู้เวทสัมผัสเยียวยา รักษาผู้ป่วยที่อาการหนักที่สุดก่อน ขณะที่ครอบครัวอื่นยังรออยู่",
+    ],
+    outcome: [
+      "You eased the most urgent patient’s pain with Healing Touch. The patient could rest while the staff worked through the queue.",
+      "คุณใช้เวทสัมผัสเยียวยาบรรเทาความเจ็บปวดของผู้ป่วยที่อาการหนักที่สุด ผู้ป่วยได้พักขณะที่เจ้าหน้าที่ทยอยดูแลคนที่รออยู่",
+    ],
+  },
+  supplies: {
+    label: ["Buy clinic supplies", "ซื้อเวชภัณฑ์ให้สถานรักษา"],
+    description: [
+      "Buy supplies with your own silver so the staff can see more patients.",
+      "ออกเงินซื้อเวชภัณฑ์เพื่อให้เจ้าหน้าที่ดูแลผู้ป่วยได้มากขึ้น",
+    ],
+    outcome: [
+      "The supplies let the staff open a second treatment table and see families who had been waiting since morning.",
+      "เวชภัณฑ์ที่คุณซื้อมาช่วยให้เจ้าหน้าที่เปิดโต๊ะรักษาอีกหนึ่งโต๊ะและดูแลครอบครัวที่รอตั้งแต่เช้าได้",
+    ],
+  },
+  volunteers: {
+    label: ["Organize volunteers", "จัดทีมอาสาสมัคร"],
+    description: [
+      "Ask volunteers to help the staff manage the queue. The work takes longer and costs no silver.",
+      "ขอให้อาสาสมัครช่วยเจ้าหน้าที่จัดคิว วิธีนี้ใช้เวลานานขึ้นและไม่เสียเงิน",
+    ],
+    outcome: [
+      "The volunteers brought seats and water to the people waiting. The staff saw the last urgent cases by dusk, and several families agreed to return in the morning.",
+      "อาสาสมัครนำเก้าอี้และน้ำมาให้คนที่รอ เจ้าหน้าที่ดูแลผู้ป่วยเร่งด่วนได้ครบก่อนค่ำ และหลายครอบครัวตกลงจะกลับมาในตอนเช้า",
+    ],
+  },
+};
+
+export function clinicProjectCopy(kind: ClinicProjectKind, language: Language) {
+  const choice = clinicChoices[kind];
+  const index = language === "th" ? 1 : 0;
+  return { label: choice.label[index], description: choice.description[index] };
+}
+
+export function clinicProgressText(units: number, projects: number, language: Language) {
+  return language === "th"
+    ? `ความก้าวหน้างาน +${units} · โครงการสำเร็จ +${projects}`
+    : `Work progress +${units} · Completed projects +${projects}`;
+}
+
 export function careerProjectText(
   q: CareerProjectQuote,
   language: Language,
@@ -148,6 +209,16 @@ export function careerChoiceOutcome(
     b = after.expansion.careerPaths;
   if (!a || !b) return null;
   const th = language === "th";
+  if (a.lastProjectYear !== b.lastProjectYear && id.startsWith("expanded.millis-clinic.")) {
+    const action = id.slice("expanded.millis-clinic.".length) as ClinicProjectKind;
+    const choice = clinicChoices[action];
+    if (!choice) return null;
+    const units = b.work.healer.units - a.work.healer.units;
+    const projects = b.work.healer.milestones - a.work.healer.milestones;
+    const spent = before.coins - after.coins;
+    const cost = spent ? ` ${th ? "จ่าย" : "Paid"} ${moneyText(spent, language)}.` : "";
+    return `${choice.outcome[th ? 1 : 0]}${cost} ${clinicProgressText(units, projects, language)}.`;
+  }
   if (
     a.lastProjectYear !== b.lastProjectYear &&
     (id.startsWith("expanded.career-work.") ||
