@@ -187,6 +187,13 @@ when both qualify. Ordinary random events have a 25% chance. Random events are
 at least three years apart. Accepting sets your side for that life. Defection leaves you
 unaffiliated, and any later offer can only come from your former faction.
 
+From age 16, **The flooded crossing** can appear once per expanded life as an
+ordinary random event. Cast a learned **Stone Wall** to keep the bridge open,
+cast a learned **Healing Touch** to treat an injured traveler, or lead the
+group to an upstream footbridge. The detour is free and needs no spell. Known
+spells are usable regardless of your current practice, and Watch mode waits
+for your choice.
+
 Family details retain adult marriages, separations, widowhood, individual children,
 social ties and later descendants. Traits are generated once and inherited;
 unobserved latent genetics are not revealed by the interface or retrospective.

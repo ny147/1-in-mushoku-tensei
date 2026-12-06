@@ -76,7 +76,7 @@ import { rikarisuPassageDecision } from "./rikarisu-passage";
 import { ledgerDecision } from "./orsted-ledger";
 import { FAMILY_TUTORING_ID, familyTutoringDecision } from "./family-tutoring";
 import { magicNeedsUniversity } from "./magic-rank";
-import { syncSpells } from "../progression";
+import { getProgression, syncSpells } from "../progression";
 
 export const MANUAL = new Set([
   "orsted",
@@ -88,6 +88,7 @@ export const MANUAL = new Set([
   "defense",
   "assignment",
   "school-year",
+  "flooded-crossing",
 ]);
 export function getExpandedDecision(life: ExpandedLife): Decision | null {
   const decision = getExpandedDecisionSnapshot(life);
@@ -215,13 +216,22 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
     return {
       id: `expanded.${key}.${action}`,
       label: c?.[0] ?? action,
-      description: c?.[2] ?? "Your qualifications and the stated cost apply.",
+      description: copy.descriptions?.[action]?.[0] ?? c?.[2] ?? "Your qualifications and the stated cost apply.",
       outcome: c?.[2] ?? "The result is recorded in your life details.",
       ...extra,
     };
   };
   let choices = Object.keys(copy.choices).map((action) => option(action));
   switch (key) {
+    case "flooded-crossing": {
+      const { earth, healing } = getProgression(life).magic;
+      choices = [
+        option("stone-wall", { disabled: !earth.spells.includes("stone-wall"), effects: { bonds: 4 } }),
+        option("healing-touch", { disabled: !healing.spells.includes("healing-touch"), effects: { bonds: 4 } }),
+        option("detour", { effects: { bonds: 2 } }),
+      ];
+      break;
+    }
     case "memory":
       choices = [
         option("observe", { effects: { knowledge: 3, bonds: 2 } }),

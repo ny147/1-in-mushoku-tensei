@@ -413,6 +413,8 @@ function year(life: ExpandedLife) {
         if (x.genetics.signs && !x.genetics.discovered) pool.push("discovery");
       }
       if (life.age >= RACES[life.race].lifespan * 0.6) pool.push("retire");
+      if (life.age >= 16 && !governing && !Object.hasOwn(life.seen, "expanded.flooded-crossing"))
+        pool.push("flooded-crossing");
       const event = roll < orstedLimit
         ? "orsted"
         : roll < hitogamiLimit

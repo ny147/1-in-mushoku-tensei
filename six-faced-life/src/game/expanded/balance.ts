@@ -155,6 +155,7 @@ export const EXPANDED_EVENT_IDS = [
   "practice",
   "work",
   "opportunity",
+  "flooded-crossing",
   "assessment",
   "university",
   "guild-jobs",

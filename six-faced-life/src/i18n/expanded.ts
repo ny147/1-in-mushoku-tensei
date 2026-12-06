@@ -6,6 +6,7 @@ type EventCopy = {
   title: Pair;
   text: Pair;
   choices: Record<string, readonly [string, string, string, string]>;
+  descriptions?: Record<string, Pair>;
 };
 const event = (
   title: Pair,
@@ -25,6 +26,49 @@ export const EXPANDED_COPY: Record<string, EventCopy> = {
   'sword-mentor': event(['Sword mentorship','ฝึกดาบกับอาจารย์'],['Review regional teachers, requirements and one-time fees.','ตรวจสอบอาจารย์ประจำภูมิภาค เงื่อนไขและค่าฝึกครั้งเดียว'],{later}),
   'sword-trial': event(['A manual sword trial','การทดสอบดาบด้วยตนเอง'],['Complete one promotion after a full eligible training year.','เลื่อนระดับหนึ่งขั้นหลังฝึกครบหนึ่งปีที่เข้าเงื่อนไข'],{later}),
   'sword-abandon': event(['Abandon sword mentorship','ยกเลิกการฝึกดาบ'],['Forfeit the unfinished training time and fee, keeping earned ranks.','เสียเวลาฝึกที่ยังไม่สำเร็จและค่าฝึก เก็บระดับที่ได้มาไว้'],{later}),
+  "flooded-crossing": {
+    ...event(
+      ["The flooded crossing", "ทางข้ามยามน้ำหลาก"],
+      [
+        "Overnight rain has cut away the bank beside a low bridge. Several travelers wait on the road. One slipped in the mud and hurt their leg, and the bridgekeeper is about to close the crossing.",
+        "ฝนที่ตกตลอดคืนกัดเซาะตลิ่งข้างสะพานเตี้ย ๆ นักเดินทางหลายคนรออยู่ริมทาง คนหนึ่งลื่นล้มในโคลนจนเจ็บขา ส่วนคนเฝ้าสะพานกำลังจะปิดทางข้าม",
+      ],
+      {
+        "stone-wall": [
+          "Cast Stone Wall",
+          "ร่ายเวทกำแพงหิน",
+          "You raised a stone wall to shore up the bank. The bridgekeeper kept the crossing open and guided the travelers over one at a time.",
+          "คุณเสกกำแพงหินขึ้นมาค้ำตลิ่ง คนเฝ้าสะพานจึงเปิดทางข้ามไว้และพานักเดินทางข้ามไปทีละคน",
+        ],
+        "healing-touch": [
+          "Cast Healing Touch",
+          "ร่ายเวทสัมผัสเยียวยา",
+          "You eased the injured traveler’s pain with Healing Touch. The bridgekeeper helped them to shelter while the crossing stayed closed.",
+          "คุณใช้เวทสัมผัสเยียวยาบรรเทาความเจ็บปวดของนักเดินทาง คนเฝ้าสะพานช่วยพาเขาไปพักในที่กำบัง ส่วนทางข้ามยังปิดอยู่",
+        ],
+        detour: [
+          "Lead the group on a detour",
+          "พาทุกคนเดินอ้อม",
+          "The group took turns supporting the injured traveler. You reached the upstream footbridge together by dusk.",
+          "ทุกคนผลัดกันประคองนักเดินทางที่บาดเจ็บ พวกคุณไปถึงสะพานคนเดินเหนือน้ำด้วยกันก่อนค่ำ",
+        ],
+      },
+    ),
+    descriptions: {
+      "stone-wall": [
+        "Requires Stone Wall. Reinforce the bank so the bridge can stay open.",
+        "ต้องเรียนรู้เวทกำแพงหิน ใช้เวทค้ำตลิ่งเพื่อให้สะพานยังเปิดใช้ได้",
+      ],
+      "healing-touch": [
+        "Requires Healing Touch. Treat the injured traveler while the crossing closes.",
+        "ต้องเรียนรู้เวทสัมผัสเยียวยา รักษานักเดินทางที่บาดเจ็บขณะปิดทางข้าม",
+      ],
+      detour: [
+        "Take the longer path to an upstream footbridge. No spell is required.",
+        "เดินอ้อมไปยังสะพานคนเดินเหนือน้ำ ใช้เส้นทางนี้ได้โดยไม่ต้องร่ายเวท",
+      ],
+    },
+  },
   memory: event(
     ["A memory from another life", "ความทรงจำจากอีกชีวิต"],
     [
@@ -876,7 +920,7 @@ export function expandedDecisionText(
               c.vacancy === true,
               language,
             )
-          : (text?.[3] ?? "พิจารณาค่าใช้จ่ายและเงื่อนไขก่อนตัดสินใจ"),
+          : (copy.descriptions?.[action]?.[1] ?? text?.[3] ?? "พิจารณาค่าใช้จ่ายและเงื่อนไขก่อนตัดสินใจ"),
         outcome: text?.[3] ?? "การตัดสินใจและผลที่เกิดขึ้นจริงได้รับการบันทึก",
         ...(mentorMenu?{label:'ดูการฝึกดาบกับอาจารย์',description:'ตรวจสอบอาจารย์ประจำภูมิภาค เงื่อนไขและค่าฝึกครั้งเดียว ยังไม่จ่ายเงิน',outcome:'คุณเปิดดูข้อเสนอฝึกดาบกับอาจารย์'}:{}),
       };
