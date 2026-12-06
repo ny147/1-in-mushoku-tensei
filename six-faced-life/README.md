@@ -308,6 +308,12 @@ with an earned rank can return to their career without retraining.
 Older coursework keeps its earned XP. The entry qualification counts attendance
 verified in Millis.
 
+While working as a Priest–Healer in Millis, open **Optional activities → Career work**
+to review **The Millis clinic case**. Cast a learned **Healing Touch** to treat
+the most urgent patient, pay **8 silver** for clinic supplies, or organize
+volunteers for free. Each route counts as a completed project toward promotion
+and uses the same annual project slot as other Career work.
+
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.
 Only one occupation pays. Full-time training pays24 silver instead of wages;

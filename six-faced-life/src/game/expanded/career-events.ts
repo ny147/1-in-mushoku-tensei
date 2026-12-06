@@ -14,6 +14,8 @@ import {
 import {
   applyCareerProject,
   careerProject,
+  CLINIC_PROJECTS,
+  isClinicProject,
   type CareerProjectKind,
 } from "./career-work";
 import { isOrdinaryRole } from "./career-access";
@@ -22,6 +24,9 @@ import {
   careerPathText,
   careerProjectName,
   careerProjectText,
+  clinicProgressText,
+  clinicProjectCopy,
+  MILLIS_CLINIC_COPY,
 } from "../../i18n/careers";
 import { currentRequirementText } from "../../i18n/current-requirements";
 import { moneyText } from "../../i18n/money";
@@ -36,7 +41,7 @@ export function careerDecision(l: ExpandedLife): Decision | null {
     !s ||
     l.phase !== "alive" ||
     l.age < 15 ||
-    !["career", "career-path", "career-work", "research", "training"].includes(
+    !["career", "career-path", "career-work", "millis-clinic", "research", "training"].includes(
       key ?? "",
     )
   )
@@ -167,6 +172,19 @@ export function careerDecision(l: ExpandedLife): Decision | null {
       (lang) => (lang === "th" ? "ทุกเส้นทาง" : "All paths"),
       noChange,
     );
+  } else if (key === "millis-clinic") {
+    title = [...MILLIS_CLINIC_COPY.title];
+    text = [...MILLIS_CLINIC_COPY.text];
+    for (const kind of CLINIC_PROJECTS) {
+      const q = careerProject(l, kind);
+      if (!q) return null;
+      option(
+        kind,
+        (lang) => clinicProjectCopy(kind, lang).label,
+        (lang) => `${clinicProjectCopy(kind, lang).description} ${clinicProgressText(q.success.units, q.success.milestones, lang)}.`,
+        { cost: q.cost, disabled: q.disabled === true || l.coins < q.cost },
+      );
+    }
   } else {
     title =
       key === "research"
@@ -176,6 +194,13 @@ export function careerDecision(l: ExpandedLife): Decision | null {
       "Choose one project this year. Review the cost and possible outcomes before committing.",
       "เลือกทำหนึ่งโครงการในปีนี้ ตรวจสอบค่าใช้จ่ายและผลที่อาจเกิดขึ้นก่อนยืนยัน",
     ];
+    if (key === "career-work" && careerProject(l, "volunteers")) {
+      option(
+        "clinic",
+        (lang) => MILLIS_CLINIC_COPY.title[lang === "th" ? 1 : 0],
+        (lang) => lang === "th" ? "ดูวิธีช่วยรับมือผู้ป่วยวันที่คนแน่นสถานรักษา" : "Review ways to help on a busy day at the clinic.",
+      );
+    }
     for (const kind of (key === "research"
       ? ["research"]
       : ["safe", "risk"]) as CareerProjectKind[]) {
@@ -217,7 +242,7 @@ export function applyCareerChoice(l: ExpandedLife, id: string): boolean {
   const [, key, action] = id.split(".");
   if (
     !action ||
-    !["career", "career-path", "career-work", "research", "training"].includes(
+    !["career", "career-path", "career-work", "millis-clinic", "research", "training"].includes(
       key,
     )
   )
@@ -253,6 +278,12 @@ export function applyCareerChoice(l: ExpandedLife, id: string): boolean {
   }
   if (key === "research" && action === "accept")
     return applyCareerProject(l, "research");
+  if (key === "millis-clinic")
+    return action === "later" || (isClinicProject(action) && applyCareerProject(l, action));
+  if (key === "career-work" && action === "clinic" && careerProject(l, "volunteers")) {
+    queue("millis-clinic");
+    return true;
+  }
   if (key === "career-work")
     return (
       action === "later" ||

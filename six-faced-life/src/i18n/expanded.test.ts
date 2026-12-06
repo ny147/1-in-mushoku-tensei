@@ -85,8 +85,8 @@ function politicalFixture(id: string) {
 describe("expanded bilingual catalogue", () => {
   it("provides original Thai titles, bodies, options and outcomes for every registered event", () => {
     for (const id of EXPANDED_EVENT_IDS) {
-      if (id === "guild-jobs" || id === "university-graduation" || id === "family-tutoring") {
-        const student = createExpandedLife({ seed: 2 });
+      if (id === "guild-jobs" || id === "university-graduation" || id === "family-tutoring" || id === "millis-clinic") {
+        const student = createExpandedLife({ seed: 2, region: id === "millis-clinic" ? "millis" : undefined });
         delete student.expansion.social;
         student.phase = "alive";
         student.age = id === "family-tutoring" ? 8 : 20;
@@ -96,7 +96,11 @@ describe("expanded bilingual catalogue", () => {
           student.expansion.education.stage = "graduated";
           student.pending = `expanded.${id}`;
         }
-        const life = id === "university-graduation" ? student : openActivity(student, id);
+        if (id === "millis-clinic") {
+          student.expansion.careerPaths!.active = "healer";
+          student.pending = `expanded.${id}`;
+        }
+        const life = id === "university-graduation" || id === "millis-clinic" ? student : openActivity(student, id);
         const decision = getDecision(life);
         expect(decision?.id).toBe(`expanded.${id}`);
         const thai = expandedDecisionText(decision!, "th");

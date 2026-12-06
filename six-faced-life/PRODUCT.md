@@ -267,6 +267,13 @@ project. Clinic Leader requires 5 career years, 16 work units, 2 projects and
 progress and prior pay into the unified path. Qualified sword specialists can
 teach without becoming mages.
 
+Active Priest–Healers in Millis can open **The Millis clinic case** under
+**Career work**. Healing Touch requires the learned spell and grants 3 work
+units. Supplies cost 8 personal silver and grant 4 units. Volunteers are free
+and grant 2 units. All three grant one completed project toward Priest–Healer
+promotion and share the existing annual project limit. Watch mode waits, and
+the Chronicle records the care provided in English and Thai.
+
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.
 Only one occupation pays. Full-time training pays24 silver instead of wages;

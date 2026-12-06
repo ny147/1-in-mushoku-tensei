@@ -150,7 +150,7 @@ export function chooseExpanded(life: ExpandedLife, id: string): ExpandedLife {
   next.expansion.optionalActivity = null;
   if (
     !id.startsWith("expanded.career.job-") &&
-    !(next.expansion.careerPaths && (id.startsWith('expanded.career-path.') || id.startsWith('expanded.career-work.') || id==='expanded.research.accept')) &&
+    !(next.expansion.careerPaths && (id.startsWith('expanded.career-path.') || id.startsWith('expanded.career-work.') || decision?.id === "expanded.millis-clinic" || id==='expanded.research.accept')) &&
     id !== "expanded.sword-mentor.enroll"
   )
     next.coins -= c.cost ?? 0;

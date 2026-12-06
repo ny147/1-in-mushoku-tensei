@@ -146,6 +146,7 @@ export const EXPANDED_EVENT_IDS = [
   'long-road-home', 'beastfolk-mentor', 'rikarisu-passage', 'orsted-ledger', 'hitogami-dream',
   'house-petition', 'house-request', 'house-standing', 'royal-marriage',
   'career-path','career-work',
+  "millis-clinic",
   'sword-select', 'sword-mentor', 'sword-trial', 'sword-abandon',
   "training",
   "training-quote",

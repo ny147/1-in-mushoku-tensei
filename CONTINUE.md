@@ -1,3 +1,19 @@
+# Millis clinic case — 2026-12-06
+
+`codex/millis-clinic-case` adds a manual case under **Career work** for active
+Priest–Healers in Millis. Learned Healing Touch grants 3 work units, supplies
+cost 8 personal silver and grant 4 units, and free volunteers grant 2 units.
+Each route grants one completed project toward promotion and uses the shared
+annual project slot. The Chronicle records the distinct outcome in English
+and Thai.
+
+Isolated Chrome on port 5207 checked the Career work entry, spell and funds
+requirements, charge, keyboard interaction, Watch mode, reload, layout and
+console. Healing Touch ran at 1440 px in English, supplies at 390 px in Thai,
+and volunteers at 390 px in English. The volunteer route also verified accepting
+the Senior Priest–Healer promotion in the browser. All 888 tests in 102 files
+passed. The production build passed with the existing Vite chunk-size warning.
+
 # Life at a glance · 2026-12-03
 
 [PR #72](https://github.com/ny147/1-in-mushoku-tensei/pull/72) is open
