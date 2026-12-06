@@ -113,13 +113,17 @@ describe("expanded bilingual catalogue", () => {
         }
         continue;
       }
-      if (id === "orsted-ledger" || id === "hitogami-dream" || id === "long-road-home" ||
+      if (id === "orsted-ledger" || id === "orsted-wagon" || id === "hitogami-dream" || id === "long-road-home" ||
           id === "beastfolk-mentor" || id === "rikarisu-passage") {
         const member = createExpandedLife({seed: 2});
         member.phase = "alive";
         member.age = 35;
         delete member.expansion.social;
-        member.expansion.politics.faction = id === "orsted-ledger" ? "orsted" : "hitogami";
+        member.expansion.politics.faction = id.startsWith("orsted-") ? "orsted" : "hitogami";
+        if (id === "orsted-wagon") {
+          member.expansion.politics.orstedLedger = "protected";
+          member.expansion.politics.trust = 24;
+        }
         if (id === "long-road-home") {
           member.region = "demon";
           member.expansion.origin.locality = "displaced";
@@ -137,6 +141,7 @@ describe("expanded bilingual catalogue", () => {
         const lead = openActivity(member, id);
         const actions = {
           "orsted-ledger": "investigate",
+          "orsted-wagon": "later",
           "long-road-home": "refuge",
           "beastfolk-mentor": "study",
           "rikarisu-passage": "accept",

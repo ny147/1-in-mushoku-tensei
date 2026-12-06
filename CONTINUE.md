@@ -1,3 +1,19 @@
+# Orsted’s missing wagon — 2026-12-06
+
+`codex/orsted-missing-wagon` adds a manual follow-up in **Optional activities**
+for active Orsted members who filed either ledger report and have at least 24
+faction trust. The briefing reflects whether the clerk’s name stayed private.
+Delivering brings the medicine to the clinic before nightfall. Tailing reveals
+who diverted the wagon and leaves the clinic without its delivery that night.
+Both outcomes are recorded in the bilingual Chronicle and close the case.
+
+Isolated Chrome on port 5207 played the protected report and delivery in
+English at 1440 px, and the full report and tailing in Thai at 390 px. Both
+checked keyboard interaction, Watch mode, deferral, reload, layout and console.
+A second English check at 390 px verified that 23 trust displays the requirement
+without opening the assignment. All 894 tests in 103 files passed. The production
+build passed with the existing Vite chunk-size warning.
+
 # Millis clinic case — 2026-12-06
 
 `codex/millis-clinic-case` adds a manual case under **Career work** for active

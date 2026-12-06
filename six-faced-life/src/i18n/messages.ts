@@ -75,6 +75,8 @@ export const UI_TH: Record<string, string> = {
     "เวลาหยุดขณะดูรายละเอียด เปิดกิจกรรมเพื่อดูเงื่อนไขของแต่ละข้อเสนอก่อนตัดสินใจ",
   "Your creditor-service contract": "สัญญาทำงานใช้หนี้ของคุณ",
   "Opens at age {age}.": "เปิดเมื่ออายุ {age} ปี",
+  "Requires {required} faction trust. You have {current}.":
+    "ต้องมีความไว้วางใจของฝ่าย {required} ตอนนี้มี {current}",
   "Hold a career position with work available this year.":
     "ต้องมีตำแหน่งงานที่มีงานให้ทำในปีนี้",
   "You’re already attending university.": "คุณกำลังเรียนมหาวิทยาลัยอยู่",
