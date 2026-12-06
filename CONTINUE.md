@@ -1,3 +1,20 @@
+# Chronicle reading comfort — 2026-12-06
+
+`codex/chronicle-comfort` puts time controls immediately below the character’s
+name and gives the story or current decision the first space in the Chronicle.
+Life at a glance follows the story and yearly actions, with its four links to
+Character sections. The ivory masthead uses the existing Asura sunset to frame
+the name. Decisions and outcomes share a panel, and choice titles, effects, and
+record text are easier to read.
+
+Isolated Chrome on port 5209 covered opening and birth in English, then the
+Chronicle, pending choices, and outcomes in English and Thai. Character and the
+World atlas served as navigation checks. Keyboard review and selection,
+Short/Full text, Watch while paused, reload persistence, and long names passed. Sampled widths from
+320px to 1700px had no horizontal overflow or console errors. All 894 tests in
+103 files passed, and the production build passed with the existing Vite
+chunk-size advisory.
+
 # Orsted’s missing wagon — 2026-12-06
 
 `codex/orsted-missing-wagon` adds a manual follow-up in **Optional activities**

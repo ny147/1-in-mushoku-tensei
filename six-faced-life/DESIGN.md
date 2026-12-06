@@ -39,9 +39,9 @@ typography:
     lineHeight: 1.7
   narrative:
     fontFamily: "LifeSans, Arial, sans-serif"
-    fontSize: "13px"
+    fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.9
+    lineHeight: 1.75
   label:
     fontFamily: "LifeSans, Arial, sans-serif"
     fontSize: "12px"
@@ -93,17 +93,17 @@ components:
     rounded: "{rounded.control}"
     padding: "12px 13px"
   nav-item-active:
-    backgroundColor: "#dfe5d8"
-    textColor: "#324f3b"
+    backgroundColor: "{colors.sage}"
+    textColor: "{colors.green-dark}"
   decision-card:
-    backgroundColor: "{colors.decision-paper}"
+    backgroundColor: "{colors.white}"
     rounded: "{rounded.panel}"
-    padding: "22px 24px 17px"
+    padding: "14px clamp(14px, 2.25vw, 28px) 22px"
   choice:
-    backgroundColor: "#fdfdf9"
+    backgroundColor: "{colors.decision-paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.field}"
-    padding: "12px 13px"
+    padding: "13px 15px"
 ---
 
 # Design System: Six-Faced Life
@@ -184,7 +184,7 @@ Reviewed against the source on 2026-10-24. This is the current implementation gu
 
 ## Colors
 
-The active chronicle uses a compact sunset masthead with a dark reading area for the name and age. The character record pairs a sepia monogram with the wheat-field illustration. The world atlas uses muted blue water, warm terrain, ochre coastlines, and a compass rose. Pale labels identify the six playable regions, russet highlights the selection, and forest green marks the character’s location. Small squares identify ports at the eastern passage. The phone overview keeps the whole map in view and opens a scrollable reading view for the fine labels. The regional entry shows the selected landscape, including when the phone picker replaces the map buttons.
+The active chronicle puts the character’s name, age, and language control on ivory. The Asura sunset fades into the paper from the right edge. Light wheat paper groups the time controls, with an ochre outline when a decision is pending. The character record pairs a sepia monogram with the wheat-field illustration. The world atlas uses muted blue water, warm terrain, ochre coastlines, and a compass rose. Pale labels identify the six playable regions, russet highlights the selection, and forest green marks the character’s location. Small squares identify ports at the eastern passage. The phone overview keeps the whole map in view and opens a scrollable reading view for the fine labels. The regional entry shows the selected landscape, including when the phone picker replaces the map buttons.
 
 The birth record frames its countryside panorama with an ochre rule and sets origin facts on wheat parchment. The ending and archived retrospective use the opening illustration behind the life’s name and years, with a dark wash for legibility. Past Lives uses sepia monograms on cream ledger rows and an illustrated cover when the archive is empty. The help guide uses the same parchment, ochre rules and russet headings.
 
@@ -222,9 +222,9 @@ Both families ship weights 400, 500, 600, and 700 with `font-display: swap`. Hea
 
 Desktop uses a fixed left navigation (226px), a top bar (76px), and centered content with a maximum width of 1580px. The chronicle is a story column plus a character rail (274px), separated by the spread-gap token. The rail is divided by rules rather than enclosed in repeated cards.
 
-At 1250px and 1050px the sidebar narrows to 205px and 184px. At 850px the chronicle becomes one column, with the character sections in supporting columns below the story; narrow phone content reflows to one column. At 650px the sidebar becomes a menu below a 72px mobile header, page gutters become 20px, and time controls wrap into rows. The mobile menu has two columns and a visible How to play row below them. Additional 360px adjustments support narrow phones.
+At 1250px and 1050px the sidebar narrows to 205px and 184px. At 850px the chronicle becomes one column, with the character sections in supporting columns below the story. At 650px the sidebar becomes a menu below a mobile header with a 64px minimum height, page gutters become 20px, and time controls wrap into rows. The mobile menu has two columns and a visible How to play row below them. Additional 360px adjustments support narrow phones.
 
-At 1700px the character rail grows to 310px and the spread gap to 40px. Pixel scene height grows with its separate metadata, caption/hero and footer bands, with a 245px minimum (300px on wide screens). Painted scenes retain their existing height rules. A pending phone decision hides the scene so its story follows the time guidance directly. Keep narrative, decisions, yearly focus, and record in reading order before supporting character information.
+At 1700px the character rail grows to 310px and the spread gap to 40px. Pixel scene height grows with its separate metadata, caption/hero and footer bands, with a 245px minimum (300px on wide screens). Pending choices and outcomes precede the scene. A pending phone decision hides the scene. The story leads in quiet years, followed by yearly focus, available activities, the life summary, and the rest of the record.
 
 ## Elevation & Depth
 
@@ -257,7 +257,7 @@ The fixed navigation uses small line icons, sentence-case labels, and sage hover
 
 ### Cards / Containers
 
-The decision card pairs an ivory surface with a fine green-tinted border. Choice rows contain a circular indicator, title, explicit tradeoff text, and an arrow. Hover shifts their background and border; unavailable choices retain the disabled treatment. Mobile cards use 7px corners and tighter padding.
+Decisions and outcomes share one ivory panel with a fine ochre rule above the text-length control. Choice rows lead with a 15px title and show the tradeoffs, effects, and an arrow. Unavailable choices use a dashed outline, readable muted text, and native disabled behavior. Panel padding narrows on phones.
 
 ### Chronicle Scene and Character Record
 

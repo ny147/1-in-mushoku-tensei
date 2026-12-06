@@ -71,6 +71,10 @@ eligible existing prospect. The marriage uses the ordinary family records.
   Pause will do when decisions are resolved. Watch describes automatic selection
   when an eligible option exists. Manual choices and chained decisions still
   wait for the player where required.
+- The active chronicle puts time controls beneath the character’s name. Pending
+  choices and their outcomes lead the story column. During quiet years, the
+  regional illustration leads. Life at a glance follows the story and yearly
+  actions and links to the relevant sections of the character record.
 - Optional activities lead with actions that can be opened. Future opportunities
   explain their opening conditions, and creditor-service review appears for an
   active contract. A pending decision offers a jump back to the choice.
