@@ -21,6 +21,22 @@ pending save. The checked views had no horizontal overflow or console errors.
 `git diff --check` passed. Account usage readings were unavailable through the
 tools in this session.
 
+# Flooded crossing — 2026-12-06
+
+`codex/flooded-crossing` adds a manual Chronicle event to the ordinary random
+pool from age 16, at most once per expanded life. A learned Stone Wall keeps
+the bridge open. A learned Healing Touch treats the injured traveler while the
+bridge closes. The upstream detour is free and requires no spell. Both spells
+work regardless of current practice. The event records its distinct outcomes
+in English and Thai.
+
+Isolated Chrome on port 5207 reached the event through year advancement and
+verified all three choices, Watch mode, keyboard selection, reload, layout,
+and the console. Stone Wall ran at 1440 px in English, Healing Touch at
+390 px in Thai, and the detour at 390 px in English. All 881 tests in 101
+files passed. The production build passed with the existing Vite chunk-size
+warning.
+
 # University credit for King-tier magic — 2026-12-02
 
 `codex/65-king-magic-university` is [PR #70](https://github.com/ny147/1-in-mushoku-tensei/pull/70),
