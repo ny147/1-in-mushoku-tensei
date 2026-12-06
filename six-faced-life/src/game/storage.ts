@@ -117,6 +117,7 @@ export function isLife(v: unknown): v is Life {
           "beastfolk-mentor",
           "rikarisu-passage",
           "orsted-ledger",
+          "orsted-wagon",
           "debt-service-exit",
           "crown-petition",
           "house-petition",

@@ -14,6 +14,7 @@ import { quoteRoyalMarriage, prepareRoyalMarriageProposal } from "./royal-marria
 
 import { dreamAvailable } from "./dream-warning";
 import { ledgerAvailable } from "./orsted-ledger";
+import { wagonOpening } from "./orsted-wagon";
 
 import { canAssessObservedSign } from "./genetics";
 
@@ -30,6 +31,7 @@ export const ACTIVITIES = [
   "rikarisu-passage",
   "hitogami-dream",
   "orsted-ledger",
+  "orsted-wagon",
   "crown-petition",
   "house-petition",
   "royal-marriage",
@@ -56,6 +58,7 @@ const minimumAge: Record<Activity, number> = {
   "rikarisu-passage": 15,
   "hitogami-dream": 18,
   "orsted-ledger": 18,
+  "orsted-wagon": 18,
   "crown-petition": 0,
   "house-petition": 18,
   "royal-marriage": 18,
@@ -93,6 +96,7 @@ export function activityOpening(life: ExpandedLife, key: Activity) {
   if (key === "guild-jobs" && !canBookGuildJob(life)) return { kind: "irrelevant" } as const;
   if (key === "hitogami-dream" && !dreamAvailable(life)) return { kind: "irrelevant" } as const;
   if (key === "orsted-ledger" && !ledgerAvailable(life)) return { kind: "irrelevant" } as const;
+  if (key === "orsted-wagon") return wagonOpening(life);
   if (key === "house-petition" && !canPetitionHouse(life)) return {kind: "irrelevant"} as const;
   if (key === "royal-marriage" && !quoteRoyalMarriage(life)) return {kind: "irrelevant"} as const;
   if (key === "crown-petition" && !canPetition(life)) return { kind: "irrelevant" } as const;

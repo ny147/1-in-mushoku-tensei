@@ -144,6 +144,7 @@ export const EXPANDED_EVENT_IDS = [
   'asura-oath', 'asura-household', 'asura-result', 'asura-defeat', 'succession-withdrawal',
   'crown-petition', 'crown-request', 'crown-standing', 'govern-relief', 'govern-dispute', 'govern-crisis',
   'long-road-home', 'beastfolk-mentor', 'rikarisu-passage', 'orsted-ledger', 'hitogami-dream',
+  "orsted-wagon",
   'house-petition', 'house-request', 'house-standing', 'royal-marriage',
   'career-path','career-work',
   "millis-clinic",

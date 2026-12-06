@@ -3,6 +3,7 @@ import { LIMITS, MAX_BIRTH_YEAR, MIN_BIRTH_YEAR, OCCUPATIONS, validEventId } fro
 import { FAMILY_TUTORING_ID, FAMILY_TUTORING_MIN_AGE, FAMILY_TUTORING_MAX_AGE } from "./family-tutoring";
 import { validateEducationAccess } from "./education-access-state";
 import { KING_MAGIC_RANK } from "./magic-rank";
+import { ORSTED_WAGON_ID } from "./orsted-wagon";
 const obj = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
 const n = (v: unknown, lo = 0, hi = 1_000_000): v is number =>
@@ -242,6 +243,9 @@ export function validateExpansion(
     (v.politics.orstedLedger !== undefined &&
       (!one(v.politics.orstedLedger, ["investigating", "full", "protected", "ended"]) ||
         age < 18 || (v.politics.orstedLedger === "investigating" && v.politics.faction !== "orsted"))) ||
+    (v.politics.orstedWagon !== undefined &&
+      (!one(v.politics.orstedWagon, ["delivered", "tailed"]) ||
+        !one(v.politics.orstedLedger, ["full", "protected"]))) ||
     !n(v.politics.trust, 0, 100) ||
     !int(v.politics.obligations, 0, 1000) ||
     !int(v.politics.pursuitUntil, 396, 1500) ||
@@ -389,6 +393,7 @@ export function validateExpansion(
     v.queue.includes(FAMILY_TUTORING_ID) ||
     v.queue.includes("expanded.hitogami-dream") ||
     v.queue.includes("expanded.orsted-ledger") ||
+    v.queue.includes(ORSTED_WAGON_ID) ||
     new Set(v.queue).size !== v.queue.length ||
     !arr(
       v.history,

@@ -208,6 +208,7 @@ export interface ExpandedState {
   politics: {
     dreamWarning?: "stopped" | "passed" | "closed";
     orstedLedger?: "investigating" | "full" | "protected" | "ended";
+    orstedWagon?: "delivered" | "tailed";
     faction: Faction | null;
     trust: number;
     refused: Partial<Record<Faction, number>>;

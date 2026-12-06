@@ -289,6 +289,18 @@ and factual records. Save keys and browser origins remain unchanged.
 
 Adult Orsted members can investigate a disputed supply entry through Optional activities. They can defer the lead or return to file a report. A signed statement earns up to 8 faction trust. Withholding the witness’s identity earns up to 4. The chronicle records the actual gain, capped at 100 total trust. Defection ends an unfinished investigation. This optional story can be completed once per life, and both stages require a manual choice.
 
+## The missing wagon
+
+Active adult Orsted members with either completed ledger report and at least
+24 faction trust can open the follow-up from Optional activities. After a report,
+members below 24 trust see the requirement and their current trust under Later
+opportunities. The clerk provides the route if their name was withheld. If their
+statement was included, they step back and Orsted’s courier provides the route.
+Delivering the medicine helps the clinic that evening. Tailing the wagon identifies
+who diverted it but leaves the clinic without its delivery that night. Either
+choice completes the assignment once per life and records the outcome in English
+and Thai. Deferring keeps the case open, and Watch mode waits for the player.
+
 ## The Dream’s Warning
 
 Adult Hitogami apostles can open a dream warning through Optional activities. Stopping an oil delivery earns up to six faction trust. Letting it through earns none. Return to the activity to learn what happened at the ferry and record the dispatch. If the apostle defects first, the dispatch enters the chronicle when they leave. Each life can commit to one outcome.

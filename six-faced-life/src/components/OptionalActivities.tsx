@@ -6,6 +6,7 @@ import {
   type Activity,
 } from "../game/expanded/activities";
 import { rikarisuPassageTitle } from "../game/expanded/rikarisu-passage";
+import { orstedWagonTitle } from "../game/expanded/orsted-wagon";
 import { familyTutoringTitle } from "../game/expanded/family-tutoring";
 import { STUDENT_GUILD_PAY } from "../game/expanded/balance";
 import { useI18n } from "../i18n/context";
@@ -16,6 +17,7 @@ const names: Record<Activity, readonly [string, string]> = {
   "rikarisu-passage": rikarisuPassageTitle,
   "hitogami-dream": ["The Dream’s Warning", "คำเตือนในฝัน"],
   "orsted-ledger": ["Orsted’s ledger assignment", "ภารกิจบัญชีเสบียงของออร์สเตด"],
+  "orsted-wagon": orstedWagonTitle,
   "house-petition": ["Petition your house", "ยื่นคำร้องต่อสกุล"],
   "royal-marriage": ["Review a royal marriage proposal", "พิจารณาข้อเสนอสมรสทางราชวงศ์"],
   "crown-petition": ["Petition for household relief", "ยื่นคำร้องขอเงินช่วยเหลือครัวเรือน"],
@@ -117,6 +119,10 @@ export function OptionalActivities({
                 <span>
                   {opening.kind === "age" && t("Opens at age {age}.", { age: opening.age })}
                   {opening.kind === "career-work" && t("Hold a career position with work available this year.")}
+                  {opening.kind === "orsted-wagon-trust" && t("Requires {required} faction trust. You have {current}.", {
+                    required: opening.required,
+                    current: opening.current,
+                  })}
                   {opening.kind === "enrolled" && t("You’re already attending university.")}
                   {opening.kind === "challenge-window" && t("Requires age {age} and year K{year} or later.", {
                     age: opening.age,

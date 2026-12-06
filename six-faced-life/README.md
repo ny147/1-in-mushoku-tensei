@@ -187,6 +187,13 @@ when both qualify. Ordinary random events have a 25% chance. Random events are
 at least three years apart. Accepting sets your side for that life. Defection leaves you
 unaffiliated, and any later offer can only come from your former faction.
 
+After filing either Orsted ledger report, reach at least 24 faction trust to open
+**The missing wagon** in **Optional activities**. The opening reflects whether
+you kept the clerk’s name private. Deliver the medicine to the settlement clinic
+before nightfall, or follow the wagon to identify who diverted it at the cost
+of the clinic missing that night’s delivery. You can defer the choice, and
+Watch mode waits for you.
+
 From age 16, **The flooded crossing** can appear once per expanded life as an
 ordinary random event. Cast a learned **Stone Wall** to keep the bridge open,
 cast a learned **Healing Touch** to treat an injured traveler, or lead the

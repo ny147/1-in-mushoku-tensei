@@ -3,6 +3,7 @@ import { creditMentorStudy, resolveMentorChoice } from "./beastfolk-mentor";
 import { creditRikarisuWork, resolveRikarisuChoice } from "./rikarisu-passage";
 import { resolveDreamChoice } from "./dream-warning";
 import { resolveLedgerChoice } from "./orsted-ledger";
+import { ORSTED_WAGON_ID, resolveWagonChoice } from "./orsted-wagon";
 import { FAMILY_TUTORING_ID, settleFamilyTutoring } from "./family-tutoring";
 import { confirmedFactorText } from "../../i18n/factor";
 import { applyTrainingYear } from "./training";
@@ -190,6 +191,7 @@ export function chooseExpanded(life: ExpandedLife, id: string): ExpandedLife {
   else if (decision?.id === "expanded.rikarisu-passage") resolveRikarisuChoice(next, id);
   else if (decision?.id === "expanded.hitogami-dream") resolveDreamChoice(next, id);
   else if (decision?.id === "expanded.orsted-ledger") resolveLedgerChoice(next, id);
+  else if (decision?.id === ORSTED_WAGON_ID) resolveWagonChoice(next, id);
   else if (!tutoring) cause = applyExpandedChoice(next, id);
   if (!isDisplaced(next)) closeRoad(next, "left");
   if (next.expansion.swords) {
