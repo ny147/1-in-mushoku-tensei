@@ -1,3 +1,12 @@
+# Chibi animation implementation draft — 2026-12-12
+
+Branch `codex/chibi-animation` starts at `46eb52c`, the merge of
+[PR #79](https://github.com/ny147/1-in-mushoku-tensei/pull/79).
+The [Chronicle animation spec](docs/superpowers/specs/2026-12-12-chibi-animation-design.md)
+is on main. The user requested draft PR setup only. Wait for their next
+task before starting implementation. Continue on this branch and update
+its draft PR. No game or artwork changes. Application checks deferred.
+
 # Chibi animation spec — 2026-12-12
 
 Branch `codex/pixel-animation-spec`, [PR #79](https://github.com/ny147/1-in-mushoku-tensei/pull/79)
