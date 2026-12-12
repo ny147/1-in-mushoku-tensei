@@ -48,721 +48,721 @@
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 241958
+      "bytes": 6568
     },
     "outfits/child-adventurer": {
       "url": "/assets/pixel-life/outfits/child-adventurer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 335150
+      "bytes": 6486
     },
     "outfits/child-cleric": {
       "url": "/assets/pixel-life/outfits/child-cleric.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 303814
+      "bytes": 6604
     },
     "outfits/child-farmer": {
       "url": "/assets/pixel-life/outfits/child-farmer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 273634
+      "bytes": 6221
     },
     "outfits/child-healer": {
       "url": "/assets/pixel-life/outfits/child-healer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 316509
+      "bytes": 6520
     },
     "outfits/child-knight": {
       "url": "/assets/pixel-life/outfits/child-knight.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 285692
+      "bytes": 6692
     },
     "outfits/child-laborer": {
       "url": "/assets/pixel-life/outfits/child-laborer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 284293
+      "bytes": 6165
     },
     "outfits/child-mage": {
       "url": "/assets/pixel-life/outfits/child-mage.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 287794
+      "bytes": 6546
     },
     "outfits/child-magic-training": {
       "url": "/assets/pixel-life/outfits/child-magic-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 299263
+      "bytes": 6019
     },
     "outfits/child-merchant": {
       "url": "/assets/pixel-life/outfits/child-merchant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 278685
+      "bytes": 6023
     },
     "outfits/child-professor": {
       "url": "/assets/pixel-life/outfits/child-professor.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 279355
+      "bytes": 6496
     },
     "outfits/child-retired": {
       "url": "/assets/pixel-life/outfits/child-retired.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 326385
+      "bytes": 6187
     },
     "outfits/child-student": {
       "url": "/assets/pixel-life/outfits/child-student.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 304702
+      "bytes": 6022
     },
     "outfits/child-sword-training": {
       "url": "/assets/pixel-life/outfits/child-sword-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 231619
+      "bytes": 6040
     },
     "outfits/child-swordsman": {
       "url": "/assets/pixel-life/outfits/child-swordsman.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 273421
+      "bytes": 6447
     },
     "outfits/child-teacher": {
       "url": "/assets/pixel-life/outfits/child-teacher.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 292466
+      "bytes": 6082
     },
     "outfits/child-neutral": {
       "url": "/assets/pixel-life/outfits/child-neutral.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 6146
     },
     "outfits/child-child": {
       "url": "/assets/pixel-life/outfits/child-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 6136
     },
     "outfits/teen-guard": {
       "url": "/assets/pixel-life/outfits/teen-guard.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 346721
+      "bytes": 7151
     },
     "outfits/teen-adventurer": {
       "url": "/assets/pixel-life/outfits/teen-adventurer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 483930
+      "bytes": 7061
     },
     "outfits/teen-cleric": {
       "url": "/assets/pixel-life/outfits/teen-cleric.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 437075
+      "bytes": 7150
     },
     "outfits/teen-farmer": {
       "url": "/assets/pixel-life/outfits/teen-farmer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 390705
+      "bytes": 6762
     },
     "outfits/teen-healer": {
       "url": "/assets/pixel-life/outfits/teen-healer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 453346
+      "bytes": 7103
     },
     "outfits/teen-knight": {
       "url": "/assets/pixel-life/outfits/teen-knight.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 408601
+      "bytes": 7266
     },
     "outfits/teen-laborer": {
       "url": "/assets/pixel-life/outfits/teen-laborer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 410128
+      "bytes": 6780
     },
     "outfits/teen-mage": {
       "url": "/assets/pixel-life/outfits/teen-mage.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 414579
+      "bytes": 7165
     },
     "outfits/teen-magic-training": {
       "url": "/assets/pixel-life/outfits/teen-magic-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 431456
+      "bytes": 6697
     },
     "outfits/teen-merchant": {
       "url": "/assets/pixel-life/outfits/teen-merchant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 399277
+      "bytes": 6667
     },
     "outfits/teen-professor": {
       "url": "/assets/pixel-life/outfits/teen-professor.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 402540
+      "bytes": 7197
     },
     "outfits/teen-retired": {
       "url": "/assets/pixel-life/outfits/teen-retired.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 469303
+      "bytes": 6674
     },
     "outfits/teen-student": {
       "url": "/assets/pixel-life/outfits/teen-student.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 439657
+      "bytes": 6737
     },
     "outfits/teen-sword-training": {
       "url": "/assets/pixel-life/outfits/teen-sword-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 333938
+      "bytes": 6636
     },
     "outfits/teen-swordsman": {
       "url": "/assets/pixel-life/outfits/teen-swordsman.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 394154
+      "bytes": 7048
     },
     "outfits/teen-teacher": {
       "url": "/assets/pixel-life/outfits/teen-teacher.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 418096
+      "bytes": 6724
     },
     "outfits/teen-neutral": {
       "url": "/assets/pixel-life/outfits/teen-neutral.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 6810
     },
     "outfits/teen-child": {
       "url": "/assets/pixel-life/outfits/teen-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 6630
     },
     "bodies/human-adult": {
       "url": "/assets/pixel-life/bodies/human-adult.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 452465
+      "bytes": 15815
     },
     "outfits/adult-guard": {
       "url": "/assets/pixel-life/outfits/adult-guard.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 401930
+      "bytes": 7816
     },
     "outfits/adult-adventurer": {
       "url": "/assets/pixel-life/outfits/adult-adventurer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 561837
+      "bytes": 7792
     },
     "outfits/adult-cleric": {
       "url": "/assets/pixel-life/outfits/adult-cleric.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 506079
+      "bytes": 7792
     },
     "outfits/adult-farmer": {
       "url": "/assets/pixel-life/outfits/adult-farmer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 452865
+      "bytes": 7461
     },
     "outfits/adult-healer": {
       "url": "/assets/pixel-life/outfits/adult-healer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 521892
+      "bytes": 7811
     },
     "outfits/adult-knight": {
       "url": "/assets/pixel-life/outfits/adult-knight.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 472722
+      "bytes": 7863
     },
     "outfits/adult-laborer": {
       "url": "/assets/pixel-life/outfits/adult-laborer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 475296
+      "bytes": 7479
     },
     "outfits/adult-mage": {
       "url": "/assets/pixel-life/outfits/adult-mage.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 481291
+      "bytes": 7887
     },
     "outfits/adult-magic-training": {
       "url": "/assets/pixel-life/outfits/adult-magic-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 500399
+      "bytes": 7461
     },
     "outfits/adult-merchant": {
       "url": "/assets/pixel-life/outfits/adult-merchant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 462557
+      "bytes": 7452
     },
     "outfits/adult-professor": {
       "url": "/assets/pixel-life/outfits/adult-professor.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 466902
+      "bytes": 7940
     },
     "outfits/adult-retired": {
       "url": "/assets/pixel-life/outfits/adult-retired.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 545487
+      "bytes": 7389
     },
     "outfits/adult-student": {
       "url": "/assets/pixel-life/outfits/adult-student.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 511396
+      "bytes": 7497
     },
     "outfits/adult-sword-training": {
       "url": "/assets/pixel-life/outfits/adult-sword-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 386104
+      "bytes": 7459
     },
     "outfits/adult-swordsman": {
       "url": "/assets/pixel-life/outfits/adult-swordsman.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 457364
+      "bytes": 7797
     },
     "outfits/adult-teacher": {
       "url": "/assets/pixel-life/outfits/adult-teacher.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 482459
+      "bytes": 7384
     },
     "outfits/adult-neutral": {
       "url": "/assets/pixel-life/outfits/adult-neutral.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 7431
     },
     "outfits/adult-child": {
       "url": "/assets/pixel-life/outfits/adult-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 7323
     },
     "outfits/elder-guard": {
       "url": "/assets/pixel-life/outfits/elder-guard.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 371925
+      "bytes": 7151
     },
     "outfits/elder-adventurer": {
       "url": "/assets/pixel-life/outfits/elder-adventurer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 521648
+      "bytes": 7061
     },
     "outfits/elder-cleric": {
       "url": "/assets/pixel-life/outfits/elder-cleric.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 470363
+      "bytes": 7150
     },
     "outfits/elder-farmer": {
       "url": "/assets/pixel-life/outfits/elder-farmer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 422188
+      "bytes": 6762
     },
     "outfits/elder-healer": {
       "url": "/assets/pixel-life/outfits/elder-healer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 486954
+      "bytes": 7103
     },
     "outfits/elder-knight": {
       "url": "/assets/pixel-life/outfits/elder-knight.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 440163
+      "bytes": 7266
     },
     "outfits/elder-laborer": {
       "url": "/assets/pixel-life/outfits/elder-laborer.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 441359
+      "bytes": 6780
     },
     "outfits/elder-mage": {
       "url": "/assets/pixel-life/outfits/elder-mage.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 446065
+      "bytes": 7165
     },
     "outfits/elder-magic-training": {
       "url": "/assets/pixel-life/outfits/elder-magic-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 464062
+      "bytes": 6697
     },
     "outfits/elder-merchant": {
       "url": "/assets/pixel-life/outfits/elder-merchant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 429428
+      "bytes": 6667
     },
     "outfits/elder-professor": {
       "url": "/assets/pixel-life/outfits/elder-professor.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 432861
+      "bytes": 7197
     },
     "outfits/elder-retired": {
       "url": "/assets/pixel-life/outfits/elder-retired.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 506731
+      "bytes": 6674
     },
     "outfits/elder-student": {
       "url": "/assets/pixel-life/outfits/elder-student.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 474416
+      "bytes": 6737
     },
     "outfits/elder-sword-training": {
       "url": "/assets/pixel-life/outfits/elder-sword-training.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 357703
+      "bytes": 6636
     },
     "outfits/elder-swordsman": {
       "url": "/assets/pixel-life/outfits/elder-swordsman.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 422883
+      "bytes": 7048
     },
     "outfits/elder-teacher": {
       "url": "/assets/pixel-life/outfits/elder-teacher.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 450376
+      "bytes": 6724
     },
     "outfits/elder-neutral": {
       "url": "/assets/pixel-life/outfits/elder-neutral.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 6810
     },
     "outfits/elder-child": {
       "url": "/assets/pixel-life/outfits/elder-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 6630
     },
     "bodies/human-child": {
       "url": "/assets/pixel-life/bodies/human-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 270134
+      "bytes": 15184
     },
     "bodies/elf-child": {
       "url": "/assets/pixel-life/bodies/elf-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 331708
+      "bytes": 16031
     },
     "bodies/beastfolk-child": {
       "url": "/assets/pixel-life/bodies/beastfolk-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 353746
+      "bytes": 16350
     },
     "bodies/migurd-child": {
       "url": "/assets/pixel-life/bodies/migurd-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 292383
+      "bytes": 15513
     },
     "bodies/dwarf-child": {
       "url": "/assets/pixel-life/bodies/dwarf-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 312495
+      "bytes": 15979
     },
     "bodies/superd-child": {
       "url": "/assets/pixel-life/bodies/superd-child.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 296367
+      "bytes": 16100
     },
     "bodies/human-teen": {
       "url": "/assets/pixel-life/bodies/human-teen.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 388883
+      "bytes": 15792
     },
     "bodies/elf-teen": {
       "url": "/assets/pixel-life/bodies/elf-teen.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 475829
+      "bytes": 16414
     },
     "bodies/beastfolk-teen": {
       "url": "/assets/pixel-life/bodies/beastfolk-teen.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 509412
+      "bytes": 16692
     },
     "bodies/migurd-teen": {
       "url": "/assets/pixel-life/bodies/migurd-teen.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 420427
+      "bytes": 16001
     },
     "bodies/dwarf-teen": {
       "url": "/assets/pixel-life/bodies/dwarf-teen.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 449091
+      "bytes": 16533
     },
     "bodies/superd-teen": {
       "url": "/assets/pixel-life/bodies/superd-teen.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 424472
+      "bytes": 16656
     },
     "bodies/elf-adult": {
       "url": "/assets/pixel-life/bodies/elf-adult.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 555239
+      "bytes": 16521
     },
     "bodies/beastfolk-adult": {
       "url": "/assets/pixel-life/bodies/beastfolk-adult.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 591809
+      "bytes": 16917
     },
     "bodies/migurd-adult": {
       "url": "/assets/pixel-life/bodies/migurd-adult.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 488981
+      "bytes": 16083
     },
     "bodies/dwarf-adult": {
       "url": "/assets/pixel-life/bodies/dwarf-adult.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 520991
+      "bytes": 16638
     },
     "bodies/superd-adult": {
       "url": "/assets/pixel-life/bodies/superd-adult.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 492661
+      "bytes": 16653
     },
     "bodies/human-elder": {
       "url": "/assets/pixel-life/bodies/human-elder.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 466926
+      "bytes": 15702
     },
     "bodies/elf-elder": {
       "url": "/assets/pixel-life/bodies/elf-elder.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 559432
+      "bytes": 16013
     },
     "bodies/beastfolk-elder": {
       "url": "/assets/pixel-life/bodies/beastfolk-elder.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 610429
+      "bytes": 16885
     },
     "bodies/migurd-elder": {
       "url": "/assets/pixel-life/bodies/migurd-elder.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 465370
+      "bytes": 15966
     },
     "bodies/dwarf-elder": {
       "url": "/assets/pixel-life/bodies/dwarf-elder.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 539514
+      "bytes": 16046
     },
     "bodies/superd-elder": {
       "url": "/assets/pixel-life/bodies/superd-elder.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 551472
+      "bytes": 16543
     },
     "bodies/human-infant": {
       "url": "/assets/pixel-life/bodies/human-infant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 133839
+      "bytes": 12523
     },
     "bodies/elf-infant": {
       "url": "/assets/pixel-life/bodies/elf-infant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 121557
+      "bytes": 13072
     },
     "bodies/beastfolk-infant": {
       "url": "/assets/pixel-life/bodies/beastfolk-infant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 125313
+      "bytes": 13975
     },
     "bodies/migurd-infant": {
       "url": "/assets/pixel-life/bodies/migurd-infant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 127196
+      "bytes": 13019
     },
     "bodies/dwarf-infant": {
       "url": "/assets/pixel-life/bodies/dwarf-infant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 125434
+      "bytes": 12949
     },
     "bodies/superd-infant": {
       "url": "/assets/pixel-life/bodies/superd-infant.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 122786
+      "bytes": 13610
     },
     "outfits/infant-neutral": {
       "url": "/assets/pixel-life/outfits/infant-neutral.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 2240
+      "bytes": 5573
     },
     "ambient/asura": {
       "url": "/assets/pixel-life/ambient/asura.png",
@@ -811,455 +811,455 @@
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7416
+      "bytes": 3009
     },
     "ranks/child-magic-1": {
       "url": "/assets/pixel-life/ranks/child-magic-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 6874
+      "bytes": 3123
     },
     "ranks/child-magic-2": {
       "url": "/assets/pixel-life/ranks/child-magic-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7719
+      "bytes": 3165
     },
     "ranks/child-magic-3": {
       "url": "/assets/pixel-life/ranks/child-magic-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7280
+      "bytes": 3154
     },
     "ranks/child-magic-4": {
       "url": "/assets/pixel-life/ranks/child-magic-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 8394
+      "bytes": 3197
     },
     "ranks/child-magic-5": {
       "url": "/assets/pixel-life/ranks/child-magic-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 8381
+      "bytes": 3238
     },
     "ranks/child-magic-6": {
       "url": "/assets/pixel-life/ranks/child-magic-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 10606
+      "bytes": 3189
     },
     "ranks/child-sword-0": {
       "url": "/assets/pixel-life/ranks/child-sword-0.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 5258
+      "bytes": 3168
     },
     "ranks/child-sword-1": {
       "url": "/assets/pixel-life/ranks/child-sword-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 5370
+      "bytes": 3111
     },
     "ranks/child-sword-2": {
       "url": "/assets/pixel-life/ranks/child-sword-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 5889
+      "bytes": 3168
     },
     "ranks/child-sword-3": {
       "url": "/assets/pixel-life/ranks/child-sword-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 5990
+      "bytes": 3134
     },
     "ranks/child-sword-4": {
       "url": "/assets/pixel-life/ranks/child-sword-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 9383
+      "bytes": 3071
     },
     "ranks/child-sword-5": {
       "url": "/assets/pixel-life/ranks/child-sword-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7932
+      "bytes": 3165
     },
     "ranks/child-sword-6": {
       "url": "/assets/pixel-life/ranks/child-sword-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11658
+      "bytes": 3128
     },
     "ranks/teen-magic-0": {
       "url": "/assets/pixel-life/ranks/teen-magic-0.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 10211
+      "bytes": 3009
     },
     "ranks/teen-magic-1": {
       "url": "/assets/pixel-life/ranks/teen-magic-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 9214
+      "bytes": 3123
     },
     "ranks/teen-magic-2": {
       "url": "/assets/pixel-life/ranks/teen-magic-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11255
+      "bytes": 3165
     },
     "ranks/teen-magic-3": {
       "url": "/assets/pixel-life/ranks/teen-magic-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 10417
+      "bytes": 3154
     },
     "ranks/teen-magic-4": {
       "url": "/assets/pixel-life/ranks/teen-magic-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 12140
+      "bytes": 3197
     },
     "ranks/teen-magic-5": {
       "url": "/assets/pixel-life/ranks/teen-magic-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11663
+      "bytes": 3237
     },
     "ranks/teen-magic-6": {
       "url": "/assets/pixel-life/ranks/teen-magic-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 15866
+      "bytes": 3188
     },
     "ranks/teen-sword-0": {
       "url": "/assets/pixel-life/ranks/teen-sword-0.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 6501
+      "bytes": 3169
     },
     "ranks/teen-sword-1": {
       "url": "/assets/pixel-life/ranks/teen-sword-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7152
+      "bytes": 3109
     },
     "ranks/teen-sword-2": {
       "url": "/assets/pixel-life/ranks/teen-sword-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 8178
+      "bytes": 3168
     },
     "ranks/teen-sword-3": {
       "url": "/assets/pixel-life/ranks/teen-sword-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7309
+      "bytes": 3133
     },
     "ranks/teen-sword-4": {
       "url": "/assets/pixel-life/ranks/teen-sword-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 14161
+      "bytes": 3070
     },
     "ranks/teen-sword-5": {
       "url": "/assets/pixel-life/ranks/teen-sword-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 10641
+      "bytes": 3166
     },
     "ranks/teen-sword-6": {
       "url": "/assets/pixel-life/ranks/teen-sword-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 17135
+      "bytes": 3128
     },
     "ranks/adult-magic-0": {
       "url": "/assets/pixel-life/ranks/adult-magic-0.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11616
+      "bytes": 3009
     },
     "ranks/adult-magic-1": {
       "url": "/assets/pixel-life/ranks/adult-magic-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 9582
+      "bytes": 3123
     },
     "ranks/adult-magic-2": {
       "url": "/assets/pixel-life/ranks/adult-magic-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11799
+      "bytes": 3166
     },
     "ranks/adult-magic-3": {
       "url": "/assets/pixel-life/ranks/adult-magic-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11760
+      "bytes": 3154
     },
     "ranks/adult-magic-4": {
       "url": "/assets/pixel-life/ranks/adult-magic-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 12688
+      "bytes": 3197
     },
     "ranks/adult-magic-5": {
       "url": "/assets/pixel-life/ranks/adult-magic-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 12739
+      "bytes": 3239
     },
     "ranks/adult-magic-6": {
       "url": "/assets/pixel-life/ranks/adult-magic-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 17901
+      "bytes": 3188
     },
     "ranks/adult-sword-0": {
       "url": "/assets/pixel-life/ranks/adult-sword-0.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7034
+      "bytes": 3169
     },
     "ranks/adult-sword-1": {
       "url": "/assets/pixel-life/ranks/adult-sword-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7540
+      "bytes": 3109
     },
     "ranks/adult-sword-2": {
       "url": "/assets/pixel-life/ranks/adult-sword-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 9318
+      "bytes": 3168
     },
     "ranks/adult-sword-3": {
       "url": "/assets/pixel-life/ranks/adult-sword-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 8718
+      "bytes": 3134
     },
     "ranks/adult-sword-4": {
       "url": "/assets/pixel-life/ranks/adult-sword-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 15242
+      "bytes": 3071
     },
     "ranks/adult-sword-5": {
       "url": "/assets/pixel-life/ranks/adult-sword-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11893
+      "bytes": 3166
     },
     "ranks/adult-sword-6": {
       "url": "/assets/pixel-life/ranks/adult-sword-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 18749
+      "bytes": 3129
     },
     "ranks/elder-magic-0": {
       "url": "/assets/pixel-life/ranks/elder-magic-0.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 10193
+      "bytes": 3009
     },
     "ranks/elder-magic-1": {
       "url": "/assets/pixel-life/ranks/elder-magic-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 9177
+      "bytes": 3123
     },
     "ranks/elder-magic-2": {
       "url": "/assets/pixel-life/ranks/elder-magic-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11209
+      "bytes": 3165
     },
     "ranks/elder-magic-3": {
       "url": "/assets/pixel-life/ranks/elder-magic-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 10387
+      "bytes": 3154
     },
     "ranks/elder-magic-4": {
       "url": "/assets/pixel-life/ranks/elder-magic-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 12127
+      "bytes": 3197
     },
     "ranks/elder-magic-5": {
       "url": "/assets/pixel-life/ranks/elder-magic-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 11624
+      "bytes": 3237
     },
     "ranks/elder-magic-6": {
       "url": "/assets/pixel-life/ranks/elder-magic-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 15817
+      "bytes": 3188
     },
     "ranks/elder-sword-0": {
       "url": "/assets/pixel-life/ranks/elder-sword-0.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 6477
+      "bytes": 3169
     },
     "ranks/elder-sword-1": {
       "url": "/assets/pixel-life/ranks/elder-sword-1.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7142
+      "bytes": 3109
     },
     "ranks/elder-sword-2": {
       "url": "/assets/pixel-life/ranks/elder-sword-2.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 8144
+      "bytes": 3168
     },
     "ranks/elder-sword-3": {
       "url": "/assets/pixel-life/ranks/elder-sword-3.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 7278
+      "bytes": 3133
     },
     "ranks/elder-sword-4": {
       "url": "/assets/pixel-life/ranks/elder-sword-4.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 14128
+      "bytes": 3070
     },
     "ranks/elder-sword-5": {
       "url": "/assets/pixel-life/ranks/elder-sword-5.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 10599
+      "bytes": 3166
     },
     "ranks/elder-sword-6": {
       "url": "/assets/pixel-life/ranks/elder-sword-6.png",
       "width": 512,
       "height": 1088,
       "alpha": true,
-      "bytes": 17086
+      "bytes": 3128
     },
     "effects/water": {
       "url": "/assets/pixel-life/effects/water.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 23481
+      "bytes": 933
     },
     "effects/fire": {
       "url": "/assets/pixel-life/effects/fire.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 16073
+      "bytes": 930
     },
     "effects/earth": {
       "url": "/assets/pixel-life/effects/earth.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 19032
+      "bytes": 945
     },
     "effects/wind": {
       "url": "/assets/pixel-life/effects/wind.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 23472
+      "bytes": 862
     },
     "effects/healing": {
       "url": "/assets/pixel-life/effects/healing.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 25639
+      "bytes": 900
     },
     "effects/sword-god": {
       "url": "/assets/pixel-life/effects/sword-god.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 21582
+      "bytes": 908
     },
     "effects/water-god": {
       "url": "/assets/pixel-life/effects/water-god.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 27259
+      "bytes": 914
     },
     "effects/north-god": {
       "url": "/assets/pixel-life/effects/north-god.png",
       "width": 1024,
       "height": 128,
       "alpha": true,
-      "bytes": 17019
+      "bytes": 914
     },
     "companions/partners": {
       "url": "/assets/pixel-life/companions/partners.png",
       "width": 256,
       "height": 768,
       "alpha": true,
-      "bytes": 63323
+      "bytes": 12162
     }
   }
 }

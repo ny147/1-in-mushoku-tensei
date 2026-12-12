@@ -398,6 +398,13 @@ It reuses the motion control's dark forest surface `#173b2de8` beneath ivory tex
 No eligible family means no family caption or extra layout. Existing reduced-motion,
 visibility, settled-ending and loading/error fallback rules cover all sprites.
 
+Chronicle characters use large stepped hair silhouettes, jewel eyes, small
+cloaks and two short boots. Draw poses on a 32×32 logical grid anchored at
+(16, 28), with four CSS pixels per logical pixel. The hero, garments, trim
+and effects share a 128px box. Idle feet stay planted through a one-pixel
+breath. Walking alternates support and celebration rises three pixels before
+returning to the same marks. Infants stay seated.
+
 The active chronicle uses original layered pixel artwork for the current region,
 race and life stage. Everyday clothes follow the primary occupation. Magic or
 sword focus uses training clothes and the selected discipline's earned capped

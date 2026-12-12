@@ -22,16 +22,6 @@
   image-rendering: pixelated;
   pointer-events: none;
 }
-.pixel-hero {
-  left: 66%;
-  bottom: 10px;
-  transform: translateX(-50%);
-}
-.pixel-effect {
-  left: calc(66% + 32px);
-  bottom: 30px;
-  transform: translateX(-50%);
-}
 .pixel-scene .scene-shade {
   background: linear-gradient(
     90deg,
@@ -92,23 +82,7 @@
     background-position-x: var(--pixel-end);
   }
 }
-@media (min-width: 1700px) {
-  .pixel-hero {
-    bottom: 28px;
-  }
-  .pixel-effect {
-    bottom: 48px;
-  }
-}
 @media (max-width: 650px) {
-  .pixel-hero {
-    left: 74%;
-    bottom: 24px;
-  }
-  .pixel-effect {
-    left: calc(74% + 20px);
-    bottom: 44px;
-  }
   .pixel-scene .scene-caption {
     max-width: 53%;
     bottom: 52px;
@@ -209,13 +183,8 @@
   padding: 8px 12px;
   border-radius: 4px;
 }
-.pixel-performer .pixel-hero {
-  left: 50%;
-  bottom: 0;
-}
-.pixel-performer .pixel-effect {
-  left: calc(50% + 32px);
-  bottom: 20px;
+.pixel-performer .pixel-layer {
+  inset: 0;
 }
 .pixel-footer {
   position: relative;
