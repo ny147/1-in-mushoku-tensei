@@ -233,11 +233,10 @@ describe("browser section navigation", () => {
     fireEvent.change(screen.getByRole("textbox", { name: /Your name/ }), {
       target: { value: "NextLife" },
     });
-    fireEvent.change(screen.getByRole("combobox", { name: "Initial magic practice" }), {
-      target: { value: "water" },
-    });
+    fireEvent.click(screen.getByRole("radio", { name: "Water" }));
     fireEvent.click(screen.getByRole("button", { name: "Begin a new life" }));
     expect(loadGame(localStorage).data.active).toEqual(life);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Keep my current life" }));
     const push = vi.spyOn(history, "pushState");
     fireEvent.click(
       screen.getByRole("button", { name: "Leave this life and begin again" }),

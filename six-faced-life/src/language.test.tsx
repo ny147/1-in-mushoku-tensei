@@ -25,9 +25,7 @@ afterEach(() => {
 });
 
 function selectThaiBirthPractice() {
-  fireEvent.change(screen.getByRole("combobox", { name: "การฝึกเวทแรกเริ่ม" }), {
-    target: { value: "water" },
-  });
+  fireEvent.click(screen.getByRole("radio", { name: "น้ำ" }));
 }
 
 describe("new-life language ownership", () => {

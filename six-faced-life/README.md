@@ -51,8 +51,9 @@ When starting a new life, choose a birth year from K397 to K427 or leave
 when world events occur and appears on your birth record.
 
 Choose your first magic practice from water, fire, earth, wind, and healing.
-It appears on the birth record and is saved as your starting discipline. From
-age eight you can change your discipline without losing prior XP or spells.
+Select a discipline to preview its first spell. You can compare all five before
+starting. Your choice appears on the birth record. From age eight you can change
+your discipline without losing prior XP or spells.
 
 King-tier magic and higher require at least one credited year at Ranoa
 University. The credit carries forward after leaving or re-enrolling. Magic
@@ -212,7 +213,7 @@ birth pools, event registry, progression and random draw order. They are not
 converted into expanded lives. See the [specification](../docs/superpowers/specs/2026-10-25-life-simulation-expansion-design.md)
 and [verification report](../docs/verification/life-simulation-expansion.md).
 
-- Choose **English** or **ไทย** in the new-life form. The form previews that language before creation; the choice stays with that life through reload and archived retrospectives. Existing lives without a language remain English. Canceling setup preserves the current life, and replacing an unfinished life still requires confirmation.
+- Choose **English** or **ไทย** in the new-life header. Switching languages keeps your draft intact. The choice stays with that life through reload and archived retrospectives. Existing lives without a language remain English. Canceling setup preserves the current life, and replacing an unfinished life still requires confirmation.
 - Thai covers story events and choices, chronicle entries, spells/careers/world information, help, accessibility labels and save-recovery messages. Personal names remain as entered or generated. Mixed-language past lives show their language; opening one uses its own language, and returning restores the active language.
 - Begin a new life, optionally supplying a name and birthplace.
 - Open the birth record and make your first memory-driven choice.

@@ -1,3 +1,21 @@
+# New-life setup and birth record — 2026-12-12
+
+`codex/life-opening-ux` moves the language selector to the header and shows
+five keyboard-selectable magic disciplines with first-spell previews. The
+birth record highlights the character’s name under the painted greeting.
+Replacing an unfinished life focuses **Keep my current life** first. The
+simulation and save format are unchanged. The separate Chronicle comfort
+work was outside the fetched base `9a02b46` and is not part of this change.
+
+All 895 tests in 103 files passed. The production build passed with Vite’s
+existing chunk-size advisory. Isolated Chrome on port 5212 covered English
+and Thai, required selection, simulated touch, arrow keys, changing language,
+confirmation and cancellation, long names, the household disclosure, reload
+at birth and at a pending decision, and a manual outcome. At 390 × 844 the
+full start button fit with all five previews in either language. Sampled
+widths from 320 to 1700 CSS pixels had no horizontal overflow or console
+errors. Physical devices and screen readers were not tested.
+
 # Orsted’s missing wagon — 2026-12-06
 
 `codex/orsted-missing-wagon` adds a manual follow-up in **Optional activities**

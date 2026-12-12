@@ -4,10 +4,17 @@ import { expandedLabel } from "../i18n/expanded";
 import {
   ArrowRight,
   Calendar,
+  Check,
   Dices,
+  Droplet,
+  Flame,
+  HeartPulse,
+  Languages,
   Leaf,
   MapPin,
+  Mountain,
   Sparkles,
+  Wind,
 } from "lucide-react";
 import { useState } from "react";
 import { MAX_BIRTH_YEAR, MIN_BIRTH_YEAR } from "../game/expanded/balance";
@@ -21,22 +28,49 @@ const birthYears = Array.from(
   (_, index) => MIN_BIRTH_YEAR + index,
 );
 
+const disciplines = {
+  water: { icon: Droplet, label: "Water" },
+  fire: { icon: Flame, label: "Fire" },
+  earth: { icon: Mountain, label: "Earth" },
+  wind: { icon: Wind, label: "Wind" },
+  healing: { icon: HeartPulse, label: "Healing" },
+};
+
+export function SetupLanguage({ onChange }: { onChange: (language: Language) => void }) {
+  const { language, t } = useI18n();
+  const help = t("You can switch languages in your chronicle while playing.");
+  return (
+    <div className="setup-language">
+      <span id="life-language-help">{help}</span>
+      <div className="select-wrap">
+        <Languages size={17} aria-hidden="true" />
+        <select
+          aria-label="Language / ภาษา"
+          aria-describedby="life-language-help"
+          id="life-language"
+          value={language}
+          onChange={(event) => onChange(event.target.value as Language)}
+        >
+          <option value="en" lang="en">English</option>
+          <option value="th" lang="th">ไทย</option>
+        </select>
+      </div>
+    </div>
+  );
+}
+
 export function NewLife({
   onCreate,
   activeName,
   onCancel,
   saved = true,
-  language = "en",
-  onLanguageChange,
 }: {
   onCreate: (name: string, region: RegionId | undefined, language: Language, birthYear: number | undefined, magicPractice: MagicSchool) => void;
   activeName?: string;
   onCancel: () => void;
   saved?: boolean;
-  language?: Language;
-  onLanguageChange?: (language: Language) => void;
 }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const hasActive = activeName !== undefined;
 
   const [name, setName] = useState("");
@@ -44,6 +78,8 @@ export function NewLife({
   const [birthYear, setBirthYear] = useState("");
   const [magicPractice, setMagicPractice] = useState<MagicSchool | "">("");
   const [replace, setReplace] = useState(false);
+  const firstSpell = magicPractice && MAGIC_SCHOOLS[magicPractice].spells[0];
+
   return (
     <div className="new-life page-enter">
       <div className="opening-art">
@@ -67,12 +103,12 @@ export function NewLife({
         </div>
         <span className="art-credit">{t("An imagined corner of Asura")}</span>
       </div>
+      <h1 className="opening-title" id="page-title" tabIndex={-1}>
+        {t("A new world.")}
+        <br />
+        <span>{t("A second chance.")}</span>
+      </h1>
       <div className="opening-copy">
-        <h1 id="page-title" tabIndex={-1}>
-          {t("A new world.")}
-          <br />
-          <span>{t("A second chance.")}</span>
-        </h1>
         <p className="opening-description">
           {t("You remember a life before this one.")}
           <br />
@@ -95,27 +131,6 @@ export function NewLife({
             );
           }}
         >
-          <label htmlFor="life-language">Language / ภาษา</label>
-          <select
-            id="life-language"
-            value={language}
-            aria-describedby="life-language-help"
-            onChange={(event) =>
-              onLanguageChange?.(event.target.value as Language)
-            }
-          >
-            <option value="en" lang="en">
-              English
-            </option>
-            <option value="th" lang="th">
-              ไทย
-            </option>
-          </select>
-          <p id="life-language-help" className="language-help">
-            {t(
-              "You can switch languages in your chronicle while playing.",
-            )}
-          </p>
           <label htmlFor="name">
             {t("Your name ")}
             <span>{t("optional")}</span>
@@ -128,70 +143,85 @@ export function NewLife({
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
-          <label htmlFor="birthplace">{t("Where your story begins")}</label>
-          <div className="select-wrap">
-            <MapPin size={16} />
-            <select
-              id="birthplace"
-              value={region}
-              onChange={(e) => setRegion(e.target.value)}
-            >
-              <option value="">{t("Let fate decide")}</option>
-              {Object.entries(REGIONS).map(([id, r]) => (
-                <option value={id} key={id}>
-                  {t(r.name)}
-                </option>
-              ))}
-            </select>
+          <div className="birth-fields">
+            <div>
+              <label htmlFor="birthplace">{t("Birthplace")}</label>
+              <div className="select-wrap">
+                <MapPin size={16} aria-hidden="true" />
+                <select
+                  id="birthplace"
+                  value={region}
+                  onChange={(event) => setRegion(event.target.value)}
+                >
+                  <option value="">{t("Let fate decide")}</option>
+                  {Object.entries(REGIONS).map(([id, r]) => (
+                    <option value={id} key={id}>{t(r.short)}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label htmlFor="birth-year">{t("Birth year")}</label>
+              <div className="select-wrap">
+                <Calendar size={16} aria-hidden="true" />
+                <select
+                  id="birth-year"
+                  value={birthYear}
+                  onChange={(event) => setBirthYear(event.target.value)}
+                >
+                  <option value="">{t("Let fate decide")}</option>
+                  {birthYears.map((year) => (
+                    <option value={year} key={year}>K{year}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </div>
-          <label htmlFor="birth-year">{t("Birth year")}</label>
-          <div className="select-wrap">
-            <Calendar size={16} aria-hidden="true" />
-            <select
-              id="birth-year"
-              value={birthYear}
-              onChange={(event) => setBirthYear(event.target.value)}
-            >
-              <option value="">{t("Let fate decide")}</option>
-              {birthYears.map((year) => (
-                <option value={year} key={year}>
-                  K{year}
-                </option>
-              ))}
-            </select>
-          </div>
-          <label htmlFor="birth-magic-practice">{t("Initial magic practice")}</label>
-          <div className="select-wrap">
-            <Sparkles size={16} aria-hidden="true" />
-            <select
-              id="birth-magic-practice"
-              value={magicPractice}
-              required
-              aria-describedby="birth-magic-practice-help"
-              onChange={(event) => {
-                setMagicPractice(SCHOOL_IDS.find((id) => id === event.target.value) ?? "");
-              }}
-            >
-              <option value="" disabled>{t("Choose a magic discipline")}</option>
-              {SCHOOL_IDS.map((id) => (
-                <option value={id} key={id}>{t(MAGIC_SCHOOLS[id].name)}</option>
-              ))}
-            </select>
-          </div>
-          <p id="birth-magic-practice-help" className="language-help">
-            {t("You can switch disciplines from age eight.")}
-          </p>
           <p className="fate-note">
-            <Dices size={16} />{" "}
-            {t(" Your family, race, and gifts are drawn by fate.")}
+            <Dices size={16} aria-hidden="true" />
+            {t("Your family, race, and gifts are drawn by fate.")}
           </p>
-          {saved && (
+          <fieldset className="birth-practice" aria-describedby="birth-magic-practice-help">
+            <legend>{t("Initial magic practice")} <span>{t("Required")}</span></legend>
+            <div className="discipline-options">
+              {SCHOOL_IDS.map((id) => {
+                const { icon: Icon, label } = disciplines[id];
+                return (
+                  <label key={id}>
+                    <input
+                      type="radio"
+                      name="birth-magic-practice"
+                      value={id}
+                      required
+                      checked={magicPractice === id}
+                      onChange={() => setMagicPractice(id)}
+                    />
+                    <Icon size={23} strokeWidth={1.7} aria-hidden="true" />
+                    {t(label)}
+                    {magicPractice === id && (
+                      <Check className="practice-check" size={13} strokeWidth={3} aria-hidden="true" />
+                    )}
+                  </label>
+                );
+              })}
+            </div>
+            <p className="spell-preview" aria-live="polite">
+              {firstSpell ? (
+                <>
+                  <strong>{t("First spell")} · {t(firstSpell.name)}</strong>{" "}
+                  {t(firstSpell.description)}
+                </>
+              ) : t("Choose a discipline to see its first spell.")}
+            </p>
+            <p id="birth-magic-practice-help">
+              {t("You can switch disciplines from age eight.")}
+            </p>
+          </fieldset>
+          {saved && hasActive && (
             <p className="setup-save-note">
               {activeName
                 ? t("{name} is saved in this browser.", { name: activeName })
-                : t(hasActive
-                  ? "Your unfinished life is saved in this browser."
-                  : "Your life will be saved in this browser.")}
+                : t("Your unfinished life is saved in this browser.")}
             </p>
           )}
           {replace && (
@@ -199,7 +229,7 @@ export function NewLife({
               {t(
                 "Beginning again replaces your unfinished life. Completed lives stay in your archive.",
               )}
-              <button type="button" className="text-button" onClick={onCancel}>
+              <button type="button" className="text-button" autoFocus onClick={onCancel}>
                 {t("Keep my current life")}
               </button>
             </div>
@@ -218,6 +248,11 @@ export function NewLife({
             >
               {t("Return to your chronicle")}
             </button>
+          )}
+          {saved && !hasActive && (
+            <p className="setup-save-note">
+              {t("Your life will be saved in this browser.")}
+            </p>
           )}
         </form>
       </div>
@@ -242,13 +277,14 @@ export function BirthRecord({
         <Landscape
           alt={t("A peaceful village in an original fantasy landscape")}
         />
+        <div className="birth-greeting">
+          <h1 id="page-title" tabIndex={-1}>
+            {t("Welcome back to the world.")}
+          </h1>
+          <p>{t("A different sky. The same soul.")}</p>
+        </div>
       </div>
       <div className="birth-paper">
-        <Sparkles className="birth-spark" size={26} strokeWidth={1.2} />
-        <h1 id="page-title" tabIndex={-1}>
-          {t("Welcome back to the world.")}
-        </h1>
-        <p className="birth-subtitle">{t("A different sky. The same soul.")}</p>
         <div className="birth-name">
           {life.name} {life.surname}
         </div>

@@ -58,7 +58,9 @@ eligible existing prospect. The marriage uses the ordinary family records.
 - The birth record places the chronicle action before the origins and household
   disclosure. It keeps identity, known aptitude or assessment state, and any
   immediate survival, material or household liability warning in view.
-- New-life setup requires one of five initial magic disciplines. The birth
+- New-life setup requires one of five initial magic disciplines. The player
+  can preview each first spell without learning it or changing a save. The
+  language selector in the header preserves the other draft fields. The birth
   record shows the choice and the character uses it for early practice. Players
   may switch disciplines from age eight and keep progress in each school.
 - King-tier magic, Emperor and God require at least one credited year of Ranoa
@@ -75,7 +77,8 @@ eligible existing prospect. The marriage uses the ordinary family records.
   explain their opening conditions, and creditor-service review appears for an
   active contract. A pending decision offers a jump back to the choice.
 - Empty setup explains browser-local saving. Replacement setup names the saved
-  unfinished life when possible and still requires confirmation. Storage failures
+  unfinished life when possible and still requires confirmation. Keyboard focus
+  moves to **Keep my current life** when the warning appears. Storage failures
   show a retry action.
 - The World atlas places six playable regions and ten geographic labels on the
   reference-informed map. The **You** pin follows the character’s current region
