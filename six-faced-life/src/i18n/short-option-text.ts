@@ -3,6 +3,18 @@ import { shortDecisionText } from "./short-decision-text";
 
 const optionSummaries: Record<Language, Map<string, string>> = {
   en: new Map([
+    ["Ask the driver to take the medicine straight to the settlement clinic. The person who diverted it may go unidentified.", "Clinic gets medicine. The culprit may stay unknown."],
+    ["Let the wagon continue so you can find who diverted it. The clinic will miss tonight’s delivery.", "Trace the culprit. No medicine tonight."],
+    ["Leave the assignment open for later.", "Keep the case open."],
+    ["Requires Stone Wall. Reinforce the bank so the bridge can stay open.", "Requires Stone Wall. Keep bridge open."],
+    ["Requires Healing Touch. Treat the injured traveler while the crossing closes.", "Requires Healing Touch. Treat injury. Bridge closes."],
+    ["Take the longer path to an upstream footbridge. No spell is required.", "Upstream detour. No spell needed."],
+    ["Defer this choice and keep your progress.", "Keep progress."],
+    ["No payment; existing progress remains.", "Free. Keep progress."],
+    ["Review regional teachers, requirements and one-time fees.", "Local mentors, terms and fees."],
+    ["No job change or payment yet.", "Preview only"],
+    ["Your choice is recorded. Time has not advanced.", "Recorded. No time passes."],
+    ["Spent fees stay spent. Unused loans cancel debt; unused family and personal funds go back to their owners.", "Spent fees final. Unused loans cancel, unused funds return to payers."],
     ["You leave this opportunity for another time.", "Leave this open for later."],
     ["You listen, learn and begin to belong.", "Listen and learn about your new home."],
     ["Curiosity becomes a small daily practice.", "Practice sensing mana daily."],
@@ -57,6 +69,16 @@ const optionSummaries: Record<Language, Map<string, string>> = {
     ["Paid or part-time training leads to ordinary work.", "Train for ordinary work full- or part-time."],
   ]),
   th: new Map([
+    ["ขอให้คนขับนำยาไปส่งที่สถานรักษาของชุมชนทันที คุณอาจไม่ได้รู้ว่าใครสั่งเปลี่ยนเส้นทาง", "ส่งยาให้ทัน แต่อาจไม่รู้ตัวคนสั่ง"],
+    ["ปล่อยให้เกวียนเดินทางต่อเพื่อสืบว่าใครสั่งเปลี่ยนเส้นทาง สถานรักษาจะไม่ได้รับยาในคืนนี้", "สืบหาคนสั่ง คืนนี้สถานรักษาจะไม่ได้ยา"],
+    ["เก็บภารกิจนี้ไว้ตัดสินใจภายหลัง", "เก็บภารกิจไว้"],
+    ["ต้องเรียนรู้เวทกำแพงหิน ใช้เวทค้ำตลิ่งเพื่อให้สะพานยังเปิดใช้ได้", "ต้องมีเวทกำแพงหิน เปิดสะพานต่อ"],
+    ["ต้องเรียนรู้เวทสัมผัสเยียวยา รักษานักเดินทางที่บาดเจ็บขณะปิดทางข้าม", "ต้องมีเวทสัมผัสเยียวยา รักษาคนเจ็บ ปิดสะพาน"],
+    ["เดินอ้อมไปยังสะพานคนเดินเหนือน้ำ ใช้เส้นทางนี้ได้โดยไม่ต้องร่ายเวท", "อ้อมทางเหนือน้ำ ไม่ต้องใช้เวท"],
+    ["เลื่อนไว้ก่อนได้ เก็บความก้าวหน้าเดิม", "คงความก้าวหน้า"],
+    ["ไม่จ่ายเงิน เก็บความก้าวหน้าเดิมไว้", "ฟรี คงความก้าวหน้า"],
+    ["ยังไม่เปลี่ยนงานหรือจ่ายเงิน", "ดูข้อมูลเท่านั้น"],
+    ["บันทึกการตัดสินใจแล้ว เวลาไม่ได้เดินไปข้างหน้า", "บันทึกแล้ว เวลาไม่เดิน"],
     ["คุณเก็บโอกาสนี้ไว้พิจารณาในวันหน้า", "เก็บไว้เลือกภายหลัง"],
     ["คุณฟัง เรียนรู้ และค่อย ๆ ผูกพันกับบ้านใหม่", "ฟังและเรียนรู้เรื่องบ้านใหม่"],
     ["ความอยากรู้กลายเป็นการฝึกเล็ก ๆ ในแต่ละวัน", "ฝึกสัมผัสมานาทุกวัน"],
@@ -116,6 +138,9 @@ const optionSummaries: Record<Language, Map<string, string>> = {
 // outside a matched phrase stay in the description.
 const phrases: Record<Language, readonly (readonly [string, string])[]> = {
   en: [
+    ["Requires Healing Touch. Treat the most urgent patient while the other families wait.", "Requires Healing Touch. Urgent case first."],
+    ["Buy supplies with your own silver so the staff can see more patients.", "Spend personal silver to treat more patients."],
+    ["Ask volunteers to help the staff manage the queue. The work takes longer and costs no silver.", "Free but slower."],
     ["If any house funds are spent, one full year of local house service is due after completion or withdrawal. Unused house silver returns to that house.", "Spend any house funds: owe 1 full local service year after finishing or withdrawing. Unused silver returns to the house."],
     ["payable only at boarding.", "pay only on boarding."],
     ["chance to survive under permanent exile. Failure means immediate death.", "survival in permanent exile; failure means immediate death."],
@@ -145,11 +170,11 @@ const phrases: Record<Language, readonly (readonly [string, string])[]> = {
     ["On failure: no reward or cost refund", "Failure: no reward or refund"],
     ["silver once; train one eligible year, then manually pass the guaranteed trial.", "silver once; 1 eligible year, then a manual, guaranteed pass."],
     ["Service replaces ordinary work without a wage and restores petition access. Illness, custody, creditor service and full-time study defer the deadline.", "Unpaid service replaces work and restores petitions. Illness, custody, creditor service or full-time study delays the deadline."],
-    ["Credit starts in the next eligible elapsed year, not on acceptance. Study, illness, relocation or changing jobs pauses service. Early exit preserves earned credit; the unpaid balance becomes affordable instalments, with no exit fee.", "Credit starts next eligible year. Study, illness, moving or changing jobs pauses service. Leave early: keep credit, repay the balance in affordable instalments, no exit fee."],
-    ["Hardship and university pause payment. Savings are not taken.", "Hardship or university pauses payments. Savings stay yours."],
-    ["No personal savings or nonexistent assets are seized.", "No savings or nonexistent assets seized."],
   ],
   th: [
+    ["ต้องเรียนรู้เวทสัมผัสเยียวยา รักษาผู้ป่วยที่อาการหนักที่สุดก่อน ขณะที่ครอบครัวอื่นยังรออยู่", "ต้องมีเวทสัมผัสเยียวยา รักษารายด่วนก่อน"],
+    ["ออกเงินซื้อเวชภัณฑ์เพื่อให้เจ้าหน้าที่ดูแลผู้ป่วยได้มากขึ้น", "ใช้เงินส่วนตัวช่วยคนไข้เพิ่ม"],
+    ["ขอให้อาสาสมัครช่วยเจ้าหน้าที่จัดคิว วิธีนี้ใช้เวลานานขึ้นและไม่เสียเงิน", "ฟรีแต่ช้ากว่า"],
     ["หากใช้เงินตระกูลไปแล้ว ต้องรับงานให้ตระกูลในท้องถิ่นหนึ่งปีเต็มหลังจบหรือถอนตัว เงินที่ยังไม่ได้ใช้จะคืนตระกูลเดิม", "ใช้เงินตระกูลเมื่อใด ต้องรับใช้ในท้องถิ่น 1 ปีเต็มหลังจบหรือถอนตัว เงินที่เหลือคืนตระกูลเดิม"],
     ["จ่ายเมื่อขึ้นเรือเท่านั้น", "จ่ายเฉพาะตอนขึ้นเรือ"],
     ["หากพลาดจะเสียชีวิตทันที", "พลาดคือตายทันที"],
@@ -179,9 +204,6 @@ const phrases: Record<Language, readonly (readonly [string, string])[]> = {
     ["หากล้มเหลว ไม่ได้รางวัลและไม่คืนเงิน", "ล้มเหลว: อดรางวัล ไม่คืนเงิน"],
     ["ฝึกหนึ่งปีที่เข้าเงื่อนไขแล้วทดสอบด้วยตนเอง ผ่านแน่นอนเมื่อครบเงื่อนไข", "ฝึก 1 ปีที่เข้าเกณฑ์ แล้วทดสอบเอง ผ่านแน่นอนเมื่อครบเงื่อนไข"],
     ["งานนี้แทนงานปกติโดยไม่มีค่าจ้างและคืนสิทธิยื่นคำร้อง การเจ็บป่วย ถูกคุมขัง ทำงานใช้หนี้ หรือเรียนเต็มเวลาจะเลื่อนกำหนด", "รับใช้แทนงานโดยไม่มีค่าจ้าง ได้สิทธิยื่นคำร้องคืน เจ็บป่วย ถูกขัง ทำงานใช้หนี้ หรือเรียนเต็มเวลาเลื่อนกำหนด"],
-    ["เริ่มได้เครดิตในปีที่ผ่านไปและเข้าเงื่อนไขถัดไป ไม่ใช่ทันทีที่รับสัญญา การเรียน เจ็บป่วย ย้ายถิ่นหรือเปลี่ยนงานพักสัญญา ออกก่อนครบสัญญายังคงเครดิตที่ได้ หนี้ที่ยังไม่ชำระเปลี่ยนเป็นผ่อนตามกำลัง ไม่มีค่าธรรมเนียมออกจากสัญญา", "เริ่มลดหนี้ปีถัดไปที่เข้าเกณฑ์ พักเมื่อเรียน เจ็บป่วย ย้ายถิ่นหรือเปลี่ยนงาน ออกก่อนยังคงเครดิต ผ่อนยอดค้างตามกำลัง ไม่มีค่าออก"],
-    ["พักเมื่อเดือดร้อนหรือเรียนมหาวิทยาลัย ไม่หักเงินออมเดิม", "เดือดร้อนหรือเรียนมหาวิทยาลัยพักหนี้ ไม่หักเงินออม"],
-    ["ไม่ยึดเงินออมส่วนตัวหรือทรัพย์สินที่ไม่มีจริง", "ไม่ยึดเงินออมหรือทรัพย์ที่ไม่มีจริง"],
   ],
 };
 
@@ -195,4 +217,38 @@ export function shortOptionText(full: string, language: Language): string {
         .replace(/^Answer in K(\d+)\. No refusal is recorded\.$/, "Due K$1; no refusal.")
     : text.replace(/^จ่ายจากเงินส่วนตัว (\d+) เหรียญเพื่อทำตามคำขอ$/, "จ่ายเงินส่วนตัว $1 เหรียญเงิน")
         .replace(/^ตอบในปี K(\d+) โดย(?:ไม่ถูกนับ|ไม่นับ)ว่าปฏิเสธ$/, "ตอบ K$1 ไม่นับว่าปฏิเสธ");
+}
+
+// Only omit reviewed flavor text when the label and live effects cover the action.
+// An appended requirement or warning makes the match fail, keeping the whole line.
+const coveredByEffects = new Set([
+  "You listen, learn and begin to belong.", "คุณฟัง เรียนรู้ และค่อย ๆ ผูกพันกับบ้านใหม่",
+  "Curiosity becomes a small daily practice.", "ความอยากรู้กลายเป็นการฝึกเล็ก ๆ ในแต่ละวัน",
+  "A free lesson opens a path to study.", "บทเรียนที่ไม่ต้องเสียเงินเปิดทางสู่การศึกษา",
+  "You spend this season with your family.", "คุณใช้เวลาฤดูนี้ร่วมกับครอบครัว",
+  "Develop magic instead.", "พัฒนาเวทมนตร์แทน",
+  "You learn through repetition.", "คุณเรียนรู้ผ่านการฝึกซ้ำอย่างสม่ำเสมอ",
+  "Your demonstrated learning is recorded.", "ผลการเรียนรู้ที่คุณแสดงให้เห็นได้รับการบันทึก",
+  "You leave this opportunity for another time.", "คุณเก็บโอกาสนี้ไว้พิจารณาในวันหน้า",
+  "You begin earning a modest living from farm work.", "คุณเริ่มหาเลี้ยงชีพด้วยงานเกษตรที่ให้รายได้พอประมาณ",
+  "You take work suited to your circumstances.", "คุณรับงานที่เหมาะกับสภาพร่างกายและชีวิตของตน",
+  "The household receives a limited period of practical support.", "ครัวเรือนได้รับความช่วยเหลือด้านปัจจัยจำเป็นในช่วงเวลาจำกัด",
+  "You spend time building practical community protection.", "คุณใช้เวลาสร้างความคุ้มครองผ่านความร่วมมือในชุมชน",
+  "A teacher opens the next stage of magical instruction.", "ผู้สอนช่วยให้คุณก้าวสู่การเรียนเวทมนตร์ขั้นต่อไป",
+  "Your qualifications and the stated cost apply.", "พิจารณาค่าใช้จ่ายและเงื่อนไขก่อนตัดสินใจ",
+]);
+
+export function shortOptionDetails(
+  id: string, full: string, prompt: string, preview: string[], cost: string, language: Language,
+) {
+  const summary = shortOptionText(full, language);
+  const effects = preview.filter(effect =>
+    effect !== full && effect !== prompt && effect !== summary && effect !== cost
+  );
+  const redundant = full.trim() === prompt.trim() ||
+    (effects.length > 0 && (coveredByEffects.has(full) ||
+      (id.startsWith("expanded.opportunity.") && optionSummaries[language].has(full))));
+  const description = redundant ? "" : summary.split(" · ")
+    .filter(part => part !== cost && !effects.includes(part)).join(" · ");
+  return { description, effects };
 }

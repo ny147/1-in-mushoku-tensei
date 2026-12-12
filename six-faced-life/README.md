@@ -2,7 +2,7 @@
 
 A playable reincarnated-life simulator in the world of Mushoku Tensei, inspired by the life-simulation structure of [1 in 8 Billion](https://1in8b.life/en/).
 
-Use Text length above a choice to switch between Short and Full for the prompt, options and result. Full restores the original wording. Short uses the full wording whenever a summary is unavailable in your language. The game remembers your selection until you reopen it, then starts in Short.
+Use Text length above a choice to switch between Short and Full for the prompt, options and result. Short shows shared instructions and quotes once and keeps the costs, risks and effects visible. Full restores the original wording. Brief passages and those without a reviewed summary may read the same in both modes. The game remembers your selection until you reopen it, then starts in Short.
 
 Your original protagonist remembers another life. Discover a birthplace and family, make childhood discoveries, study magic or swordsmanship, earn a living, form relationships, travel, grow older, and begin again after an ending.
 

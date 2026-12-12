@@ -344,7 +344,10 @@ decision pauses playback. Costs and funding apply only when the player enrolls.
 
 Short is the default when the game opens. The control above the choices also
 applies to the result. English and Thai summaries cover story prompts, longer
-choices and education quotes. Full restores the original narrative and terms.
+choices, effect previews and education quotes. Short shows shared instructions
+and tuition terms once above the options. Where the label and effects already
+explain the choice, Short omits repeated prose. Costs, requirements, risks and
+debt terms remain visible. Full restores the original narrative and terms.
 Already brief choices and text without a reviewed summary use their full wording.
 
 Expanded university students can keep studying across ordinary years without annual confirmation. The Chronicle records credit, probation, and loss of enrollment. Review enrollment in Optional activities to withdraw. Graduation still requires four credited years.

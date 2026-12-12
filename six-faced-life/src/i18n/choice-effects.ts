@@ -22,6 +22,7 @@ export function choiceEffects(
   life: Life,
   choice: Choice,
   language: Language,
+  short = false,
 ): string[] {
   const text = (en: string, th: string) => effectText(language, en, th);
   const expanded = life.ruleset === "expanded-1";
@@ -41,8 +42,8 @@ export function choiceEffects(
     gains.push(prefix + effectDelta(language, statLabels[stat], gain));
   }
   for (const [key, label, kind] of [
-    ["magicXp", "Magic experience", "magic"],
-    ["swordXp", "Sword experience", "sword"],
+    ["magicXp", short && language === "en" ? "Magic XP" : "Magic experience", "magic"],
+    ["swordXp", short && language === "en" ? "Sword XP" : "Sword experience", "sword"],
   ] as const) {
     const value = choice[key] ?? 0;
     if (!value) continue;
@@ -171,6 +172,6 @@ export function choiceEffects(
       ];
     }
   }
-  const domain = expanded ? expandedChoiceEffects(life, choice, language) : [];
+  const domain = expanded ? expandedChoiceEffects(life, choice, language, short) : [];
   return [...gains, ...domain];
 }
