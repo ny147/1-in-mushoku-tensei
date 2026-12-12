@@ -1,4 +1,4 @@
-import { shortOptionText } from "../i18n/short-option-text";
+import { shortOptionDetails } from "../i18n/short-option-text";
 import { currencyUnit } from "../i18n/money";
 import { EducationProgress } from "./EducationProgress";
 import { SwordProgress } from "./SwordProgress";
@@ -394,18 +394,11 @@ export function DecisionPanel({
               const cost = choice.cost ?? 0;
               const disabled = choice.disabled || cost > life.coins;
               const fullDescription = t(choice.description);
-              const summary = mode === "short" ? shortOptionText(fullDescription, language) : fullDescription;
-              const preview = choiceEffects(life, choice, language);
+              const preview = choiceEffects(life, choice, language, mode === "short");
               const costText = cost > 0 ? t(`Costs ${cost} silver`) : "";
-              // Legacy options often list the same stat/cost in both the narrative
-              // and the live preview. Keep a single copy of each exact fact.
-              const description = mode === "short" && summary.includes(" · ")
-                ? summary.split(" · ").filter(part => part !== costText)
-                    .filter(part => !preview.includes(part)).join(" · ")
-                : summary;
-              const effects = mode === "short" && description
-                ? preview.filter(effect => effect !== choice.description && effect !== fullDescription)
-                : preview;
+              const { description, effects } = mode === "short"
+                ? shortOptionDetails(choice.id, fullDescription, t(decision.text), preview, costText, language)
+                : { description: fullDescription, effects: preview };
               return (
                 <button
                   className="choice"

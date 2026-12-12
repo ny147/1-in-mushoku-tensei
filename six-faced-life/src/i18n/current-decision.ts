@@ -14,6 +14,7 @@ import { isOrdinaryRole } from "../game/expanded/career-access";
 import { quoteSwordMentor } from "../game/expanded/sword-mentors";
 import { swordApproach } from "../game/expanded/sword-events";
 import { isSwordStyle } from "../game/expanded/sword-state";
+import { socialEffects } from "./social";
 import { swordMentorText } from "./sword";
 
 function funding(q: EducationQuote, language: Language, short: boolean): string {
@@ -32,7 +33,7 @@ function course(q: TrainingQuote, language: Language, short: boolean): string {
     const fullTime = q.mode === "full-time";
     return language === "th"
       ? `${fullTime ? "เต็มเวลา: 24 เหรียญเงินต่อปีแทนค่าจ้างและความก้าวหน้าในงาน" : "นอกเวลา: คงค่าจ้างและความก้าวหน้าในงาน ไม่มีเบี้ยเลี้ยง ถ้าไม่มีงานก็ไม่มีรายได้"} เหลือ ${q.remainingYears} ปี ฝึกได้ทุกเป้าหมายประจำปี`
-      : `${fullTime ? "Full-time: 24 silver/year replaces wages and job advancement" : "Part-time: keep job pay and advancement, no stipend or income without a job"}. ${q.remainingYears} years left with any yearly focus.`;
+      : `${fullTime ? "Full-time: 24 silver/year instead of pay and advancement" : "Part-time: keep job pay and advancement, no stipend or income without a job"}. ${q.remainingYears} years left. Any focus.`;
   }
   // Exact authored fragment, scoped to this quote; preserve duration/attendance copy.
   return courseDescription(q, language).replace(
@@ -75,8 +76,8 @@ export function currentDecisionText(
       .replace(
         ew("policy", language),
         short && q.loan === 0 && text.includes(fundingDescription(q, language)) ? "" : short ? (th
-          ? "กู้ปลอดดอกเบี้ย จ่าย 10% ของรายได้ส่วนเกินหลังหักค่าใช้จ่ายจำเป็นต่อปี (ขั้นต่ำ 1 เหรียญเงินเมื่อจ่ายไหว) พักหนี้เมื่อเดือดร้อนหรือเรียนมหาวิทยาลัย ไม่หักเงินออม"
-          : "Interest-free: repay 10% of annual earned surplus after necessities (min. 1 silver if affordable). Hardship or university pauses repayment. Savings stay yours.")
+          ? "ไร้ดอกเบี้ย จ่าย 10% ของรายได้ต่อปีหลังหักรายจ่ายจำเป็น (ขั้นต่ำ 1 เหรียญเงินถ้าไหว) พักเมื่อเดือดร้อนหรือเรียนมหาวิทยาลัย ไม่แตะเงินออม"
+          : "Interest-free. Repay 10% of yearly earnings after needs (min. 1 silver if affordable). Pauses for hardship or university. Savings safe.")
           : ew("policy", language).replace(
           th ? "1 เหรียญเมื่อ" : "1 coin when",
           th ? "1 เหรียญเงินเมื่อ" : "1 silver when",
@@ -124,6 +125,14 @@ export function currentDecisionText(
       let label = adapt(c.label),
         description = adapt(c.description);
       const action = c.id.split(".")[2];
+      if (short && key === "parental-debt" &&
+          (action === "accept" || action === "service" || action === "refuse")) {
+        // Replace the quote only. Keep any appended start-paused warning.
+        description = description.replace(
+          socialEffects(life, action, language),
+          socialEffects(life, action, language, true),
+        );
+      }
       if (quote && action === "enroll-loan" && quote.loan > 0)
         label = th
           ? `กู้ ${moneyText(quote.loan, language)}และ${key === "university" ? "เข้าเรียนมหาวิทยาลัย" : "เริ่มฝึก"}`

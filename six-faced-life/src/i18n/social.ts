@@ -213,6 +213,7 @@ export function socialEffects(
   life: ExpandedLife,
   action: "accept" | "service" | "refuse" | "exit",
   language: Language,
+  short = false,
 ): string {
   const d = life.expansion.social?.debt;
   if (!d)
@@ -233,6 +234,17 @@ export function socialEffects(
       bonds = parents.length
         ? Math.min(PARENTAL_DEBT.refusalBonds, life.stats.bonds)
         : 0;
+    if (short) {
+      const years = `K${year + 1}–K${year + PARENTAL_DEBT.refusalHousingYears}`;
+      const relationship = life.expansion.social!.household.relationship;
+      const change = `${relationship} → ${parents.length ? PARENTAL_DEBT.refusalRelationship : relationship}`;
+      const affected = `${parents.length}${names ? " · " + names : ""}`;
+      return words(
+        language,
+        `Household keeps ${m} debt. Lose tenancy security. Shelter +${PARENTAL_DEBT.refusalHousingCost} silver/year (${years}, ${home} only). Parents affected ${affected}. Household ties ${change}. Bonds −${bonds}. Savings safe.`,
+        `ครอบครัวยังเป็นหนี้ ${m} เสียหลักประกันบ้าน ค่าที่พัก +${PARENTAL_DEBT.refusalHousingCost} เหรียญเงิน/ปี (${years} เฉพาะ${home}) กระทบพ่อแม่ ${affected} ความสัมพันธ์ในบ้าน ${change} ความผูกพัน −${bonds} ไม่หักเงินออม`,
+      );
+    }
     return words(
       language,
       `No personal debt. Household liability ${m} remains. Tenancy security is lost; shelter +${PARENTAL_DEBT.refusalHousingCost} silver/year in K${year + 1}–K${year + PARENTAL_DEBT.refusalHousingYears} only while living in ${home}. ${parents.length} living parents affected${names ? `: ${names}` : ""}; household relationship ${life.expansion.social!.household.relationship} → ${parents.length ? PARENTAL_DEBT.refusalRelationship : life.expansion.social!.household.relationship}. Bonds −${bonds}. No personal savings or nonexistent assets are seized.`,
@@ -253,6 +265,11 @@ export function socialEffects(
         debtServiceSupport(life, year) - PARENTAL_DEBT.serviceBasicSupport,
         language,
       );
+    if (short) return words(
+      language,
+      `Personal debt ${m}. Laborer in ${region} for ${quote.requiredYears} eligible years. From next eligible year, credit up to ${quote.annualCredit} silver/year capped at balance. Yearly in-kind needs: ${basic} + ${dependants} for current dependants. No wages or stipend. Study, illness, moving or job change pauses service. Free exit. Keep credit, repay rest as affordable.`,
+      `รับหนี้ ${m} เป็นกรรมกรใน${region} ${quote.requiredYears} ปีที่เข้าเกณฑ์ เริ่มปีถัดไปที่เข้าเกณฑ์ ลดปีละไม่เกิน ${quote.annualCredit} เหรียญเงินหรือยอดค้าง รับของจำเป็นปีละ ${basic} + ผู้พึ่งพาปัจจุบัน ${dependants} ไม่มีค่าจ้างหรือเบี้ยเลี้ยง พักเมื่อเรียน ป่วย ย้ายหรือเปลี่ยนงาน ออกฟรี คงเครดิต ผ่อนที่เหลือตามกำลัง`,
+    );
     return words(
       language,
       `Accept ${m} personally. ${quote.requiredYears} eligible years at up to ${quote.annualCredit} silver debt credit/year, final credit capped. Laborer work in ${region}. Per eligible year: ${basic} of basic necessities + ${dependants} of dependant necessities at your current household size, supplied in kind; no cash wages or stipend. Credit starts in the next eligible elapsed year, not on acceptance. Study, illness, relocation or changing jobs pauses service. Early exit preserves earned credit; the unpaid balance becomes affordable instalments, with no exit fee.`,
@@ -265,6 +282,11 @@ export function socialEffects(
       `Keep completed service credit. Remaining ${m} becomes affordable instalments; no fee.`,
       `คงเครดิตทำงานที่สำเร็จไว้ หนี้ที่เหลือ ${m} เปลี่ยนเป็นผ่อนตามกำลัง ไม่มีค่าธรรมเนียม`,
     );
+  if (short) return words(
+    language,
+    `Fixed personal debt ${m}, no interest. Shared 10% of earnings after needs and dependants. Education loans first, min. 1 silver if affordable. Pauses for hardship or university. Savings safe.`,
+    `รับหนี้คงที่ ${m} ไร้ดอกเบี้ย ผ่อนรวม 10% ของรายได้หลังหักค่าจำเป็นและผู้พึ่งพา จ่ายกู้เรียนก่อน ขั้นต่ำ 1 เหรียญเงินถ้าไหว พักเมื่อเดือดร้อนหรือเรียนมหาวิทยาลัย ไม่หักเงินออม`,
+  );
   return words(
     language,
     `Accept ${m} as fixed personal debt, interest-free. One shared 10% earned-surplus repayment budget after necessities and dependants; education loans first, at least 1 silver when affordable. Hardship and university pause payment. Savings are not taken.`,
