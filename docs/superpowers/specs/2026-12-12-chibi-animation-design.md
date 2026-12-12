@@ -4,9 +4,17 @@
 
 **Confirmed on 12 December 2026** — Redraw the hero and family together. Keep regional scenery unchanged. Use very cute chibi proportions with a huge head and tiny legs. Follow **row A** for movement. The technical details below are proposed for implementation. No runtime change has shipped with this spec.
 
+## Character style — Mushoku Tensei pixel art
+
+![Family style study with stepped hair, rectangular eyes, small cloaks and two distinct boots per person.](assets/2026-12-12-chibi-family.png)
+
+Use the player's second reference for appearance. This generated study translates it into original characters for Six-Faced Life. Draw broad, stair-stepped locks around a large open face. Set narrow jewel-colored eyes under horizontal charcoal lashes. Omit the nose and mouth at rest. Let the eyes close into happy arcs during a cheer. Keep clothing readable through simple blocks of color and a small identifying detail such as a clasp. The example hair colors and cloaks can vary by character and occupation.
+
+## Motion only — row A
+
 ![Three motion studies. In the selected top row the hero blinks with planted feet, crouches and makes a small joyful hop.](assets/2026-12-12-chibi-motion.png)
 
-The generated study shows key poses. Only the top row applies. The columns compare two separate activities. Keep the bold square outlines and simple color blocks from the user's reference. Draw original fantasy people for this game. Leave the paper texture, labels and comparison lines out of the sprites.
+Read the top row for foot contact, crouch and jump height. The columns compare two separate activities. Keep the family study's faces, proportions and palette throughout. Redraw each pose on the pixel grid. Leave paper texture, labels and comparison lines out of the sprites.
 
 ## What needs fixing
 
@@ -16,7 +24,7 @@ Inspect the bare pose, dressed pose, final composite and browser frame separatel
 
 ## Drawing and movement
 
-Use a 32×32 logical grid enlarged by nearest neighbor into the existing 64×64 transparent cell. One logical pixel spans four CSS pixels at the current 128px display size. Keep a one-logical-pixel clear border. Use flat opaque clusters, a dark warm outline one logical pixel thick, two or three tones per material and clear eye highlights. Check contrast against all six landscapes.
+Use a 32×32 logical grid enlarged by nearest neighbor into the existing 64×64 transparent cell. One logical pixel spans four CSS pixels at the current 128px display size. Keep a one-logical-pixel clear border. Use flat opaque clusters, a charcoal outline one logical pixel thick and two or three tones per material. Check that the eyes, hair silhouette and separate boots remain legible against all six landscapes.
 
 Start with a 24-pixel-tall standing adult, about 14 pixels of head including hair, six of torso and four of legs and boots. Leave at least one clear pixel between the boots in front-facing idle. Adapt height, hair, ears, clothing and posture for each race and age. Preserve the distinct adult and elder spouse designs. Babies can be bundled or seated. Keep both leg shapes readable where the pose exposes them.
 
