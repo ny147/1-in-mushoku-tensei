@@ -1,3 +1,23 @@
+# Chibi animation spec — 2026-12-12
+
+Branch `codex/pixel-animation-spec`, [PR #79](https://github.com/ny147/1-in-mushoku-tensei/pull/79)
+to main. Commit `063e20e` contains the [spec](docs/superpowers/specs/2026-12-12-chibi-animation-design.md)
+and comparison art. The user selected row A, gentle idle and bouncy actions,
+for the huge-headed, tiny-legged hero and family. Keep regional backgrounds.
+Grid, timing details and export approach are proposals. No runtime edits.
+
+Verified a 16px lower-body shift in Human adult idle, manifest coverage,
+paths, npm scripts, links, PNG integrity and spec diff whitespace. The exact
+missing-leg case remains unconfirmed. No blocker for docs. Tests, build and
+browser QA deferred to implementation. No publication.
+
+Next implementation step after manual merge and task branch setup — reproduce
+the drift in a failing registration test and build the Human adult farmer
+idle, walk and celebration pilot with spouse and child idle before batch export.
+
+Usage at 11:53 Bangkok, 12 Dec — five-hour 22% remaining (reset 16:23 today),
+weekly 88% remaining (reset 11:23 on 19 Dec).
+
 # New-life setup and birth record — 2026-12-12
 
 `codex/life-opening-ux` moves the language selector to the header and shows
