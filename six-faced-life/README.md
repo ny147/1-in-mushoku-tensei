@@ -297,6 +297,22 @@ decision hides the scene to keep the story visible. Failed or still-loading art
 uses the original painted landscape as a complete fallback. The new-life cover shows an original traveler crossing the wheat fields of Asura at sunset. The birth record keeps the countryside panorama. Archive previews have no live scene.
 
 
+### Rebuilding the Chronicle sprites
+
+The PNGs are checked in. To change them, edit the original tiles in
+`scripts/chibi.py` or the shared poses in `scripts/pixel_registration.py`.
+From this app directory with Python and Pillow (verified with 11.3.0), run
+
+```sh
+python scripts/prepare-pixel-wardrobe.py
+python scripts/test_pixel_registration.py
+```
+
+The exporter rebuilds characters, outfits, rank trim, partners, effects and
+their manifest entries together. Keep the clip order in sync with
+`src/components/life-scene/assets.ts`. Regional art and ambient scenery
+have separate exporters. See the [animation spec](../docs/superpowers/specs/2026-12-12-chibi-animation-design.md).
+
 ## Six career paths
 
 Expanded lives now browse six paths: Farming/everyday work, Trade, Martial service,

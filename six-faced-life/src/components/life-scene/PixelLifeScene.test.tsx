@@ -287,3 +287,73 @@ it.each(["en", "th"] as const)(
     expect(container.querySelector('[data-scene-ready="false"]')).toBeTruthy();
   },
 );
+
+it("restarts every protagonist layer on a clip swap without restarting family idle", () => {
+  const p = props();
+  p.presentation.model = resolveScene(sampleSceneFacts(expandedFamilySceneLife()));
+  const { container, rerender } = render(<PixelLifeScene {...p} />);
+  act(() => images.forEach((image) => image.onload?.()));
+  const hero = () => Array.from(
+    container.querySelectorAll<HTMLElement>(".pixel-protagonist .pixel-layer"),
+  );
+  const idle = hero();
+  const child = container.querySelector(".pixel-companion .pixel-layer");
+  expect(idle.length).toBeGreaterThanOrEqual(2);
+  for (const layer of idle) {
+    expect(layer.style.animationTimingFunction).toBe("steps(4)");
+    expect(layer.style.getPropertyValue("--pixel-end")).toBe("-512px");
+  }
+  rerender(<PixelLifeScene {...p} presentation={{ ...p.presentation, clip: "celebrate" }} />);
+  expect(hero()).toHaveLength(idle.length);
+  for (const layer of hero()) {
+    expect(idle).not.toContain(layer);
+    expect(layer.style.backgroundPositionY).toBe("-1408px");
+    expect(layer.style.animationTimingFunction).toBe("steps(8)");
+    expect(layer.style.animationDuration).toBe("2000ms");
+    expect(layer.style.getPropertyValue("--pixel-end")).toBe("-1024px");
+  }
+  expect(container.querySelector(".pixel-companion .pixel-layer")).toBe(child);
+  for (const layer of container.querySelectorAll<HTMLElement>(".pixel-companion .pixel-layer")) {
+    expect(layer.style.animationTimingFunction).toBe("steps(4)");
+    expect(layer.style.animationDuration).toBe("1000ms");
+    expect(layer.style.width).toBe("128px");
+  }
+  rerender(<PixelLifeScene {...p} presentation={{ ...p.presentation, clip: "ending" }} />);
+  for (const layer of hero()) {
+    expect(layer.style.backgroundPositionY).toBe("-1920px");
+    expect(layer.style.animationName).toBe("none");
+  }
+});
+
+it("switches a dressed hero to aligned training layers only when the complete set loads", () => {
+  const p = props();
+  const { container, rerender } = render(<PixelLifeScene {...p} />);
+  act(() => images.forEach((image) => image.onload?.()));
+  const before = images.length;
+  const model = {
+    ...p.presentation.model,
+    outfit: "magic-training" as const,
+    training: { family: "magic", discipline: "fire", rank: 3 } as const,
+  };
+  rerender(
+    <PixelLifeScene
+      {...p}
+      presentation={{ ...p.presentation, model, clip: "magic" }}
+    />,
+  );
+  act(() => images.slice(before, -1).forEach((image) => image.onload?.()));
+  expect(container.querySelector(".pixel-protagonist .pixel-layer")).toBeNull();
+  act(() => images.at(-1)?.onload?.());
+  const layers = container.querySelectorAll<HTMLElement>(
+    ".pixel-protagonist .pixel-layer",
+  );
+  expect(layers).toHaveLength(4);
+  for (const layer of layers) {
+    expect(layer.style.width).toBe("128px");
+    expect(layer.style.animationTimingFunction).toBe("steps(8)");
+    expect(layer.style.animationDuration).toBe("1000ms");
+    expect(layer.style.backgroundPositionY).toBe(
+      layer.classList.contains("pixel-effect") ? "0px" : "-256px",
+    );
+  }
+});

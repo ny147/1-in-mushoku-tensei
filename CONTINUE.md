@@ -1,3 +1,41 @@
+# Chronicle chibi implementation — 2026-12-12
+
+`codex/chibi-animation` · [PR #80](https://github.com/ny147/1-in-mushoku-tensei/pull/80)
+· starting commit `736c995`. Implementation authorized after draft setup.
+Pilot review reproduced idle x = 14/30/28/30 before clothing. Human adult
+farmer celebration frame 3 also touches the left cell boundary in the old
+body atlas. No isolated missing-leg case confirmed. Reviewed farmer idle,
+walk and cheer with partner and child on Asura and Demon backdrops at
+128px and enlarged farmer frames.
+
+Implementation `ac3c9f0` refines child hair and passing boot contrast, keeps
+infants seated and compiles 30 bodies, 73 outfits, 56 trims, eight effects
+and one partner sheet. Shared landmarks keep the idle left edge at 22/22/22/22.
+The hero restarts on clip changes while family idle continues. No region,
+ambient, simulation or storage changes.
+
+Coverage and integration checks passed from `six-faced-life/`. A second
+`python scripts/prepare-pixel-wardrobe.py` export was byte-identical.
+`python scripts/test_pixel_registration.py` passed six checks including
+deleted boot and shifted clothing controls. Reviewed a race/stage contact
+sheet. `npm test` passed 897 tests in 103 files. `npm run build` passed
+with the existing Vite chunk-size advisory.
+
+Unique PNG bytes from the manifest against `46eb52c`, including the backdrop.
+Asura Human adult using rank 3 fire magic went from 1,453,228 to 499,891
+bytes (5 layers). Adding a spouse and Elf infant, child and teen went from
+2,452,365 to 575,909 (12 layers). Layer counts stayed the same. The family
+exceeds the older seven-layer design example but fits the scene plan's
+20-layer and 2 MB targets.
+
+Isolated Chrome on 5214 covered English and Thai at 360, 390 and 1440px,
+five-person wrapping, keyboard motion, reduced motion, offscreen and simulated
+document visibility, 8× play, pause, pending reload, ending and failed art.
+No horizontal overflow or normal console errors. Across all six landscapes,
+1,048 samples over 6.1 seconds showed synchronized columns for idle, walk,
+celebration, magic, reading and rest. Only the intentional failed request
+logged an error. Next step is manual review and merge of #80. No deployment.
+
 # Chibi animation spec — 2026-12-12
 
 Branch `codex/pixel-animation-spec`, [PR #79](https://github.com/ny147/1-in-mushoku-tensei/pull/79)
