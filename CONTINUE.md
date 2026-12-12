@@ -1,3 +1,14 @@
+# English game trailer - 2026-12-12
+
+Branch `codex/game-trailer` from `26a9665`. The [trailer copy](docs/game-trailer.md)
+and timed captions accompany a local render in `dist/trailer/`. The ZIP contains
+the MP4, thumbnail, script, clean voiceover, captions and description.
+Generated media stays local. No publication or game changes.
+
+FFmpeg decoded 1,800 frames in 60 seconds at 1920x1080 and 30 fps.
+Checked rendered samples, thumbnail, narration timing across 15 cues and
+stereo mix (-16.9 LUFS, -1.6 dBTP). App tests and build did not run.
+
 # Chronicle chibi implementation — 2026-12-12
 
 `codex/chibi-animation` · [PR #80](https://github.com/ny147/1-in-mushoku-tensei/pull/80)
