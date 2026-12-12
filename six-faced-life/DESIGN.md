@@ -167,7 +167,7 @@ named time guidance even with Watch enabled.
 
 **Creative North Star: "The illustrated life chronicle"**
 
-Thai lives preserve this direction with self-hosted Noto Serif Thai for narrative headings and Noto Sans Thai for practical text. English retains Cormorant Garamond and DM Sans. The document language follows the current form/life/retrospective, with Thai-specific line heights, neutral tracking and wrapping controls to keep combining marks and longer labels legible. Language selection is a labeled native select in the new-life form, with a nearby fixed-language explanation; mixed archive entries carry explicit language labels. See [ASSETS.md](ASSETS.md) for pinned font sources and licenses.
+Thai lives preserve this direction with self-hosted Noto Serif Thai for narrative headings and Noto Sans Thai for practical text. English retains Cormorant Garamond and DM Sans. The document language follows the current form/life/retrospective, with Thai-specific line heights, neutral tracking and wrapping controls to keep combining marks and longer labels legible. The new-life header has a labeled language selector. Its description explains how to switch again while playing. Mixed archive entries carry explicit language labels. See [ASSETS.md](ASSETS.md) for pinned font sources and licenses.
 
 Warm parchment, dark green ink, and original painted fantasy countryside make the interface feel like a personal record. Expressive serif titles carry the story; compact sans-serif controls keep the simulation legible. Gold is a restrained accent, never the dominant surface.
 
@@ -186,7 +186,7 @@ Reviewed against the source on 2026-10-24. This is the current implementation gu
 
 The active chronicle uses a compact sunset masthead with a dark reading area for the name and age. The character record pairs a sepia monogram with the wheat-field illustration. The world atlas uses muted blue water, warm terrain, ochre coastlines, and a compass rose. Pale labels identify the six playable regions, russet highlights the selection, and forest green marks the character’s location. Small squares identify ports at the eastern passage. The phone overview keeps the whole map in view and opens a scrollable reading view for the fine labels. The regional entry shows the selected landscape, including when the phone picker replaces the map buttons.
 
-The birth record frames its countryside panorama with an ochre rule and sets origin facts on wheat parchment. The ending and archived retrospective use the opening illustration behind the life’s name and years, with a dark wash for legibility. Past Lives uses sepia monograms on cream ledger rows and an illustrated cover when the archive is empty. The help guide uses the same parchment, ochre rules and russet headings.
+The birth record places its greeting over the shaded countryside panorama. An ochre rule separates the illustration from the character’s name in russet and the origin facts on wheat parchment. The ending and archived retrospective use the opening illustration behind the life’s name and years, with a dark wash for legibility. Past Lives uses sepia monograms on cream ledger rows and an illustrated cover when the archive is empty. The help guide uses the same parchment, ochre rules and russet headings.
 
 The opening is an illustrated book cover. A lone traveler looks across wheat fields under a blue and apricot sky. The title echoes the sunset in russet ink. Sky-tinted navigation fades to wheat parchment, forest ink marks the current destination, and an ochre rule marks pending decisions. Regional pixel scenes retain their own landscape palettes.
 
@@ -212,7 +212,7 @@ Both families ship weights 400, 500, 600, and 700 with `font-display: swap`. Hea
 
 ### Hierarchy
 
-- **Display:** the new-life introduction; its base token expands to 64px on wide screens and becomes 47px on phones.
+- **Display** — The new-life title reaches 60px on wide screens. At 850px and below, it sits over the painting in ivory and pale gold at 33–46px.
 - **Headline:** the current person or page; 38px at the narrower desktop breakpoint and 35px on phones.
 - **Title:** decision headings; 33px on wide screens and 28px on phones. Character-rail headings are smaller serif companions.
 - **Body:** descriptive prose and help. Decision narrative uses its own airier role and a maximum measure of 70ch.
@@ -249,7 +249,9 @@ Primary actions use forest green with pale text. Secondary actions use a fine pa
 
 ### Inputs / Fields
 
-New-life fields use a pale paper fill, a 1px muted border, and field corners. Inputs and native selects share the 42px height; selects reserve space for a leading icon. The global keyboard outline also applies to fields.
+New-life fields use a pale paper fill, a 1px muted border and a minimum height of 44px. The birthplace and birth year share a row where space allows. Their icons disappear in narrow forms before the fields stack.
+
+Initial magic practice uses a required native radio group with five labeled icons. Forest ink and a check mark identify the selection. The gold keyboard outline surrounds the focused label. The narrowest forms wrap to two rows. A polite live region previews the first spell and its description. The age for switching disciplines remains visible below it.
 
 ### Navigation
 

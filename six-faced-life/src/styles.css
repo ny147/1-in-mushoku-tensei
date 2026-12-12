@@ -138,12 +138,6 @@ html:lang(th) :is(.rail-section > h2 > span, .life-record h2 > span) {
   font-family: LifeThaiSans, LifeSans, sans-serif;
   font-size: 12px;
 }
-.language-help {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 8px 0 19px;
-}
 .archive-language {
   display: block;
   margin-top: 5px;
@@ -1645,22 +1639,40 @@ button svg {
   padding: 0 5px;
   color: #6b6e61;
 }
-.new-page-content {
-  padding-top: 35px;
+.setup-language {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.setup-language select {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--green);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 12px 0 36px;
+  min-height: 44px;
+  cursor: pointer;
 }
 .new-life {
+  --inset: clamp(24px, 3vw, 48px);
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 1fr);
-  min-height: 630px;
+  grid-template-columns: 1.05fr minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   background: var(--white);
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 10px 35px #3c492012;
+  max-width: 1170px;
+  margin: 0 auto;
 }
 .opening-art {
+  grid-row: span 2;
   position: relative;
   background: #b8c3a4;
-  min-height: 630px;
   overflow: hidden;
 }
 .opening-art > .landscape {
@@ -1668,8 +1680,6 @@ button svg {
   height: 100%;
   position: absolute;
   inset: 0;
-  object-fit: cover;
-  object-position: 32% center;
 }
 .opening-shade {
   position: absolute;
@@ -1685,10 +1695,11 @@ button svg {
 }
 .opening-art-copy > p {
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: clamp(25px, 2.2vw, 32px);
   font-weight: 500;
   line-height: 1.25;
   margin-top: 18px;
+  text-wrap: balance;
 }
 .art-credit {
   position: absolute;
@@ -1697,122 +1708,243 @@ button svg {
   font-size: 10px;
   color: #fff0ce;
 }
-.opening-copy {
-  padding: 46px 39px 28px;
-}
-.chapter-mark {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #666d4e;
-  font-size: 11px;
-  margin-bottom: 17px;
-}
-.opening-copy > h1 {
-  font-size: 53px;
+.opening-title {
+  align-self: end;
+  padding: 34px var(--inset) 0;
+  font-size: clamp(42px, 4vw, 60px);
   font-weight: 500;
-  line-height: 1.04;
+  line-height: 1.02;
   letter-spacing: -0.03em;
 }
-.opening-copy h1 span {
+h1.opening-title:focus-visible {
+  outline-offset: -6px;
+}
+.opening-title span {
   color: var(--sunset-ink);
 }
+.opening-copy {
+  padding: 0 var(--inset) 26px;
+  container-type: inline-size;
+}
 .opening-description {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #6b6f59;
-  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 14px 0 24px;
 }
-.opening-copy form {
-  margin-top: 29px;
-}
-.opening-copy label {
-  font-size: 12px;
+.opening-copy label,
+.birth-practice legend {
   display: flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 500;
-  margin-bottom: 9px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  padding: 0;
 }
-.opening-copy label > span {
-  font-size: 10px;
+.opening-copy label > span,
+.birth-practice legend span {
+  font-size: 12px;
   font-weight: 400;
-  color: #696c5b;
+  color: var(--muted);
 }
-.opening-copy input,
+.opening-copy #name,
 .opening-copy select {
   background: #fffcf6;
-  border: 1px solid #b9ab90;
+  border: 1px solid #aa9d82;
   border-radius: 5px;
   width: 100%;
-  font-size: 13px;
-  height: 42px;
+  min-height: 44px;
   padding: 0 12px;
 }
-.opening-copy input::placeholder {
-  color: #6a6e5e;
+.opening-copy #name::placeholder {
+  color: var(--muted);
   opacity: 1;
 }
-.opening-copy input {
-  margin-bottom: 21px;
+.birth-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 16px;
 }
 .select-wrap {
   position: relative;
 }
-.opening-copy .select-wrap + label {
-  margin-top: 21px;
-}
 .select-wrap > svg {
   position: absolute;
   left: 12px;
-  top: 13px;
-  color: #656d55;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--green);
   pointer-events: none;
 }
 .opening-copy select {
   padding-left: 36px;
-  padding-right: 20px;
+  cursor: pointer;
+}
+.fate-note,
+.birth-practice p,
+.setup-save-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
 }
 .fate-note {
   display: flex;
   align-items: center;
+  gap: 7px;
+  margin: 9px 0 22px;
+}
+.birth-practice {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.birth-practice legend span {
+  color: var(--sunset-ink);
+  font-weight: 500;
+}
+.discipline-options {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.discipline-options label {
+  position: relative;
+  margin: 0;
+  border: 1px solid #c9ba9d;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
-  color: #656c58;
-  font-size: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 74px;
+  background: #fffcf6;
+}
+.discipline-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.discipline-options svg {
+  pointer-events: none;
+}
+.discipline-options [value="water"] + svg { color: #376b85; }
+.discipline-options [value="fire"] + svg { color: #aa482a; }
+.discipline-options [value="earth"] + svg { color: var(--gold); }
+.discipline-options [value="wind"] + svg { color: #43756d; }
+.discipline-options [value="healing"] + svg { color: #537138; }
+.discipline-options label:hover {
+  border-color: var(--green);
+  background: var(--sage);
+}
+.discipline-options label:has(:checked) {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.discipline-options input:checked + svg {
+  color: inherit;
+}
+.discipline-options .practice-check {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+}
+.discipline-options label:has(:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.spell-preview {
   margin-top: 10px;
+}
+.spell-preview strong {
+  color: var(--green);
+  font-weight: 600;
+  margin-right: 4px;
 }
 .begin-button {
   width: 100%;
   justify-content: space-between;
-  margin-top: 23px;
-  min-height: 43px;
-  font-size: 13px;
+  margin-top: 20px;
+  min-height: 48px;
+  font-size: 16px;
 }
 .return-button {
   width: 100%;
   margin-top: 6px;
-  font-size: 12px;
+  min-height: 44px;
 }
 .setup-save-note {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.65;
-  margin-top: 14px;
+  text-align: center;
+  margin-top: 10px;
   overflow-wrap: anywhere;
+}
+@container (max-width: 420px) {
+  .birth-fields {
+    grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .birth-fields svg {
+    display: none;
+  }
+  .birth-fields select {
+    padding-inline: 6px 0;
+  }
+  .discipline-options {
+    gap: 4px;
+  }
+  .discipline-options label {
+    font-size: 12px;
+    min-height: 66px;
+  }
+}
+@container (max-width: 313px) {
+  .birth-fields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@container (max-width: 285px) {
+  .discipline-options {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .discipline-options label {
+    grid-column: span 2;
+  }
+  .discipline-options label:nth-last-child(-n+2) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 851px) and (max-height: 780px) {
+  .opening-title { padding-top: 20px; font-size: min(4.8vw, 44px); }
+  .opening-description { margin: 10px 0 14px; }
+  .fate-note { margin-bottom: 14px; }
+  .begin-button { margin-top: 14px; }
 }
 .inline-warning {
   margin-top: 15px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.7;
-  color: #8f633f;
+  color: var(--sunset-ink);
   background: #f3ecdb;
   padding: 13px;
   border-radius: 5px;
 }
 .inline-warning > button {
   display: block;
-  margin-top: 6px;
-  color: #68703c;
+  min-height: 44px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
 }
 .birth-record {
   background: var(--white);
@@ -1823,42 +1955,50 @@ button svg {
   box-shadow: 0 10px 40px #4655320d;
 }
 .birth-illustration {
-  height: clamp(160px, 24vw, 225px);
-  overflow: hidden;
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(175px, 24vw, 255px);
   border-bottom: 3px solid var(--gold);
+  background: var(--green);
+}
+.birth-illustration .landscape {
+  position: absolute;
+  inset: 0;
 }
 .birth-illustration .landscape img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
   object-position: center 58%;
+}
+.birth-greeting {
+  position: relative;
+  padding: 65px 18px 22px;
+  text-align: center;
+  color: var(--white);
+  background: linear-gradient(transparent, #16271fcd 52%, #132319eb);
+}
+.birth-greeting h1 {
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.birth-greeting p {
+  font-family: var(--serif);
+  font-size: 20px;
+  margin-top: 4px;
 }
 .birth-paper {
   text-align: center;
-  padding: 30px 50px 38px;
-}
-.birth-spark {
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-.birth-paper > h1 {
-  color: var(--sunset-ink);
-  font-size: 39px;
-  font-weight: 500;
-}
-.birth-subtitle {
-  font-family: var(--serif);
-  font-size: 21px;
-  color: #676f5a;
-  margin-top: 8px;
+  padding: 26px 42px;
 }
 .birth-name {
   font-family: var(--serif);
-  font-size: 38px;
-  margin: 28px 0 12px;
+  font-size: clamp(34px, 3.4vw, 48px);
+  font-weight: 600;
+  color: var(--sunset-ink);
+  margin-bottom: 6px;
   overflow-wrap: anywhere;
 }
-.birth-paper > p:not(.birth-subtitle) {
+.birth-paper > p {
   font-size: 14px;
   color: #647058;
   max-width: 62ch;
@@ -1877,11 +2017,12 @@ button svg {
   border-bottom: 1px solid var(--line);
 }
 .birth-details dt {
-  font-size: 11px;
-  color: #696f5b;
+  font-size: 13px;
+  color: var(--muted);
 }
 .birth-details dd {
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 15px;
   margin: 6px 0 0;
 }
 .memory-seal {
@@ -1890,7 +2031,7 @@ button svg {
   justify-content: center;
   gap: 6px;
   font-size: 12px;
-  color: #736a44;
+  color: var(--muted);
   margin: 10px 0;
 }
 .memory-seal svg {
@@ -2528,19 +2669,6 @@ button svg {
   .record-entry h3 {
     font-size: 13px;
   }
-  .new-life {
-    max-width: 1170px;
-    margin: 0 auto;
-  }
-  .opening-art {
-    min-height: 700px;
-  }
-  .opening-copy {
-    padding: 60px 50px;
-  }
-  .opening-copy > h1 {
-    font-size: 64px;
-  }
 }
 @media (max-width: 1250px) {
   .sidebar {
@@ -2603,23 +2731,12 @@ button svg {
   .rail-section > h2 {
     font-size: 21px;
   }
-  .opening-copy {
-    padding: 38px 28px 24px;
-  }
-  .opening-copy > h1 {
-    font-size: 45px;
-  }
   .new-life {
-    grid-template-columns: 1fr 1fr;
+    --inset: 28px;
+    grid-template-columns: 0.85fr minmax(0, 1fr);
   }
   .opening-art-copy {
     left: 25px;
-  }
-  .opening-art-copy > p {
-    font-size: 28px;
-  }
-  .opening-art {
-    min-height: 625px;
   }
   .training-info h3 {
     font-size: 10px;
@@ -2770,23 +2887,19 @@ button svg {
   .region-detail dd {
     margin-top: 6px;
   }
-  .opening-copy {
-    padding: 32px 23px 25px;
-  }
-  .opening-copy > h1 {
-    font-size: 40px;
-  }
-  .opening-description {
-    font-size: 13px;
-  }
-  .opening-art-copy > p {
-    font-size: 25px;
+  .setup-language > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
   .new-life {
-    grid-template-columns: 0.9fr 1fr;
+    --inset: 22px;
+    grid-template-columns: 0.72fr minmax(0, 1fr);
   }
-  .opening-art {
-    min-height: 610px;
+  .opening-art-copy > p {
+    font-size: 23px;
   }
   .character-detail-grid {
     grid-template-columns: 1fr 245px;
@@ -2862,47 +2975,40 @@ button svg {
     row-gap: 13px;
   }
   .new-life {
-    grid-template-columns: 1fr;
-    min-height: 0;
+    --inset: 26px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+  .opening-art,
+  .opening-title {
+    grid-area: 1 / 1;
   }
   .opening-art {
-    min-height: 220px;
-    height: 220px;
+    min-height: 185px;
   }
   .opening-shade {
-    background: linear-gradient(90deg, #201b17d9, #2d211c8c 64%, #2d211c24);
+    background: linear-gradient(90deg, #1e241ee8, #27211bbf 58%, #2d211c24 96%);
   }
-  .opening-art .landscape img {
-    object-position: center 55%;
-  }
-  .opening-art-copy {
-    bottom: 25px;
-    left: 26px;
-  }
-  .opening-art-copy > svg {
+  .opening-art-copy,
+  .art-credit {
     display: none;
   }
-  .opening-art-copy > p {
-    font-size: 28px;
-    margin-top: 0;
+  .opening-title {
+    position: relative;
+    align-self: center;
+    color: var(--white);
+    padding-block: 25px;
+    font-size: clamp(33px, 8vw, 46px);
+    font-weight: 600;
   }
-  .art-credit {
-    left: auto;
-    right: 15px;
-    bottom: 10px;
-    font-size: 9px;
+  h1.opening-title:focus-visible {
+    outline-color: var(--white);
   }
-  .opening-copy {
-    padding: 30px 32px;
-  }
-  .opening-copy > h1 {
-    font-size: 46px;
+  .opening-title span {
+    color: #ffe3b2;
   }
   .opening-description {
-    font-size: 14px;
-  }
-  .opening-copy form {
-    margin-top: 24px;
+    margin: 18px 0;
   }
   .character-detail-grid {
     grid-template-columns: 1fr;
@@ -2941,11 +3047,8 @@ button svg {
   .birth-paper {
     padding: 28px;
   }
-  .birth-paper > h1 {
-    font-size: 35px;
-  }
   .birth-details {
-    gap: 18px 15px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .legacy-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -3305,85 +3408,37 @@ button svg {
     font-size: 10px;
   }
   .new-page-content {
-    padding-top: 22px;
+    padding-top: 16px;
   }
   .new-life {
+    --inset: 16px;
     border-radius: 7px;
   }
   .opening-art {
-    height: 200px;
-    min-height: 200px;
-  }
-  .opening-art-copy {
-    bottom: 27px;
-    left: 24px;
-  }
-  .opening-art-copy > p {
-    font-size: 29px;
-  }
-  .opening-copy {
-    padding: 27px 25px 25px;
-  }
-  .chapter-mark {
-    font-size: 10px;
-    margin-bottom: 14px;
-  }
-  .opening-copy > h1 {
-    font-size: 47px;
+    min-height: 150px;
   }
   .opening-description {
-    font-size: 13px;
-    margin-top: 17px;
+    font-size: 14px;
+    margin: 14px 0 18px;
   }
-  .opening-copy form {
-    margin-top: 25px;
-  }
-  .opening-copy label {
-    font-size: 12px;
-  }
-  .opening-copy input,
+  .setup-language select,
+  .opening-copy #name,
   .opening-copy select {
-    font-size: 13px;
-    min-height: 43px;
+    font-size: 16px;
   }
-  .begin-button {
-    min-height: 45px;
-    margin-top: 24px;
-  }
-  .birth-illustration {
-    height: 150px;
+  .birth-greeting p {
+    text-wrap: balance;
   }
   .birth-paper {
-    padding: 25px 22px;
+    padding: 18px 16px;
   }
-  .birth-paper > h1 {
-    font-size: 35px;
-    line-height: 1.1;
-  }
-  .birth-subtitle {
-    font-size: 19px;
-    margin-top: 10px;
-  }
-  .birth-name {
-    font-size: 33px;
-    margin-top: 25px;
-  }
-  .birth-paper > p:not(.birth-subtitle) {
-    font-size: 13px;
-    line-height: 1.9;
-  }
-  .birth-details dt {
-    font-size: 10px;
-  }
-  .birth-details dd {
-    font-size: 12px;
-    line-height: 1.6;
-  }
-  .memory-seal {
-    font-size: 10px;
+  .birth-details {
+    gap: 16px 10px;
+    padding: 14px 12px;
   }
   .birth-paper > .button {
-    font-size: 13px;
+    width: 100%;
+    min-height: 48px;
   }
   .character-passport {
     padding: 20px 15px;
@@ -3574,13 +3629,6 @@ button svg {
   .topbar {
     padding-left: 16px;
     padding-right: 16px;
-  }
-  .opening-copy {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-  .opening-copy > h1 {
-    font-size: 42px;
   }
   .scene-caption > h2 {
     font-size: 26px;
@@ -3927,7 +3975,12 @@ button svg {
   object-fit: cover;
 }
 .opening-art .landscape img {
-  object-position: center 53%;
+  object-position: 80% 50%;
+}
+@media (max-width: 850px) {
+  .opening-art .landscape img {
+    object-position: center 43%;
+  }
 }
 .time-guidance {
   width: 100%;

@@ -359,7 +359,6 @@ export const UI_TH: Record<string, string> = {
   "Your name": "ชื่อของคุณ",
   optional: "ไม่จำเป็นต้องกรอก",
   "Let this world name you": "ให้โลกนี้ตั้งชื่อให้",
-  "Where your story begins": "จุดเริ่มต้นเรื่องราว",
   "Birth year": "ปีเกิด",
   "Let fate decide": "ให้โชคชะตาเลือก",
   "Your family, race, and gifts are drawn by fate.":
@@ -386,7 +385,13 @@ export const UI_TH: Record<string, string> = {
   "Open my chronicle": "เปิดบันทึกชีวิต",
   "Magic discipline": "สาขาเวทมนตร์",
   "Initial magic practice": "การฝึกเวทแรกเริ่ม",
-  "Choose a magic discipline": "เลือกสาขาเวทมนตร์",
+  Required: "ต้องเลือก",
+  Water: "น้ำ",
+  Fire: "ไฟ",
+  Earth: "ดิน",
+  Wind: "ลม",
+  "Choose a discipline to see its first spell.": "เลือกสาขาเพื่อดูคาถาแรก",
+  "First spell": "คาถาแรก",
   "You can switch disciplines from age eight.": "เปลี่ยนสาขาเวทได้ตั้งแต่อายุแปดปี",
   "Choose your field of study at age eight.":
     "เลือกสาขาที่ศึกษาได้เมื่ออายุแปดปี",

@@ -22,11 +22,28 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-function selectBirthPractice(value = "water") {
-  const practice = screen.getByRole<HTMLSelectElement>("combobox", { name: "Initial magic practice" });
-  fireEvent.change(practice, { target: { value } });
-  return practice;
+function selectBirthPractice(name = "Water") {
+  fireEvent.click(screen.getByRole("radio", { name }));
 }
+
+it("previews the first spell and retains the draft when changing language", () => {
+  render(<App />);
+  fireEvent.change(screen.getByRole("textbox", { name: /Your name/ }), {
+    target: { value: "Iris" },
+  });
+  selectBirthPractice("Earth");
+  expect(screen.getByText(/First spell · Earth Shaping/)).toBeTruthy();
+  selectBirthPractice("Fire");
+  expect(screen.queryByText(/Earth Shaping/)).toBeNull();
+  expect(screen.getByText(/First spell · Ember/)).toBeTruthy();
+  fireEvent.change(screen.getByLabelText("Language / ภาษา"), {
+    target: { value: "th" },
+  });
+  expect(screen.getByRole("radio", { name: "ไฟ", checked: true })).toBeTruthy();
+  expect(screen.getByText(/คาถาแรก · ถ่านคุ/)).toBeTruthy();
+  expect(screen.getByDisplayValue("Iris")).toBeTruthy();
+  expect(loadGame(localStorage).data.active).toBeNull();
+});
 
 it("shows the chosen birth year on the birth record after reload", () => {
   const setup = render(<App />);
@@ -50,14 +67,16 @@ it("shows the chosen birth year on the birth record after reload", () => {
 it("requires a birth practice and restores it before the first lesson", () => {
   const setup = render(<App />);
   const begin = screen.getByRole("button", { name: "Begin a new life" });
-  const practice = screen.getByRole<HTMLSelectElement>("combobox", { name: "Initial magic practice" });
-  expect(practice.validity.valueMissing).toBe(true);
+  const group = screen.getByRole("group", { name: /Initial magic practice/ });
+  const options = within(group).getAllByRole<HTMLInputElement>("radio");
+  expect(options.map((option) => option.value)).toEqual([
+    "water", "fire", "earth", "wind", "healing",
+  ]);
+  expect(options.every((option) => option.validity.valueMissing)).toBe(true);
   fireEvent.submit(begin.closest("form")!);
   expect(loadGame(localStorage).data.active).toBeNull();
-  expect(Array.from(practice.options).map((option) => option.value)).toEqual([
-    "", "water", "fire", "earth", "wind", "healing",
-  ]);
-  selectBirthPractice("healing");
+  selectBirthPractice("Healing");
+  expect(options.every((option) => option.validity.valid)).toBe(true);
   fireEvent.click(begin);
   setup.unmount();
   render(<App />);

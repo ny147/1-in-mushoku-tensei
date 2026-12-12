@@ -55,7 +55,7 @@ import {
 } from "./game/engine";
 import { archiveLife, loadGame, saveGame } from "./game/storage";
 import { RACES, REGIONS, lifeStage } from "./game/world";
-import { BirthRecord, NewLife } from "./components/NewLife";
+import { BirthRecord, NewLife, SetupLanguage } from "./components/NewLife";
 import { CharacterView, LifeView } from "./components/LifeView";
 import { LifeAtAGlance, type CharacterLink } from "./components/LifeAtAGlance";
 import {PixelLifeScene} from './components/life-scene/PixelLifeScene';
@@ -567,6 +567,9 @@ function Game() {
               </ol>
             </nav>
             <div className="topbar-actions">
+              {(page === "new" || (page === "chronicle" && !life)) && (
+                <SetupLanguage onChange={setDraftLanguage} />
+              )}
               {(!saved || (page !== "new" && (life || data.archive.length > 0))) && (
                 <span
                   className={`save-indicator ${saved ? "" : "unsaved"}`}
@@ -783,8 +786,6 @@ function Game() {
             )}
             {page === "new" ? (
               <NewLife
-                language={draftLanguage}
-                onLanguageChange={setDraftLanguage}
                 saved={saved}
                 activeName={activeName}
                 onCreate={startNew}
@@ -887,8 +888,6 @@ function Game() {
               />
             ) : (
               <NewLife
-                language={draftLanguage}
-                onLanguageChange={setDraftLanguage}
                 saved={saved}
                 onCreate={startNew}
                 onCancel={() => {}}
