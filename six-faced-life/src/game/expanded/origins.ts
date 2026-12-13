@@ -1,4 +1,5 @@
 import { createLife as legacyBirth } from "../legacy/engine";
+import { naturalAge } from "../aging";
 import { REGIONS, RACES } from "../world";
 import { getProgression, MAGIC_SCHOOLS } from "../progression";
 import type { ExpandedLife, LifeOptions, RegionId, RaceId } from "../types";
@@ -116,10 +117,7 @@ export function createExpandedLife(options: LifeOptions = {}): ExpandedLife {
     race,
     rng: stream.rng,
     coins: PURSE[wealth],
-    deathAge: Math.min(
-      RACES[race].maxAge,
-      Math.floor(RACES[race].lifespan * (0.88 + draw(stream) * 0.3)),
-    ),
+    deathAge: naturalAge(race, draw(stream)),
     expansion: {
       swords: emptySwordState(),
       version: 1,

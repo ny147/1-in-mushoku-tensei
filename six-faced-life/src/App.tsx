@@ -54,7 +54,7 @@ import {
   openActivity,
 } from "./game/engine";
 import { archiveLife, loadGame, saveGame } from "./game/storage";
-import { RACES, REGIONS, lifeStage } from "./game/world";
+import { LEGACY_RACES, RACES, REGIONS, lifeStage } from "./game/world";
 import { BirthRecord, NewLife, SetupLanguage } from "./components/NewLife";
 import { CharacterView, LifeView } from "./components/LifeView";
 import { LifeAtAGlance, type CharacterLink } from "./components/LifeAtAGlance";
@@ -296,7 +296,7 @@ function Game() {
           ? advance(
               current,
               "tick",
-              ((0.25 * speed) / 12) * (RACES[current.race].lifespan / 78),
+              ((0.25 * speed) / 12) * ((current.ruleset === "expanded-1" ? RACES : LEGACY_RACES)[current.race].lifespan / 78),
             )
           : null,
       );
@@ -643,7 +643,7 @@ function Game() {
                     <p>
                       {t(
                         page === "chronicle" && life
-                          ? `${RACES[life.race].name} · ${lifeStage(life.age, life.race)} · ${REGIONS[life.region].name}`
+                          ? `${RACES[life.race].name} · ${lifeStage(life.age, life.race, life.ruleset === "expanded-1")} · ${REGIONS[life.region].name}`
                           : page === "character"
                             ? "The gifts you were given. The choices you’ve made."
                             : page === "world"

@@ -1,3 +1,30 @@
+# PR #83 conflict resolution — 2026-12-13
+
+Merged `origin/main` at `0fb6549` into `codex/nonhuman-lifespans` at
+`d7895c5`. Only this checkpoint conflicted. Both histories are retained.
+The application patch against main matches the original PR. All 136 targeted
+tests passed across aging, legacy replays, App, EventEffects and life-scene.
+Production build passed with the existing chunk advisory. Full suite and
+browser checks were not repeated for this documentation conflict. Next step
+is manual review of [PR #83](https://github.com/ny147/1-in-mushoku-tensei/pull/83).
+
+# Nonhuman lifespans — 2026-12-13
+
+Branch `codex/nonhuman-lifespans` from `ae72f82`. Expanded Beastfolk,
+Dwarves, Migurd and Elves have new natural lifespan ranges in PRODUCT.md.
+Ordinary nonhuman aging scales with lifetime. Human and Superd birth rolls
+stay the same. Active expanded saves with an old natural age migrate on
+load without changing health, family records, decisions or RNG. Pre-expansion
+replays retain the original age rules.
+
+906 tests passed across 105 files including 200 legacy replays. Production
+build passed with the existing chunk advisory. Seeded play reached natural
+old age at 364 (Dwarf), 346 (Beastfolk), 387 (Migurd) and 340 (Elf).
+Isolated Chrome on 5219 restored a paused age-301 decision and verified
+an age-180 Elf's migration from 210 to 365, keyboard choice and reload at
+1440px and 360px without overflow or console errors. Next step is manual
+PR review. No deployment.
+
 # PR #78 conflict resolution — 2026-12-13
 
 Merged `origin/main` at `ae72f82` into `codex/short-choice-text` at

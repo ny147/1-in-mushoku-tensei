@@ -1,5 +1,5 @@
 import { EVENT_MAP, EVENTS } from "../events";
-import { FIRST_NAMES, FOCUSES, RACES, REGIONS, SURNAMES } from "../world";
+import { FIRST_NAMES, FOCUSES, LEGACY_RACES as RACES, REGIONS, SURNAMES } from "../world";
 import type {
   Decision,
   Entry,

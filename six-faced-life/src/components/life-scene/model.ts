@@ -140,7 +140,7 @@ const ACTIVITIES: Record<Focus, ClipId> = {
   rest: "rest",
 };
 export function resolveScene(f: SceneFacts): SceneModel {
-  const stage = STAGES[lifeStage(f.age, f.race)];
+  const stage = STAGES[lifeStage(f.age, f.race, f.calendarYear !== null)];
   const base: SceneModel = {
     family: f.family,
     age: f.age,

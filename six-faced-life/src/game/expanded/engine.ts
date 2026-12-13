@@ -53,6 +53,7 @@ import { LIMITS, STUDENT_GUILD_PAY } from "./balance";
 import { socialChoiceMessage, socialChoiceOutcome } from "../../i18n/social";
 import { magicCapFor } from "./magic-rank";
 import { memoryAges } from "./memories";
+import { agingLoss } from "../aging";
 function syncLearning(life: ExpandedLife, magicXp = 0) {
   life.progression = getProgression(life);
   const track = life.progression.magic[life.progression.specialization];
@@ -301,7 +302,7 @@ function year(life: ExpandedLife) {
   if (inCustody(life)) {
     applyEconomyYear(life, serviceYear, assignment);
     life.expansion.processedYear = worldYear(life);
-    life.stats.health = clamp(life.stats.health - 0.8 - (life.age > life.deathAge * 0.7 ? 1.2 : 0));
+    life.stats.health = clamp(life.stats.health - agingLoss(life));
     applyFamilyYear(life);
     const cause = checkSurvival(life, assignment);
     if (cause) return finishExpanded(life, cause);
@@ -337,9 +338,7 @@ function year(life: ExpandedLife) {
       params: { title: "ทำงานกิลด์เสร็จแล้ว", text: `กิลด์จ่ายค่าจ้าง ${STUDENT_GUILD_PAY} เหรียญเงิน คุณจะกลับไปเรียนในปีหน้า` },
     };
   }
-  life.stats.health = clamp(
-    life.stats.health - 0.8 - (life.age > life.deathAge * 0.7 ? 1.2 : 0),
-  );
+  life.stats.health = clamp(life.stats.health - agingLoss(life));
   const governing = isRuler(life);
   if (!governing) applyTrainingYear(life);
   life.expansion.processedYear = worldYear(life);

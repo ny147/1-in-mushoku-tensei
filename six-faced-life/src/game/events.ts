@@ -1,5 +1,5 @@
 import type { Choice, EventDef, Life } from "./types";
-import { REGIONS, RACES } from "./world";
+import { REGIONS, LEGACY_RACES as RACES } from "./world";
 import { EXPANDED_EVENTS } from "./expanded-events";
 
 const c = (
