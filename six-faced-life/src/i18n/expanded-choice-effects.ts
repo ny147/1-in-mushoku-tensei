@@ -14,6 +14,7 @@ export function expandedChoiceEffects(
   l: ExpandedLife,
   c: Choice,
   language: Language,
+  short = false,
 ): string[] {
   const [, key, action] = c.id.split(".");
   const x = l.expansion,
@@ -47,7 +48,7 @@ export function expandedChoiceEffects(
     !x.swords.compatibilityDecision
   )
     return [
-      text(
+      short ? text("View mentors · no fee or rank yet", "ดูเงื่อนไขครูดาบ ยังไม่จ่ายหรือเพิ่มขั้น") : text(
         "Opens sword mentor requirements; no payment or rank granted yet",
         "เปิดเงื่อนไขอาจารย์ดาบ ยังไม่จ่ายเงินหรือเพิ่มระดับ",
       ),
@@ -65,11 +66,11 @@ export function expandedChoiceEffects(
         Math.max(0, Math.min(100, current + gain)) - current,
       ),
     );
-  const menu = text(
+  const menu = short ? text("Preview only", "ดูข้อมูลเท่านั้น") : text(
     "Opens another decision; no commitment yet",
     "เปิดตัวเลือกถัดไป ยังไม่ยืนยันรับข้อเสนอ",
   );
-  const none = text(
+  const none = short ? text("No immediate change. Duties continue.", "คงผลและหน้าที่เดิม") : text(
     "No immediate change; existing effects and obligations continue",
     "ไม่มีการเปลี่ยนแปลงทันที ผลเดิมและหน้าที่ที่มีอยู่ยังคงดำเนินต่อ",
   );
@@ -80,7 +81,7 @@ export function expandedChoiceEffects(
     );
   const bonds = () => [
     focus("Family & friends", "ครอบครัวและเพื่อน"),
-    text(
+    short ? text("Replaces yearly gains with Bonds +4, Happiness +3", "แทนผลเดิมรายปีด้วยสายสัมพันธ์ +4 ความสุข +3") : text(
       "Yearly focus gains: Bonds +4, Happiness +3; replaces previous focus gains",
       "ผลจากเป้าหมายในแต่ละปี: สายสัมพันธ์ +4 ความสุข +3 แทนผลจากเป้าหมายเดิม",
     ),
@@ -105,8 +106,8 @@ export function expandedChoiceEffects(
       (PAY[role] > 0 ? [0, 8, 18, 32][x.career.records[role].level] : 0);
     return [
       text(
-        `Occupation → ${expandedLabel(role)}; replaces your current job`,
-        `อาชีพ → ${expandedLabel(role, "th")} แทนงานปัจจุบัน`,
+        short ? `Switch job → ${expandedLabel(role)}` : `Occupation → ${expandedLabel(role)}; replaces your current job`,
+        short ? `เปลี่ยนงาน → ${expandedLabel(role, "th")}` : `อาชีพ → ${expandedLabel(role, "th")} แทนงานปัจจุบัน`,
       ),
       text(
         `Job pay ${pay} silver/year before expenses and work-focus bonus`,
@@ -126,7 +127,7 @@ export function expandedChoiceEffects(
     return [text("Basic education unlocked", "ปลดล็อกการศึกษาขั้นพื้นฐาน")];
   if (key === "assessment")
     return [
-      text(
+      short ? text("Reveal score and existing talent", "ดูคะแนนและพรสวรรค์เดิม") : text(
         "Reveals your assessment score and talent; grants no new talent",
         "แสดงคะแนนประเมินและพรสวรรค์ที่มีอยู่ ไม่ได้มอบพรสวรรค์ใหม่",
       ),
@@ -163,8 +164,10 @@ export function expandedChoiceEffects(
       cap = l.training[magic ? "magicCap" : "swordCap"];
     return [
       text(
-        `${magic ? "Magic" : "Sword"} instruction cap ${cap} → ${cap + 1}; no immediate experience gain`,
-        `เพดานการเรียน${magic ? "เวทมนตร์" : "ดาบ"} ${cap} → ${cap + 1} ไม่ได้เพิ่มประสบการณ์ทันที`,
+        short ? `${magic ? "Magic" : "Sword"} cap ${cap} → ${cap + 1} · no XP now`
+          : `${magic ? "Magic" : "Sword"} instruction cap ${cap} → ${cap + 1}; no immediate experience gain`,
+        short ? `เพดาน${magic ? "เวท" : "ดาบ"} ${cap} → ${cap + 1} ยังไม่ได้ค่าฝึก`
+          : `เพดานการเรียน${magic ? "เวทมนตร์" : "ดาบ"} ${cap} → ${cap + 1} ไม่ได้เพิ่มประสบการณ์ทันที`,
       ),
     ];
   }
@@ -179,7 +182,7 @@ export function expandedChoiceEffects(
     return [protection(Math.max(x.economy.protectionUntil, y + 3)), ...bonds()];
   if (key === "travel")
     return [
-      text(
+      short ? text("Household moves", "ย้ายทั้งครอบครัว") : text(
         "Moves your household to the selected region",
         "ย้ายครัวเรือนไปยังภูมิภาคที่เลือก",
       ),
@@ -360,7 +363,7 @@ export function expandedChoiceEffects(
   // Education quote and management screens already display exact funding and duration.
   if (key === "university")
     return [
-      text(
+      short ? text("Move to Ranoa as student · wages stop · quoted funding applies", "ย้ายไปเรียนที่ราโนอา หยุดรับค่าจ้าง ใช้ทุนตามที่แสดง") : text(
         "Enrollment moves you to Ranoa; occupation → student, job wages stop; quoted funding applies",
         "เข้าเรียนแล้วย้ายไปราโนอา อาชีพ → นักเรียน ค่าจ้างงานหยุด ใช้เงินตามใบเสนอ",
       ),
@@ -372,7 +375,7 @@ export function expandedChoiceEffects(
   if (key === "training-quote")
     return action.startsWith("enroll-")
       ? [
-          text(
+          short ? text("Start with quoted funding and schedule", "เริ่มฝึกตามทุนและเวลาที่แสดง") : text(
             "Starts the quoted course using the displayed funding and attendance mode",
             "เริ่มหลักสูตรตามเงินทุนและรูปแบบการเข้าเรียนที่แสดง",
           ),

@@ -292,7 +292,7 @@ describe("clear next actions and recovery", () => {
       screen.getByRole("heading", { name: "Choose your career path" }),
     ).toBeTruthy();
     expect(loadGame(window.localStorage).data.active?.age).toBe(35);
-    fireEvent.click(screen.getByRole('button',{name:/^Trade No job/}));
+    fireEvent.click(screen.getByRole('button',{name:/^Trade Preview only/}));
     const detail=loadGame(window.localStorage).data.active;
     expect(detail?.pending).toBe('expanded.career-path');
     expect(detail?.ruleset==='expanded-1' && detail.expansion.careerPaths?.selection).toBe('trade');
