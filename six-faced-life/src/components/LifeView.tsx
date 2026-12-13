@@ -1,3 +1,4 @@
+import { CareerGoal, CareerRoute } from "./CareerGoal";
 import { shortOptionDetails } from "../i18n/short-option-text";
 import { currencyUnit } from "../i18n/money";
 import { EducationProgress } from "./EducationProgress";
@@ -389,6 +390,10 @@ export function DecisionPanel({
             <span className="tiny-dot" />
             {t(decisionGuidance)}
           </p>
+          {life.ruleset === "expanded-1" && decision.id === "expanded.career" && <CareerRoute life={life} />}
+          {life.ruleset === "expanded-1" && decision.id === "expanded.career-path" && life.expansion.careerPaths?.selection && (
+            <CareerGoal life={life} path={life.expansion.careerPaths.selection} />
+          )}
           <div className="choices">
             {decision.choices.map((choice) => {
               const cost = choice.cost ?? 0;

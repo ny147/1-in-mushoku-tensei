@@ -136,7 +136,13 @@ through its two-year expiry; it reduces unmet needs without guaranteeing surviva
 From age 15, qualified applicants can enter ordinary work immediately; knight and
 professor appointments retain their advanced requirements and scarce vacancies.
 Career changes retain per-occupation experience. Apply through **Browse careers**
-once you meet the listed requirements. General beginner courses are closed.
+once you meet the listed requirements. In **Work and opportunity**, use
+**Explore a career goal** to check any title. The guide defaults to your next
+promotion when there is one. It shows what you still need and how to earn it.
+Open a path in **Browse careers** to compare its jobs and accept a position.
+Previewing a goal is temporary and does not change your job or advance time.
+
+General beginner courses are closed.
 The required priest traineeship remains on the Priest–Healer path. Saved
 offers, existing courses, earned qualifications and placements remain valid.
 

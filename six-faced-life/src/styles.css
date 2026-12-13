@@ -13,6 +13,32 @@
 .career-paths .career-path-pay { font-weight: 600; }
 .career-next { border-left: 2px solid var(--green); padding-left: 12px; margin-block: 16px; }
 .career-path-guidance, .career-inherited { color: var(--muted); font-size: 12px; }
+.career-goal {
+  margin-block: 14px;
+  padding: 12px 0;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.career-goal label, .career-goal strong { display: block; color: var(--green); font-weight: 600; }
+.career-goal select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 9px;
+  margin: 5px 0 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: inherit;
+  color: var(--ink);
+}
+.career-goal summary { cursor: pointer; color: var(--green); margin-top: 10px; }
+.career-route { border-left: 2px solid var(--green); padding-left: 10px; }
+.career-goal ul { padding-inline-start: 18px; margin: 6px 0 0; }
+.career-goal li + li { margin-top: 8px; }
+.career-goal li span { display: block; color: var(--muted); }
 .career-path-list { border-top: 1px solid var(--line); margin-block: 16px; }
 .career-path-group { border-bottom: 1px solid var(--line); padding-block: 8px; }
 .career-path-group > summary { color: var(--ink); font-weight: 600; cursor: pointer; }

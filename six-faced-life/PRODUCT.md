@@ -294,6 +294,12 @@ migration accompanies these presentation changes.
 
 ## Six career paths
 
+The career guide previews every playable title from Work and opportunity
+and the selected path from Browse careers. It defaults to the next promotion
+when available. Missing criteria include practical guidance, while completed
+criteria can be expanded. The preview is local to the view. Employment and
+promotion still require explicit choices and the existing eligibility checks.
+
 Expanded lives now browse six paths: Farming/everyday work, Trade, Martial service,
 Adventuring, Magic/scholarship, and the Priest–Healer career. Related jobs become
 branches and earned titles. Adventurers use only F → D → B → S, an authored

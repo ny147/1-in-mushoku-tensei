@@ -1,3 +1,17 @@
+# Career goals and promotion guidance — 2026-12-13
+
+Follow-up to 4f2c96f on `codex/remove-career-practice`, [PR #84](https://github.com/ny147/1-in-mushoku-tensei/pull/84).
+Work and opportunity and Browse careers show progress and practical steps
+in English and Thai. Goal previews are temporary. The game still requires
+manual acceptance and uses the same qualifications and save format.
+
+927 tests passed in 105 files. After refining service and previous-title
+wording, 147 focused tests and the production build passed with the existing
+chunk advisory. Chrome on isolated port 5224 at 1440px and 360px verified
+keyboard goal changes, Farmhand to Farmer promotion, reload with Farm Steward
+as the next goal, and Thai Knight guidance without overflow or console errors.
+Next step is manual review of PR #84.
+
 # Remove beginner career training — 2026-12-13
 
 Branch `codex/remove-career-practice` from `72d479d`. Ordinary jobs use their
