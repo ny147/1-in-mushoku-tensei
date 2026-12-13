@@ -25,11 +25,9 @@ describe("manual education choices", () => {
   });
   it("opens, quotes, borrows and restores a course without any time or random draws", () => {
     const l = adult();
-    let n = openActivity(l, "training");
-    expect(n.pending).toBe("expanded.training");
-    expect(canAutoChoose(n)).toBe(false);
-    n = choose(n, 'expanded.training.path-martial');
-    n = choose(n, "expanded.training.course-swordsman");
+    l.pending = "expanded.training-quote";
+    l.expansion.training!.selection = { role: "swordsman", mode: "full-time" };
+    let n: ReturnType<typeof choose> = l;
     expect(getDecision(n)!.requiresManual).toBe(true);
     n = choose(n,'expanded.training-quote.sword-god');
     expect(n.pending).toBe("expanded.training-quote");
@@ -51,6 +49,7 @@ describe("manual education choices", () => {
     expect(isLife(n)).toBe(true);
     expect(expandedEntryText(n.history.at(-1)!, "th")?.text).toMatch(/[ก-๙]/);
     n = openActivity(n, "training");
+    expect(getDecision(n)!.choices.some(c => c.id.includes(".course-"))).toBe(false);
     n = choose(n, "expanded.training.pause");
     expect(n.ruleset === "expanded-1" && n.expansion.training?.paused).toBe(
       true,

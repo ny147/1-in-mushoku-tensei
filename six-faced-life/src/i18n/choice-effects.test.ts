@@ -123,12 +123,11 @@ describe("effect presentation boundaries", () => {
     delete l.expansion.social; // Adult education compatibility offer, independent of household debt.
     l.phase = "alive";
     l.age = 18;
-    l.pending = "expanded.training";
+    l.pending = "expanded.training-quote";
     l.coins = 0;
     l.expansion.economy.familyFunds = 0;
-    const grouped=choose(l,'expanded.training.path-martial');
-    const selection = choose(grouped, "expanded.training.course-guard") as ExpandedLife;
-    const quote = choose(selection,'expanded.training-quote.sword-god') as ExpandedLife;
+    l.expansion.training!.selection = { role: "guard", mode: "full-time" };
+    const quote = choose(l, "expanded.training-quote.sword-god") as ExpandedLife;
     const restored = JSON.parse(JSON.stringify(quote)) as ExpandedLife;
     const offer = getDecision(restored)!;
     const enroll = offer.choices.find((c) => c.id.endsWith("enroll-loan"))!;

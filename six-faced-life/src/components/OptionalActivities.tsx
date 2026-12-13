@@ -24,7 +24,7 @@ const names: Record<Activity, readonly [string, string]> = {
   "debt-service-exit": ["Review creditor service", "ทบทวนสัญญาทำงานใช้หนี้"],
   career: ["Browse careers", "ดูอาชีพ"],
   "career-work": ["Career work", "งานประจำสายอาชีพ"],
-  training: ["Career training", "ฝึกอาชีพ"],
+  training: ["Manage training", "จัดการการฝึก"],
   instruction: ["Seek instruction", "หาผู้สอน"],
   "sword-mentor": ["Seek a sword mentor", "หาอาจารย์ดาบ"],
   "family-tutoring": familyTutoringTitle,

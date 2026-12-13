@@ -20,22 +20,18 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
-it("enrolls through the visible quote and immediately saves the manual choice", () => {
+it("honors a saved quote and keeps course management available", () => {
   const l = createExpandedLife({ seed: 1 });
   delete l.expansion.social; // Existing adult training save without a newly due household decision.
   l.phase = "alive";
   l.age = 20;
   l.coins = 0;
   l.expansion.economy.familyFunds = 0;
+  l.pending = "expanded.training-quote";
+  l.expansion.training!.selection = { role: "swordsman", mode: "full-time" };
   saveGame(window.localStorage, { version: 1, active: l, archive: [] });
   render(<App />);
-  fireEvent.click(
-    within(
-      screen.getByRole("region", { name: "Training and education finance" }),
-    ).getByRole("button", { name: "Career training" }),
-  );
-  fireEvent.click(screen.getByRole('button',{name:/^Martial service /}));
-  fireEvent.click(screen.getByRole("button", { name: /^Train as Swordsman/ }));
+  expect(screen.queryByRole("button", { name: "Career training" })).toBeNull();
   fireEvent.click(screen.getByRole('button',{name:/^Sword God Effects: Preview only/}));
   expect(document.activeElement?.id).toBe("decision-heading");
   expect(screen.getByText(/loan 24/i)).toBeTruthy();
@@ -49,7 +45,8 @@ it("enrolls through the visible quote and immediately saves the manual choice", 
   expect(screen.getByText(/0 \/ 6/)).toBeTruthy();
   expect(stored?.age).toBe(20);
   fireEvent.click(
-    screen.getByRole("button", { name: "Manage training" }),
+    within(screen.getByRole("region", { name: "Training and education finance" }))
+      .getByRole("button", { name: "Manage training" }),
   );
   fireEvent.click(screen.getByRole("button", { name: /^Pause training / }));
   fireEvent.click(

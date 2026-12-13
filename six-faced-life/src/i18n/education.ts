@@ -51,8 +51,8 @@ export function talentAssessmentText(
 export const educationWords = {
   title: ["Career training", "ฝึกอาชีพ"],
   intro: [
-    "Choose an ordinary career. No previous skills or rare talent are needed. Qualified applicants can also apply directly through Browse careers.",
-    "เลือกอาชีพทั่วไป เริ่มได้โดยไม่ต้องมีทักษะเดิมหรือพรสวรรค์พิเศษ หากมีคุณสมบัติครบแล้ว สามารถสมัครงานได้โดยตรงจากเมนูดูอาชีพ",
+    "Review existing courses and placements.",
+    "ตรวจสอบหลักสูตรเดิมและงานหลังจบการฝึก",
   ],
   quote: ["Your training offer", "ข้อเสนอการฝึกอาชีพ"],
   placement: ["Your guaranteed placement", "งานที่รับรองหลังจบการฝึก"],

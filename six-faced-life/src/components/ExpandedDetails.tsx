@@ -244,8 +244,8 @@ export function ExpandedCareer({ life, character = false }: { life: ExpandedLife
         ))}
         <p>
           {th
-            ? "งานทั่วไปที่คุณสมบัติครบรับเข้าได้ทันที เริ่มฝึกอาชีพได้เมื่ออายุ 15 ปี อัศวินและศาสตราจารย์ยังต้องมีคุณสมบัติและตำแหน่งว่าง"
-            : "Qualified ordinary applicants can enter immediately. Career training is available from age 15; knight and professor appointments retain their requirements and vacancies."}
+            ? "งานทั่วไปที่คุณสมบัติครบรับเข้าได้ทันที อัศวินและศาสตราจารย์ยังต้องมีคุณสมบัติและตำแหน่งว่าง"
+            : "Qualified ordinary applicants can enter immediately. Knight and professor appointments retain their requirements and vacancies."}
         </p>
       </details>
     </section>

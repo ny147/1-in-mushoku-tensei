@@ -1,3 +1,16 @@
+# Remove beginner career training — 2026-12-13
+
+Branch `codex/remove-career-practice` from `72d479d`. Ordinary jobs use their
+existing requirements. Only the required Millis priest traineeship remains
+open to new applicants. Saved offers, courses with progress, active training
+and placements remain usable. Review other careers returns to the six paths.
+
+Full suite passed (924 tests, 105 files). After the navigation adjustment,
+111 focused tests passed and production built with the existing chunk advisory.
+Isolated Chrome on port 5223 at 1440px and 360px verified keyboard navigation,
+locked magic jobs, the priest quote, return to careers and paused reloads
+without overflow or console errors. Next step is manual PR review.
+
 # PR #83 conflict resolution — 2026-12-13
 
 Merged `origin/main` at `0fb6549` into `codex/nonhuman-lifespans` at
