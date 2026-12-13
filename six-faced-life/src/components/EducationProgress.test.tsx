@@ -36,7 +36,7 @@ it("enrolls through the visible quote and immediately saves the manual choice", 
   );
   fireEvent.click(screen.getByRole('button',{name:/^Martial service /}));
   fireEvent.click(screen.getByRole("button", { name: /^Train as Swordsman/ }));
-  fireEvent.click(screen.getByRole('button',{name:/^Sword God Practice one style/}));
+  fireEvent.click(screen.getByRole('button',{name:/^Sword God Effects: Preview only/}));
   expect(document.activeElement?.id).toBe("decision-heading");
   expect(screen.getByText(/loan 24/i)).toBeTruthy();
   fireEvent.click(

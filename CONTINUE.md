@@ -1,3 +1,28 @@
+# PR #78 conflict resolution — 2026-12-13
+
+Merged `origin/main` at `ae72f82` into `codex/short-choice-text` at
+`9bb9972`. Only this checkpoint conflicted. Kept both histories and checked
+that the application patch against main matches the original PR. All 149
+targeted tests in 14 files passed (App, EducationProgress, EventEffects,
+memories and i18n). Production build passed with the existing chunk advisory.
+Full suite and browser checks were not repeated for this documentation
+resolution. Next step is manual review of [PR #78](https://github.com/ny147/1-in-mushoku-tensei/pull/78).
+
+# Short choice descriptions — 2026-12-12
+
+`codex/short-choice-text` removes repeated prompts and tuition quotes from
+Short choice buttons. English and Thai summaries cover common effects,
+household debt, training and additional story choices. Full keeps the original
+wording. Brief text and unreviewed passages may still match across modes.
+
+All 913 tests in 103 files passed, including 18 Short/Full comparisons.
+The production build passed with the existing chunk-size warning. Isolated
+Chrome on port 5212 compared 12 decisions in both languages at 390px and
+1440px. The English university panel measured 677px in Short and 1,227px
+in Full at 390px. Keyboard switching preserved the save and restored Short
+text. Reload, outcome focus and overflow checks passed. No console errors
+appeared in the final run. Physical devices and screen readers were not tested.
+
 # Previous-life memories — 2026-12-13
 
 Branch `codex/previous-life-memories` from `26a9665`. Six backgrounds and
