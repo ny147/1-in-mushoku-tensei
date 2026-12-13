@@ -1,3 +1,4 @@
+import { CareerGoal } from "./CareerGoal";
 import type { ExpandedLife } from "../game/types";
 import { useI18n } from "../i18n/context";
 import { CAREER_NODES, CAREER_PATHS } from "../game/expanded/career-catalogue";
@@ -107,11 +108,11 @@ export function CareerPaths({ life, character = false }: { life: ExpandedLife; c
                   {careerNodeText(v.id, language)}
                 </strong>
               </p>
-              {requirements(pathRequirements(life, v.id))}
             </div>
           ))}
         </>
       )}
+      <CareerGoal key={life.id} life={life} />
       <p className="career-path-guidance">
         {th
           ? "เปิด “ดูอาชีพ” ในกิจกรรมที่เลือกทำได้เพื่อรับงาน เปลี่ยนสาย หรือเลื่อนตำแหน่ง เลื่อนไว้ก่อนได้โดยไม่เสียความก้าวหน้า"

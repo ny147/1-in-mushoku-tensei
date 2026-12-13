@@ -281,6 +281,7 @@ describe("clear next actions and recovery", () => {
     saveGame(window.localStorage, { version: 1, active: l, archive: [] });
     const view = render(<App />);
     fireEvent.click(screen.getByText("Optional activities", { exact: true }));
+    expect(screen.queryByRole("button", { name: /Career training|Manage training/ })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Browse careers" }));
     expect(loadGame(window.localStorage).data.active?.pending).toBe(
       "expanded.career",

@@ -1,4 +1,5 @@
 import type { ExpandedLife } from "../types";
+import { hasSavedTraining } from "./career-access";
 import { worldYear } from "./facts";
 import { getExpandedDecision } from "./events";
 import { inCustody } from "./succession-restrictions";
@@ -87,6 +88,7 @@ export function activitiesBlock(life: ExpandedLife) {
 }
 
 export function activityOpening(life: ExpandedLife, key: Activity) {
+  if (key === "training" && !hasSavedTraining(life)) return { kind: "irrelevant" } as const;
   if (key === "family-tutoring" && !familyTutoringAvailable(life)) return { kind: "irrelevant" } as const;
   if (key === "discovery" && !canAssessObservedSign(life)) return { kind: "irrelevant" } as const;
   if (key === "long-road-home" && !roadAvailable(life)) return {kind:"irrelevant"} as const;

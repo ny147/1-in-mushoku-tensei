@@ -1,6 +1,6 @@
 import { moneyText } from "../i18n/money";
 import type { ExpandedLife } from "../game/types";
-import { ORDINARY_ROLES, canTrainInRegion, ordinaryEntry } from "../game/expanded/career-access";
+import { ORDINARY_ROLES, hasSavedTraining, canTrainInRegion, ordinaryEntry } from "../game/expanded/career-access";
 import { expandedLabel } from "../i18n/expanded";
 import { ew } from "../i18n/education";
 import { useI18n } from "../i18n/context";
@@ -85,33 +85,23 @@ export function EducationProgress({
                   : "Keep current job wages; no extra stipend."}
           </p>
         </>
-      ) : (
-        <p>
-          {th
-            ? "เริ่มฝึกอาชีพทั่วไปได้โดยไม่ต้องมีทักษะเดิม หรือสมัครโดยตรงเมื่อคุณสมบัติครบ"
-            : "Begin ordinary career training without prior skills, or apply directly when qualified."}
-        </p>
-      )}
+      ) : null}
       {complete.length > 0 && (
         <p>
           {th ? "คุณวุฒิที่คงอยู่" : "Retained qualifications"}:{" "}
           {complete.map((role) => expandedLabel(role, language)).join(" · ")}
         </p>
       )}
-      {onOpenTraining && life.phase === "alive" && (
+      {hasSavedTraining(life) && onOpenTraining && life.phase === "alive" && (
         <button
           className="button secondary"
           disabled={!!life.pending || life.expansion.queue.length > 0}
           onClick={onOpenTraining}
         >
-          {active
-            ? th
-              ? "จัดการการฝึก"
-              : "Manage training"
-            : ew("title", language)}
+          {th ? "จัดการการฝึก" : "Manage training"}
         </button>
       )}
-      {!!life.pending && onOpenTraining && (
+      {hasSavedTraining(life) && !!life.pending && onOpenTraining && (
         <p>
           {th
             ? "ตัดสินใจเรื่องที่รออยู่ก่อนจัดการการฝึก"

@@ -24,6 +24,46 @@ function worker() {
   return l;
 }
 describe("readable career journeys", () => {
+  it("shows the next promotion and lets players inspect another goal without changing their life", () => {
+    const life = worker();
+    const before = structuredClone(life);
+    render(<LanguageProvider language="en"><CareerPaths life={life} /></LanguageProvider>);
+    const goal = screen.getByRole("combobox", { name: "Explore a career goal" });
+    expect((goal as HTMLSelectElement).value).toBe("farmer");
+    expect(screen.getByText(/Complete a project in Optional activities/)).toBeTruthy();
+    fireEvent.change(goal, { target: { value: "farm-steward" } });
+    expect(screen.getByText(/Hold this position first/).textContent).toContain("Farmer");
+    fireEvent.change(goal, { target: { value: "knight" } });
+    expect(screen.getByText("Service credit 0 / 3")).toBeTruthy();
+    expect(screen.getByText(/patron at birth or 30 reputation/)).toBeTruthy();
+    expect(screen.getByText(/Openings change yearly/)).toBeTruthy();
+    fireEvent.change(goal, { target: { value: "professor" } });
+    expect(screen.getByText(/500 total magic XP/)).toBeTruthy();
+    expect(life).toEqual(before);
+  });
+
+  it("distinguishes a ready promotion from a return to the previous job", () => {
+    const life = worker();
+    life.expansion.careerPaths!.work.farming = { years: 2, units: 6, milestones: 1 };
+    const view = () => <LanguageProvider language="en"><CareerPaths life={life} /></LanguageProvider>;
+    const { rerender } = render(view());
+    expect(screen.getByText("All requirements met")).toBeTruthy();
+    expect(screen.getByText("Browse careers → Farming and everyday work → Farmer")).toBeTruthy();
+    expect(enterCareerNode(life, "laborer")).toBe(true);
+    rerender(view());
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "farmer" } });
+    expect(screen.getByText(/Work as Farmhand before/)).toBeTruthy();
+    expect(screen.queryByText("All requirements met")).toBeNull();
+  });
+
+  it("explains how to complete projects and qualify for healing in Thai", () => {
+    render(<LanguageProvider language="th"><CareerPaths life={worker()} /></LanguageProvider>);
+    const goal = screen.getByRole("combobox", { name: "ดูเป้าหมายอาชีพ" });
+    expect(screen.getByText(/ลองได้ปีละครั้ง/)).toBeTruthy();
+    fireEvent.change(goal, { target: { value: "healer" } });
+    expect(screen.getByText(/ฝึกนักบวชในสายนี้ให้ครบ 6 หน่วย/)).toBeTruthy();
+  });
+
   function servant(balance = 34) {
     const l = worker();
     l.expansion.social!.debt = {

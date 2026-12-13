@@ -340,13 +340,6 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
         }),
       );
       choices.unshift(option("promote", { disabled: !promotionReady(life) }));
-      choices.push(
-        option("training", {
-          label: "Explore career training",
-          description:
-            "Begin an ordinary career through paid or part-time training.",
-        }),
-      );
       choices.push(option("later"));
       break;
     }
@@ -570,7 +563,6 @@ export function applyExpandedChoice(
   if (key === "school-year" && action === "study") life.focus = "study";
   if (key === "work" && ["farmer", "laborer"].includes(action))
     appoint(life, action as "farmer" | "laborer");
-  if (key === "career" && action === "training") queue("training");
   if (key === "career" && action === "promote") promote(life);
   if (key === "career" && action.startsWith("job-"))
     appoint(

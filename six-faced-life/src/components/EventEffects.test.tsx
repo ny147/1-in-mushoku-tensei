@@ -156,7 +156,7 @@ describe("consequences before choosing", () => {
 
 describe.each(["en", "th"] as const)("Short choice text in %s", (language) => {
   const thai = language === "th";
-  it.each(["memory", "practice", "opportunity", "training", "university", "travel", "parental-debt", "flooded-crossing", "orsted-wagon"])(
+  it.each(["memory", "practice", "opportunity", "career", "university", "travel", "parental-debt", "flooded-crossing", "orsted-wagon"])(
     "shortens %s without changing the pending decision",
     (event) => {
       const life = fixture(event, language);

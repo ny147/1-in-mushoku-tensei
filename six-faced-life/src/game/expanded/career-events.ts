@@ -18,7 +18,7 @@ import {
   isClinicProject,
   type CareerProjectKind,
 } from "./career-work";
-import { isOrdinaryRole } from "./career-access";
+import { expandedLabel } from "../../i18n/expanded";
 import {
   careerNodeText,
   careerPathText,
@@ -41,12 +41,11 @@ export function careerDecision(l: ExpandedLife): Decision | null {
     !s ||
     l.phase !== "alive" ||
     l.age < 15 ||
-    !["career", "career-path", "career-work", "millis-clinic", "research", "training"].includes(
+    !["career", "career-path", "career-work", "millis-clinic", "research"].includes(
       key ?? "",
     )
   )
     return null;
-  if (key === "training" && s.selection) return null;
   const choices: Choice[] = [],
     localized: NonNullable<Decision["localized"]> = {
       title: "",
@@ -87,19 +86,10 @@ export function careerDecision(l: ExpandedLife): Decision | null {
       "Explore six paths. Each keeps its own earned progress.",
       "สำรวจหกเส้นทาง แต่ละสายเก็บความก้าวหน้าที่ได้รับไว้",
     ];
-  if (key === "career" || key === "training") {
-    if (key === "training")
-      title = ["Choose a training path", "เลือกเส้นทางฝึกอาชีพ"];
+  if (key === "career") {
     for (const p of CAREER_PATHS)
       option(`path-${p.id}`, (lang) => careerPathText(p.id, lang), noChange);
-    if (key === "training" && l.expansion.training?.active)
-      option(
-        "manage",
-        (lang) =>
-          lang === "th" ? "จัดการหลักสูตรปัจจุบัน" : "Manage current course",
-        noChange,
-      );
-    if (key === "career" && careerProject(l, "safe"))
+    if (careerProject(l, "safe"))
       option(
         "work",
         (lang) => (lang === "th" ? "งานประจำสายอาชีพ" : "Career work"),
@@ -154,16 +144,10 @@ export function careerDecision(l: ExpandedLife): Decision | null {
         },
       );
     }
-    const roles = [
-      ...new Set(nodes.map((n) => n.occupation).filter(isOrdinaryRole)),
-    ];
-    for (const role of roles)
+    if (s.selection === "healing")
       option(
-        `train-${role}`,
-        (lang) =>
-          lang === "th"
-            ? `ฝึกอาชีพ: ${careerNodeText(nodes.find((n) => n.occupation === role)!.id, lang)}`
-            : `Training: ${careerNodeText(nodes.find((n) => n.occupation === role)!.id, lang)}`,
+        "train-healer",
+        (lang) => expandedLabel("millis-traineeship", lang),
         noChange,
         { disabled: l.expansion.education.stage === "university" },
       );
@@ -242,7 +226,7 @@ export function applyCareerChoice(l: ExpandedLife, id: string): boolean {
   const [, key, action] = id.split(".");
   if (
     !action ||
-    !["career", "career-path", "career-work", "millis-clinic", "research", "training"].includes(
+    !["career", "career-path", "career-work", "millis-clinic", "research"].includes(
       key,
     )
   )
@@ -253,28 +237,12 @@ export function applyCareerChoice(l: ExpandedLife, id: string): boolean {
   };
   if (
     action.startsWith("path-") &&
-    (key === "career" || key === "training") &&
+    key === "career" &&
     isCareerPath(action.slice(5))
   ) {
     s.selection = action.slice(5) as typeof s.selection;
-    queue(key === "training" ? "training" : "career-path");
+    queue("career-path");
     return true;
-  }
-  if (key === "training") {
-    if (action === "paths") {
-      s.selection = null;
-      queue("training");
-      return true;
-    }
-    if (action === "manage" && l.expansion.training?.active) {
-      const n = Object.values(CAREER_NODES).find(
-        (n) => n.occupation === l.expansion.training!.active && n.path,
-      );
-      s.selection = l.expansion.training.active === "cleric" ? "healing" : n?.path ?? "magic";
-      queue("training");
-      return true;
-    }
-    return false;
   }
   if (key === "research" && action === "accept")
     return applyCareerProject(l, "research");
@@ -301,29 +269,9 @@ export function applyCareerChoice(l: ExpandedLife, id: string): boolean {
     queue("career");
     return true;
   }
-  if (action.startsWith("train-") && s.selection) {
-    const role = action.slice(6),
-      t = l.expansion.training;
-    if (
-      !isOrdinaryRole(role) ||
-      !t ||
-      !Object.values(CAREER_NODES).some(
-        (n) => n.path === s.selection && n.occupation === role,
-      )
-    )
-      return false;
-    if (
-      role === "teacher" &&
-      t.records.teacher.units === 0 &&
-      t.records.teacher.completedYear === null &&
-      t.active !== "teacher"
-    ) {
-      const magic = s.selection === "magic";
-      s.teacherCourse = {
-        kind: magic ? "magic" : "sword",
-        school: magic ? l.expansion.study : null,
-      };
-    }
+  if (action === "train-healer" && s.selection === "healing") {
+    const role = "healer", t = l.expansion.training;
+    if (!t) return false;
     t.selection = { role, mode: t.mode };
     queue(
       t.active === role

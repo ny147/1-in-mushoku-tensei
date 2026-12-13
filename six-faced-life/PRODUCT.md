@@ -193,12 +193,10 @@ eligible existing prospect. The marriage uses the ordinary family records.
   can still develop skills. English and Thai are supported. Sword talent alone
   does not grant the academic assessment bonus or university scholarship.
 
-- Expanded careers have reliable direct access for qualified ordinary applicants
-  and optional beginner training for all ten ordinary roles. Full-time training
-  pays 24 silver/year instead of job wages and takes 2–3 years; part-time keeps the
-  current job and takes 4–6. Courses retain progress through pauses, withdrawal
-  and switches; completion retains a manual guaranteed placement, including
-  during injury recovery. Advanced mastery, knight and professor remain earned.
+- Players must meet the listed qualifications and fees for ordinary work.
+  General beginner courses are closed. The Priest–Healer path still offers
+  its required Millis traineeship. Saved quotes, existing course progress,
+  debt and earned placements remain available through the existing decisions.
 - Voluntary education loans cover quoted unmet course/university costs through
   provider reserves. They have no interest, affordable income-surplus repayment,
   hardship/university pauses, source-aware unused-funding refunds, and no inherited
@@ -296,6 +294,12 @@ migration accompanies these presentation changes.
 
 ## Six career paths
 
+The career guide previews every playable title from Work and opportunity
+and the selected path from Browse careers. It defaults to the next promotion
+when available. Missing criteria include practical guidance, while completed
+criteria can be expanded. The preview is local to the view. Employment and
+promotion still require explicit choices and the existing eligibility checks.
+
 Expanded lives now browse six paths: Farming/everyday work, Trade, Martial service,
 Adventuring, Magic/scholarship, and the Priest–Healer career. Related jobs become
 branches and earned titles. Adventurers use only F → D → B → S, an authored
@@ -318,9 +322,9 @@ the Chronicle records the care provided in English and Thai.
 
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.
-Only one occupation pays. Full-time training pays24 silver instead of wages;
+Only one occupation pays. Full-time training pays 24 silver instead of wages;
 part-time keeps wages. Existing courses, interest-free provider loans and university
-remain. New teaching courses retain their quoted discipline across study changes.
+remain. Saved teaching courses retain their quoted discipline across study changes.
 
 Active old expanded lives retain recorded work, occupation-specific earned pay and
 inherited recognition without invented requests. Conversion waits for old pending

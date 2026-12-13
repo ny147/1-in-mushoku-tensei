@@ -18,8 +18,6 @@ import {
   enrollUniversity,
 } from "./education";
 import { expandedLabel } from "../../i18n/expanded";
-import { CAREER_NODES } from './career-catalogue';
-import { careerPathText } from '../../i18n/careers';
 import {
   courseDescription,
   fundingDescription,
@@ -178,9 +176,6 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
       );
     }
     for (const role of ORDINARY_ROLES) {
-      const selected=l.expansion.careerPaths?.selection;
-      if (role === "cleric" && t.records.cleric.units === 0) continue;
-      if(selected && !Object.values(CAREER_NODES).some(n=>n.path===selected && n.occupation===role))continue;
       const r = t.records[role];
       if (r.completedYear !== null && !needsNewMillisCourse(l, role)) {
         option(
@@ -194,7 +189,7 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
         );
         continue;
       }
-      if (t.active === role) continue;
+      if (t.active === role || !r.units) continue;
       const q = quoteTraining(l, role, "full-time");
       option(
         `course-${role}`,
@@ -309,10 +304,6 @@ export function trainingDecision(l: ExpandedLife): Decision | null {
       );
     sponsorOption(universityQuote(l, true));
   }
-  if(key==='training' && l.expansion.careerPaths?.selection) {
-    title=[careerPathText(l.expansion.careerPaths.selection,'en'),careerPathText(l.expansion.careerPaths.selection,'th')];
-    option('paths',['Choose another path','เลือกเส้นทางอื่น']);
-  }
   option("later", [ew("later"), ew("later", "th")]);
   copy.title = title[1];
   copy.text = text[1];
@@ -357,10 +348,7 @@ export function applyTrainingChoice(l: ExpandedLife, id: string): boolean {
   if (key === "training") {
     const role = action.slice(action.indexOf("-") + 1);
     if (action.startsWith("course-") && isOrdinaryRole(role)) {
-      const s=l.expansion.careerPaths;
-      if(role==='teacher' && s && t.active!=='teacher' && t.records.teacher.units===0 && t.records.teacher.completedYear===null) {
-        const magic=s.selection==='magic';s.teacherCourse={kind:magic?'magic':'sword',school:magic?l.expansion.study:null};
-      }
+      if (!t.records[role].units) return false;
       t.selection = { role, mode: "full-time" };
       queue("training-quote");
     } else if (action.startsWith("placement-") && isOrdinaryRole(role)) {
@@ -382,7 +370,12 @@ export function applyTrainingChoice(l: ExpandedLife, id: string): boolean {
       t.selection.mode = action;
       queue("training-quote");
     }
-    if (action === "back") queue("training");
+    if (action === "back") {
+      t.selection = null;
+      if (l.expansion.careerPaths) l.expansion.careerPaths.selection = null;
+      queue("career");
+      return true;
+    }
     if (action === "enroll-funded" || action === "enroll-loan")
       enrollTraining(
         l,

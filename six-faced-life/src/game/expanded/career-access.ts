@@ -86,6 +86,11 @@ export function canTrainInRegion(life: ExpandedLife, role: OrdinaryRole): boolea
   return role !== "healer" || life.region === "millis";
 }
 
+export function hasSavedTraining(life: ExpandedLife) {
+  const t = life.expansion.training;
+  return !!t && (!!t.active || ORDINARY_ROLES.some(role => t.records[role].units > 0));
+}
+
 export function attendingCareerTraining(life: ExpandedLife): boolean {
   const training = life.expansion.training;
   return !!training?.active && !training.paused && canTrainInRegion(life, training.active);

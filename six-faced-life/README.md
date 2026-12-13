@@ -135,13 +135,16 @@ Household aid costs 8 coins and adds 12 resources per year for children and adul
 through its two-year expiry; it reduces unmet needs without guaranteeing survival.
 From age 15, qualified applicants can enter ordinary work immediately; knight and
 professor appointments retain their advanced requirements and scarce vacancies.
-Career changes retain per-occupation experience. **Career training** offers all ten
-ordinary roles without prior skills or rare talent: 2–3 years full-time, paying
-24 coins/year instead of job wages, or 4–6 years part-time alongside the current job.
-Pause, change attendance or withdraw while retaining earned progress. Completion
-keeps a guaranteed manual placement; injury can delay safe acceptance without
-requiring retraining. Farmer/laborer courses are optional and free; other tuition
-is 16/24 coins, with merchant/adventurer starter fees quoted once.
+Career changes retain per-occupation experience. Apply through **Browse careers**
+once you meet the listed requirements. In **Work and opportunity**, use
+**Explore a career goal** to check any title. The guide defaults to your next
+promotion when there is one. It shows what you still need and how to earn it.
+Open a path in **Browse careers** to compare its jobs and accept a position.
+Previewing a goal is temporary and does not change your job or advance time.
+
+General beginner courses are closed.
+The required priest traineeship remains on the Priest–Healer path. Saved
+offers, existing courses, earned qualifications and placements remain valid.
 
 Training and university can use explicitly accepted, interest-free loans for the
 unfunded amount after family/personal contributions. Borrowed money pays the
@@ -260,7 +263,7 @@ activity pauses time and saves it; Watch mode leaves that choice to you. Finish
 any pending story decision before opening another activity. Seven Great Powers
 challenges are voluntary and retain their mastery/renown requirements.
 
-Career browsing also links directly to training. Ordinary qualifications and fees
+Ordinary qualifications and fees
 remain visible; yearly vacancy waiting applies to prestigious appointments only.
 Training, borrowing, attendance changes and placement always remain manual in
 Watch mode. New training/finance state migrates into existing active expanded
@@ -340,9 +343,9 @@ and uses the same annual project slot as other Career work.
 
 Career-specific annual work and one optional manual project per year develop
 progress. Costs, chances and outcomes are disclosed; promotions can be deferred.
-Only one occupation pays. Full-time training pays24 silver instead of wages;
+Only one occupation pays. Full-time training pays 24 silver instead of wages;
 part-time keeps wages. Existing courses, interest-free provider loans and university
-remain. New teaching courses retain their quoted discipline across study changes.
+remain. Saved teaching courses retain their quoted discipline across study changes.
 
 Active old expanded lives retain recorded work, occupation-specific earned pay and
 inherited recognition without invented requests. Conversion waits for old pending

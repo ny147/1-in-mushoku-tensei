@@ -65,28 +65,19 @@ describe("six manual career journeys", () => {
     expect(l.expansion.careerPaths!.work.farming.milestones).toBe(1);
     expect(openExpandedActivity(l, "career-work")).toBe(l);
   });
-  it("groups course browsing into paths instead of ten competing roles", () => {
-    let l = openExpandedActivity(adult(), "training");
-    expect(
-      getExpandedDecision(l)?.choices.filter((c) => c.id.includes(".path-")),
-    ).toHaveLength(6);
-    l = chooseExpanded(l, "expanded.training.path-healing");
-    const ids = getExpandedDecision(l)!.choices.map((c) => c.id);
-    expect(ids).toContain("expanded.training.course-healer");
-    expect(ids).not.toContain("expanded.training.course-cleric");
-    expect(ids).not.toContain("expanded.training.course-merchant");
+  it("requires direct qualification and rejects the retired training shortcut", () => {
+    const life = adult();
+    expect(openExpandedActivity(life, "training")).toBe(life);
+    const l = chooseExpanded(openExpandedActivity(life, "career"), "expanded.career.path-magic");
+    const choices = getExpandedDecision(l)!.choices;
+    expect(choices.some(c => c.id.includes(".train-"))).toBe(false);
+    expect(choices.some(c => c.id.includes(".enter-") && c.disabled)).toBe(true);
+    expect(chooseExpanded(l, "expanded.career-path.train-teacher")).toEqual(l);
   });
-  it("freezes a new magic teaching course to its quoted school through reload and study changes", () => {
-    let l = openExpandedActivity(adult(), "career");
+  it("keeps a saved teaching course tied to its quoted school across study changes", () => {
+    const l = adult();
     l.expansion.study = "fire";
-    l = chooseExpanded(l, "expanded.career.path-magic");
-    l = chooseExpanded(l, "expanded.career-path.train-teacher");
-    expect(l.pending).toBe("expanded.training-quote");
-    expect(getExpandedDecision(l)?.id).toBe("expanded.training-quote");
-    expect(l.expansion.careerPaths!.teacherCourse).toEqual({
-      kind: "magic",
-      school: "fire",
-    });
+    l.expansion.careerPaths!.teacherCourse = { kind: "magic", school: "fire" };
     const q = quoteTraining(l, "teacher", "full-time");
     expect(q.school).toBe("fire");
     l.pending = null;
@@ -115,15 +106,14 @@ describe("six manual career journeys", () => {
       getExpandedDecision(l)?.choices.some((c) => c.id.includes(".path-")),
     ).toBe(false);
   });
-  it("also selects magic teaching when entering through grouped course browsing", () => {
-    let l = openExpandedActivity(adult(), "training");
-    l.expansion.study = "wind";
-    l = chooseExpanded(l, "expanded.training.path-magic");
-    l = chooseExpanded(l, "expanded.training.course-teacher");
+  it("keeps the required Millis traineeship on the healing path", () => {
+    let l = openExpandedActivity(adult(), "career");
+    l = chooseExpanded(l, "expanded.career.path-healing");
+    l = chooseExpanded(l, "expanded.career-path.train-healer");
     expect(l.pending).toBe("expanded.training-quote");
-    expect(l.expansion.careerPaths!.teacherCourse).toEqual({
-      kind: "magic",
-      school: "wind",
-    });
+    expect(l.expansion.training?.selection?.role).toBe("healer");
+    l = chooseExpanded(l, "expanded.training-quote.back");
+    expect(l.pending).toBe("expanded.career");
+    expect(isLife(l)).toBe(true);
   });
 });

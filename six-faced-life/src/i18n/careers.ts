@@ -63,6 +63,7 @@ const requirementNames: Record<string, [string, string]> = {
   "career-experience": ["Career experience", "ประสบการณ์อาชีพ"],
   "years-in-role": ["Years in this role", "ปีที่ทำงานในอาชีพนี้"],
   "career-years": ["Years in this branch", "ปีที่ทำงานในสายนี้"],
+  service: ["Service credit", "คะแนนการรับใช้"],
   "knight-years": ["Years as a knight", "ปีที่เป็นอัศวิน"],
   "work-units": ["Work progress", "ความก้าวหน้างาน"],
   milestones: ["Completed projects", "โครงการที่สำเร็จ"],
