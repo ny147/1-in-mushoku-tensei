@@ -1,3 +1,17 @@
+# Previous-life memories — 2026-12-13
+
+Branch `codex/previous-life-memories` from `26a9665`. Six backgrounds and
+18 bilingual memories use the existing birth seed without drawing from the
+annual stream. See the birth record and character details. Decisions appear
+at 6, 13 and 28 outside custody. Age 28 keeps the existing university test
+journey uninterrupted through graduation. No save schema change or backfill.
+
+901 tests passed across 104 files. Production build passed with the existing
+chunk-size advisory. Isolated Chrome on 5219 covered seeded Teacher birth,
+character details, pending reload, keyboard choices and persisted results at
+all three ages in English at 1440px and Thai at 360px. No horizontal overflow
+or console errors observed. Next step is manual PR review. No deployment.
+
 # Chronicle chibi implementation — 2026-12-12
 
 `codex/chibi-animation` · [PR #80](https://github.com/ny147/1-in-mushoku-tensei/pull/80)

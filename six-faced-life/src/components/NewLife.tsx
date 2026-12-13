@@ -1,3 +1,4 @@
+import { previousLife } from "../game/expanded/memories";
 import { useI18n } from "../i18n/context";
 import { ExpandedDetails, OriginWarnings } from "./ExpandedDetails";
 import { expandedLabel } from "../i18n/expanded";
@@ -323,6 +324,12 @@ export function BirthRecord({
             <div>
               <dt>{t("Initial magic practice")}</dt>
               <dd>{t(MAGIC_SCHOOLS[life.expansion.study].name)}</dd>
+            </div>
+          )}
+          {life.ruleset === "expanded-1" && (
+            <div>
+              <dt>{language === "th" ? "อาชีพในชาติก่อน" : "Previous life"}</dt>
+              <dd>{previousLife(life).name[language === "th" ? 1 : 0]}</dd>
             </div>
           )}
         </dl>

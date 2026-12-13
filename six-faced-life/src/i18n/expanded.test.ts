@@ -85,6 +85,17 @@ function politicalFixture(id: string) {
 describe("expanded bilingual catalogue", () => {
   it("provides original Thai titles, bodies, options and outcomes for every registered event", () => {
     for (const id of EXPANDED_EVENT_IDS) {
+      if (id.startsWith("recall-")) {
+        const life = createExpandedLife({ seed: 2 });
+        life.phase = "alive";
+        life.age = Number(id.slice(7));
+        life.pending = "expanded." + id;
+        const thai = expandedDecisionText(getDecision(life)!, "th");
+        expect(thai.title).toMatch(/[ก-๙]/);
+        expect(thai.text).toMatch(/[ก-๙]/);
+        for (const choice of thai.choices) expect(choice.outcome).toMatch(/[ก-๙]/);
+        continue;
+      }
       if (id === "guild-jobs" || id === "university-graduation" || id === "family-tutoring" || id === "millis-clinic") {
         const student = createExpandedLife({ seed: 2, region: id === "millis-clinic" ? "millis" : undefined });
         delete student.expansion.social;

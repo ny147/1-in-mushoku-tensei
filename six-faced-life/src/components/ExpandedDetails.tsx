@@ -1,3 +1,4 @@
+import { previousLife } from "../game/expanded/memories";
 import { currentRequirementText } from "../i18n/current-requirements";
 import { moneyText } from "../i18n/money";
 import type { ExpandedLife, Life } from "../game/types";
@@ -81,6 +82,12 @@ export function ExpandedDetails({
         K{worldYear(life)} · {th ? "อายุ" : "Age"} {life.age}
       </p>
       <dl className="expanded-facts">
+        {!birth && (
+          <div>
+            <dt>{th ? "อาชีพในชาติก่อน" : "Previous life"}</dt>
+            <dd>{previousLife(life).name[th ? 1 : 0]}</dd>
+          </div>
+        )}
         {!birth && (
           <div>
             <dt>{th ? "ทรัพยากรครอบครัว" : "Family resources"}</dt>
