@@ -42,6 +42,34 @@ Players read and act on a desktop or phone. They choose English or Thai for each
 
 ## Current behavior
 
+### Natural lifespans
+
+Expanded lives use the following authored ranges for the protagonist's
+natural old age. These are game balance values. Illness, hunger, violence
+and other dangers can still end a life earlier.
+
+| Race | Natural old age in years |
+| --- | --- |
+| Human | 68–92 |
+| Beastfolk | 300–360 |
+| Dwarf | 320–380 |
+| Migurd | 330–390 |
+| Elf | 340–400 |
+| Superd | 528–707 |
+
+Ordinary health loss from aging now scales with the length of a nonhuman
+life. Childhood and education still follow the same calendar. Retirement
+opportunities and the later-years stage follow the race's base lifespan.
+New relatives use the updated racial baselines and children still blend
+their parents' lifespans.
+
+On load, active expanded protagonists in the four revised ranges keep
+their relative position in the old lifespan roll. Current health, family
+records, past decisions and random state stay intact. Completed lives and
+pre-expansion saves retain their original lifespans.
+
+### Previous-life memories
+
 Expanded lives remember one of six occupations from another world. The birth
 record and character details show Doctor, Engineer, Teacher, Businessperson,
 Athlete or Office worker. The original opening choice remains available.

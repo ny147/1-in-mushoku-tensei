@@ -1,5 +1,5 @@
 import type { Choice, EventDef, Life, MagicSchool } from "./types";
-import { RACES, RANKS, RANK_XP } from "./world";
+import { LEGACY_RACES as RACES, RANKS, RANK_XP } from "./world";
 import {
   canPromote,
   CAREER_TITLES,

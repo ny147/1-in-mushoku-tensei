@@ -668,7 +668,7 @@ export function LifeView({
               </span>
             </div>
             <div className="scene-caption">
-              <span>{t(lifeStage(life.age, life.race))}</span>
+              <span>{t(lifeStage(life.age, life.race, life.ruleset === "expanded-1"))}</span>
               <h2>
                 {t(
                   life.age < 3
@@ -776,7 +776,7 @@ export function CharacterView({
             {t(RACES[life.race].name)} {t(" · ")}
             {life.age} {t(" years old ·")}
             {t(" ")}
-            {t(lifeStage(life.age, life.race))}
+            {t(lifeStage(life.age, life.race, life.ruleset === "expanded-1"))}
           </p>
           <span className="subtle-tag">
             <Sparkles size={13} />

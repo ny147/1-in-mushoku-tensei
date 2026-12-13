@@ -13,28 +13,36 @@ export const RACES: Record<
   },
   elf: {
     name: "Elf",
-    lifespan: 210,
-    maxAge: 270,
+    lifespan: 370,
+    maxAge: 400,
     description: "The seasons turn slowly for your people.",
   },
   beastfolk: {
     name: "Beastfolk",
-    lifespan: 90,
-    maxAge: 120,
+    lifespan: 330,
+    maxAge: 360,
     description: "Keen senses and a deep connection to your kin.",
   },
   migurd: {
     name: "Migurd",
-    lifespan: 190,
-    maxAge: 240,
+    lifespan: 360,
+    maxAge: 390,
     description: "A long-lived demon people of the Demon Continent.",
   },
   dwarf: {
     name: "Dwarf",
-    lifespan: 125,
-    maxAge: 165,
+    lifespan: 350,
+    maxAge: 380,
     description: "Patient hands, enduring spirit, and a gift for craft.",
   },
+};
+// Frozen rules for pre-expansion saves and their deterministic replays.
+export const LEGACY_RACES = {
+  ...RACES,
+  beastfolk: { lifespan: 90, maxAge: 120 },
+  dwarf: { lifespan: 125, maxAge: 165 },
+  migurd: { lifespan: 190, maxAge: 240 },
+  elf: { lifespan: 210, maxAge: 270 },
 };
 export const REGIONS: Record<
   RegionId,
@@ -197,14 +205,14 @@ export function rankFor(xp: number, cap: number) {
 export function guildRank(xp: number) {
   return ["F", "E", "D", "C", "B", "A", "S"][Math.min(6, Math.floor(xp / 75))];
 }
-export function lifeStage(age: number, race: RaceId) {
+export function lifeStage(age: number, race: RaceId, expanded = true) {
   return age < 3
     ? "Infancy"
     : age < 12
       ? "Childhood"
       : age < 18
         ? "Youth"
-        : age < RACES[race].lifespan * 0.7
+        : age < (expanded ? RACES : LEGACY_RACES)[race].lifespan * 0.7
           ? "Adulthood"
           : "Later years";
 }
