@@ -229,7 +229,10 @@ export function PixelLifeScene({
           </p>
         </div>
         <div className="pixel-performer" aria-hidden="true">
-          <div className="pixel-protagonist">
+          <div
+            className="pixel-protagonist"
+            key={JSON.stringify([model.lifeId, presentation.clip, model.outfit])}
+          >
             {ready &&
               layers
                 .filter(

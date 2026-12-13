@@ -42,6 +42,17 @@ Players read and act on a desktop or phone. They choose English or Thai for each
 
 ## Current behavior
 
+Expanded lives remember one of six occupations from another world. The birth
+record and character details show Doctor, Engineer, Teacher, Businessperson,
+Athlete or Office worker. The original opening choice remains available.
+At ages 6, 13 and 28, outside custody, each occupation offers a different
+memory with two choices. Rewards come from those choices. There is no
+passive stat bonus. These stories and their rewards are original game content.
+
+The background uses a separate roll from the saved birth seed. Existing
+expanded lives keep their current decisions and encounter only future
+milestones. Legacy lives keep their original events.
+
 The Asura succession turns local noble standing and royal ancestry into
 chronicle choices in K424. The seeded K425 result is independent of the player's
 pledge. Personal outcomes include court recognition, captivity, permanent exile

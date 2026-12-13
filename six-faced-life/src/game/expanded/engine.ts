@@ -52,6 +52,7 @@ import { repayDebtsYear } from "./debt-budget";
 import { LIMITS, STUDENT_GUILD_PAY } from "./balance";
 import { socialChoiceMessage, socialChoiceOutcome } from "../../i18n/social";
 import { magicCapFor } from "./magic-rank";
+import { memoryAges } from "./memories";
 function syncLearning(life: ExpandedLife, magicXp = 0) {
   life.progression = getProgression(life);
   const track = life.progression.magic[life.progression.specialization];
@@ -439,6 +440,7 @@ function year(life: ExpandedLife) {
   if (life.expansion.social) repayDebtsYear(life, annualEconomy);
   else repayEducationYear(life, annualEconomy);
   creditDebtServiceYear(life, serviceYear);
+  if (memoryAges.some(age => age === life.age)) due.push(`expanded.recall-${life.age}`);
   life.expansion.queue = due;
   if (!governing) queueReadySwordTrial(life);
   drain(life);

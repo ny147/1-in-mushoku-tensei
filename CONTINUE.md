@@ -1,3 +1,13 @@
+# PR #78 conflict resolution — 2026-12-13
+
+Merged `origin/main` at `ae72f82` into `codex/short-choice-text` at
+`9bb9972`. Only this checkpoint conflicted. Kept both histories and checked
+that the application patch against main matches the original PR. All 149
+targeted tests in 14 files passed (App, EducationProgress, EventEffects,
+memories and i18n). Production build passed with the existing chunk advisory.
+Full suite and browser checks were not repeated for this documentation
+resolution. Next step is manual review of [PR #78](https://github.com/ny147/1-in-mushoku-tensei/pull/78).
+
 # Short choice descriptions — 2026-12-12
 
 `codex/short-choice-text` removes repeated prompts and tuition quotes from
@@ -12,6 +22,81 @@ Chrome on port 5212 compared 12 decisions in both languages at 390px and
 in Full at 390px. Keyboard switching preserved the save and restored Short
 text. Reload, outcome focus and overflow checks passed. No console errors
 appeared in the final run. Physical devices and screen readers were not tested.
+
+# Previous-life memories — 2026-12-13
+
+Branch `codex/previous-life-memories` from `26a9665`. Six backgrounds and
+18 bilingual memories use the existing birth seed without drawing from the
+annual stream. See the birth record and character details. Decisions appear
+at 6, 13 and 28 outside custody. Age 28 keeps the existing university test
+journey uninterrupted through graduation. No save schema change or backfill.
+
+901 tests passed across 104 files. Production build passed with the existing
+chunk-size advisory. Isolated Chrome on 5219 covered seeded Teacher birth,
+character details, pending reload, keyboard choices and persisted results at
+all three ages in English at 1440px and Thai at 360px. No horizontal overflow
+or console errors observed. Next step is manual PR review. No deployment.
+
+# Chronicle chibi implementation — 2026-12-12
+
+`codex/chibi-animation` · [PR #80](https://github.com/ny147/1-in-mushoku-tensei/pull/80)
+· starting commit `736c995`. Implementation authorized after draft setup.
+Pilot review reproduced idle x = 14/30/28/30 before clothing. Human adult
+farmer celebration frame 3 also touches the left cell boundary in the old
+body atlas. No isolated missing-leg case confirmed. Reviewed farmer idle,
+walk and cheer with partner and child on Asura and Demon backdrops at
+128px and enlarged farmer frames.
+
+Implementation `ac3c9f0` refines child hair and passing boot contrast, keeps
+infants seated and compiles 30 bodies, 73 outfits, 56 trims, eight effects
+and one partner sheet. Shared landmarks keep the idle left edge at 22/22/22/22.
+The hero restarts on clip changes while family idle continues. No region,
+ambient, simulation or storage changes.
+
+Coverage and integration checks passed from `six-faced-life/`. A second
+`python scripts/prepare-pixel-wardrobe.py` export was byte-identical.
+`python scripts/test_pixel_registration.py` passed six checks including
+deleted boot and shifted clothing controls. Reviewed a race/stage contact
+sheet. `npm test` passed 897 tests in 103 files. `npm run build` passed
+with the existing Vite chunk-size advisory.
+
+Unique PNG bytes from the manifest against `46eb52c`, including the backdrop.
+Asura Human adult using rank 3 fire magic went from 1,453,228 to 499,891
+bytes (5 layers). Adding a spouse and Elf infant, child and teen went from
+2,452,365 to 575,909 (12 layers). Layer counts stayed the same. The family
+exceeds the older seven-layer design example but fits the scene plan's
+20-layer and 2 MB targets.
+
+Isolated Chrome on 5214 covered English and Thai at 360, 390 and 1440px,
+five-person wrapping, keyboard motion, reduced motion, offscreen and simulated
+document visibility, 8× play, pause, pending reload, ending and failed art.
+No horizontal overflow or normal console errors. Across all six landscapes,
+1,048 samples over 6.1 seconds showed synchronized columns for idle, walk,
+celebration, magic, reading and rest. Only the intentional failed request
+logged an error. Next step is manual review and merge of #80. No deployment.
+
+# Chibi animation spec — 2026-12-12
+
+Branch `codex/pixel-animation-spec`, [PR #79](https://github.com/ny147/1-in-mushoku-tensei/pull/79)
+to main. Commit `063e20e` contains the [spec](docs/superpowers/specs/2026-12-12-chibi-animation-design.md)
+and comparison art. The user selected row A, gentle idle and bouncy actions,
+for the huge-headed, tiny-legged hero and family. Keep regional backgrounds.
+Follow-up after `c494c3e` — use the second Mushoku Tensei pixel reference
+for appearance. The [family study](docs/superpowers/specs/assets/2026-12-12-chibi-family.png)
+illustrates stepped hair, rectangular eyes and charcoal outlines. Row A guides
+motion only. Grid, timing details and export approach are proposals. No runtime edits.
+
+Verified a 16px lower-body shift in Human adult idle, manifest coverage,
+paths, npm scripts, links, PNG integrity and spec diff whitespace. The exact
+missing-leg case remains unconfirmed. No blocker for docs. Tests, build and
+browser QA deferred to implementation. No publication.
+
+Next implementation step after manual merge and task branch setup — reproduce
+the drift in a failing registration test and build the Human adult farmer
+idle, walk and celebration pilot with spouse and child idle before batch export.
+
+Usage at 11:56 Bangkok, 12 Dec — five-hour 20% remaining (reset 16:23 today),
+weekly 87% remaining (reset 11:23 on 19 Dec).
 
 # New-life setup and birth record — 2026-12-12
 
