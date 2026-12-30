@@ -1,3 +1,5 @@
+import { EventRequirements } from "./EventRequirements";
+import { choiceLock } from "../i18n/choice-locks";
 import { CareerGoal, CareerRoute } from "./CareerGoal";
 import { shortOptionDetails } from "../i18n/short-option-text";
 import { currencyUnit } from "../i18n/money";
@@ -386,6 +388,7 @@ export function DecisionPanel({
             {t(decision.title)}
           </h2>
           <p className="decision-narrative">{readingText(decision.text)}</p>
+          {life.ruleset === "expanded-1" && <EventRequirements life={life} decision={decision} language={language} />}
           <p className="decision-note" aria-live="polite">
             <span className="tiny-dot" />
             {t(decisionGuidance)}
@@ -398,6 +401,7 @@ export function DecisionPanel({
             {decision.choices.map((choice) => {
               const cost = choice.cost ?? 0;
               const disabled = choice.disabled || cost > life.coins;
+              const lock = life.ruleset === "expanded-1" ? choiceLock(life, choice, language) : "";
               const fullDescription = t(choice.description);
               const preview = choiceEffects(life, choice, language, mode === "short");
               const costText = cost > 0 ? t(`Costs ${cost} silver`) : "";
@@ -407,6 +411,7 @@ export function DecisionPanel({
               return (
                 <button
                   className="choice"
+                  aria-describedby={choice.id === "expanded.grant.accept" ? "grant-requirements" : undefined}
                   disabled={disabled}
                   key={choice.id}
                   onClick={() => onChoose(choice.id)}
@@ -423,6 +428,7 @@ export function DecisionPanel({
                           : "",
                       )}
                     </small>}
+                    {lock && <small className="choice-lock">{language === "th" ? "ยังเลือกไม่ได้ · " : "Unavailable · "}{lock}</small>}
                     {effects.length > 0 && (
                       <small className="choice-effects">
                         <b>

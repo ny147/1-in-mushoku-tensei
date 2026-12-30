@@ -1,3 +1,4 @@
+import { grantRequirements } from "./grant";
 import { ROAD_REPUTATION } from "./balance";
 import { trainingDecision, applyTrainingChoice } from "./training-events";
 import { universityDecision } from "./university-events";
@@ -420,10 +421,7 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
     case "grant":
       choices = [
         option("accept", {
-          disabled:
-            x.standing.reputation < 70 ||
-            x.standing.feats.length < 5 ||
-            x.standing.status === "noble",
+          disabled: grantRequirements(life).some(r => !r.met),
         }),
         option("later"),
       ];
