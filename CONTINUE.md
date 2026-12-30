@@ -1,3 +1,17 @@
+# The Border Road Closes
+
+Branch `codex/border-road-closes` from `7c2dcc7`, implementation `a25b3de`.
+[Approved scope and plan](docs/superpowers/specs/border-road-closes.md).
+The manual encounter uses active regional conflicts from age 18, leaves
+existing decisions intact and reports the chosen outcome the next year.
+
+933 tests passed across 106 files. Production build passed with the chunk
+advisory. Isolated Chromium on port 5226 verified the age 17 to 18 transition,
+English and Thai Short and Full previews at 1440 and 360 pixels, pending and
+resolved reloads, keyboard shelter selection and the age 19 chronicle entry.
+No console errors or horizontal overflow. Codex usage windows unavailable.
+Next step is manual PR review.
+
 # Career goals and promotion guidance — 2026-12-13
 
 Follow-up to 4f2c96f on `codex/remove-career-practice`, [PR #84](https://github.com/ny147/1-in-mushoku-tensei/pull/84).
