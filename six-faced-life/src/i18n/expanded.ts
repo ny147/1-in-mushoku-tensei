@@ -19,6 +19,13 @@ const later = [
   "You leave this opportunity for another time.",
   "คุณเก็บโอกาสนี้ไว้พิจารณาในวันหน้า",
 ] as const;
+export const roadAftermath: Record<string, Pair> = {
+  donate: ["A baker returns your empty flour sacks. The last loaf fed a family on the day they found work.", "คนทำขนมปังนำกระสอบแป้งเปล่ามาคืนคุณ ขนมปังก้อนสุดท้ายเลี้ยงครอบครัวหนึ่งในวันที่พวกเขาหางานได้"],
+  shelter: ["The innkeeper shows you a drawing left in the room you paid for. A child drew the whole family asleep under one roof.", "เจ้าของโรงเตี๊ยมให้คุณดูภาพที่เด็กคนหนึ่งทิ้งไว้ในห้องที่คุณออกค่าเช่า ในภาพทุกคนในครอบครัวได้นอนใต้หลังคาเดียวกัน"],
+  organize: ["The neighbors still take turns cooking from the roster you drew up. Two newcomers now take the morning shift.", "เพื่อนบ้านยังผลัดกันทำอาหารตามตารางที่คุณจัดไว้ ตอนนี้มีผู้มาใหม่สองคนรับเวรเช้า"],
+  abstain: ["A carter tells you the families spent three nights under their wagons before a farmer opened her barn.", "คนขับเกวียนเล่าว่าหลายครอบครัวนอนใต้เกวียนถึงสามคืนก่อนที่ชาวนาคนหนึ่งจะเปิดยุ้งให้พัก"],
+};
+
 export const EXPANDED_COPY: Record<string, EventCopy> = {
   'career-path':event(['Career path','เส้นทางอาชีพ'],['Review the path and its requirements.','ตรวจสอบเส้นทางและเงื่อนไข'],{later}),
   'career-work':event(['Career work','งานประจำสายอาชีพ'],['Review one project and its possible outcomes.','ตรวจสอบโครงการและผลที่อาจเกิดขึ้น'],{later}),
@@ -396,6 +403,16 @@ export const EXPANDED_COPY: Record<string, EventCopy> = {
         "You review the responsibilities and danger.",
         "คุณพิจารณาหน้าที่และอันตรายอย่างรอบคอบ",
       ],
+    },
+  ),
+  "border-road": event(
+    ["The Border Road Closes", "เมื่อเส้นทางชายแดนปิดลง"],
+    ["Fighting has closed the border trade road. Displaced families arrive at the market with what they could carry and ask for help.", "การสู้รบทำให้เส้นทางค้าขายชายแดนปิดลง หลายครอบครัวที่หนีภัยมาถึงตลาดพร้อมข้าวของเท่าที่ขนมาได้และเอ่ยปากขอความช่วยเหลือ"],
+    {
+      donate: ["Donate supplies", "บริจาคเสบียง", "You buy flour for the market ovens.", "คุณซื้อแป้งให้ร้านขนมปังในตลาด"],
+      shelter: ["Pay for temporary shelter", "ออกค่าที่พักชั่วคราว", "You rent rooms at the inn for the families.", "คุณเช่าห้องในโรงเตี๊ยมให้ครอบครัวที่หนีภัย"],
+      organize: ["Help organize relief", "ช่วยจัดงานบรรเทาทุกข์", "You draw up a cooking roster with your neighbors.", "คุณช่วยเพื่อนบ้านจัดตารางเวรทำอาหาร"],
+      abstain: ["Stay out of it", "ไม่เข้าไปยุ่ง", "You leave the market without offering help.", "คุณออกจากตลาดโดยไม่ได้เสนอตัวช่วย"],
     },
   ),
   conflict: event(
@@ -958,6 +975,8 @@ export function expandedEntryText(
     [eventId, action] = suffix.split("."),
     copy = EXPANDED_COPY[eventId],
     i = language === "th" ? 1 : 0;
+  if (eventId === "road-news" && roadAftermath[action])
+    return { title: i ? "ข่าวจากเส้นทางชายแดน" : "News from the border road", text: roadAftermath[action][i] };
   if (copy && action) {
     const c = copy.choices[action];
     if (c) return { title: c[i], text: c[2 + i] };

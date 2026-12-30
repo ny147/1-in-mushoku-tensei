@@ -1,3 +1,4 @@
+import { ROAD_REPUTATION } from "./balance";
 import { trainingDecision, applyTrainingChoice } from "./training-events";
 import { universityDecision } from "./university-events";
 import { socialDecision, applySocialChoice } from "./social-events";
@@ -90,6 +91,7 @@ export const MANUAL = new Set([
   "defense",
   "assignment",
   "school-year",
+  "border-road",
   "flooded-crossing",
 ]);
 export function getExpandedDecision(life: ExpandedLife): Decision | null {
@@ -188,6 +190,7 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
     return null;
   if (
     [
+      "border-road",
       "marriage",
       "courtship",
       "child",
@@ -227,6 +230,14 @@ export function getExpandedDecisionSnapshot(life: ExpandedLife): Decision | null
   };
   let choices = Object.keys(copy.choices).map((action) => option(action));
   switch (key) {
+    case "border-road":
+      choices = [
+        option("donate", { cost: 2 }),
+        option("shelter", { cost: 8, effects: { bonds: 5 } }),
+        option("organize", { effects: { bonds: 4 } }),
+        option("abstain"),
+      ];
+      break;
     case "flooded-crossing": {
       const { earth, healing } = getProgression(life).magic;
       choices = [
@@ -547,6 +558,10 @@ export function applyExpandedChoice(
     if (!x.queue.includes(`expanded.${event}`))
       x.queue.unshift(`expanded.${event}`);
   };
+  if (key === "border-road") {
+    x.standing.reputation = clamp(x.standing.reputation + (ROAD_REPUTATION[action] ?? 0));
+    return null;
+  }
   if (key === "opportunity" && action !== "later") queue(action);
   if (key === "work" && action === "career") {
     queue("career");
