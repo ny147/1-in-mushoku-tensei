@@ -743,6 +743,7 @@ export const EXPANDED_LABELS: Record<string, Pair> = {
   service: ["Dangerous military service", "งานทหารที่อันตราย"],
   assignment: ["A dangerous faction assignment", "ภารกิจอันตรายของฝ่าย"],
   duel: ["A fatal title challenge", "การประลองท้าชิงตำแหน่งถึงตาย"],
+  achievements: ["Achievements", "ผลงาน"],
   age: ["Age", "อายุ"],
   knowledge: ["Knowledge", "ความรู้"],
   readiness: ["Demonstrated readiness", "ความพร้อมที่พิสูจน์แล้ว"],

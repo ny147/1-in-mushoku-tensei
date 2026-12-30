@@ -1,3 +1,19 @@
+# Locked choices and Standing achievements
+
+Branch `codex/event-requirements-achievements` stacked on PR #86 at
+`f16a901` by user request. Implementation `f25b238`.
+[Plan and scope](docs/superpowers/plans/event-requirements-achievements.md).
+Grant requirements and Standing use the existing saved achievement count.
+Title challenges still count distinct keys. No save migration or balance changes.
+
+959 tests passed across 107 files. Production built with the existing chunk
+advisory. Isolated Chromium on port 5228 verified the grant after advancing a
+year, both reading modes, pending reload, navigation to Standing, deferral
+with four achievements and keyboard acceptance with five. Noble status
+persisted after reload. English at 1440px and Thai at 360px had no overflow
+or console errors. Other locked options were sampled in tests. Codex usage
+windows unavailable. Review #86 first, then the stacked PR.
+
 # Open-ended faction recruitment
 
 Branch `codex/expand-faction-recruitment` from `84730eb`, implementation

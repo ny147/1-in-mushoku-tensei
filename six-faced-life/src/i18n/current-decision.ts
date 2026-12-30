@@ -1,3 +1,4 @@
+import { grantRequirements } from "../game/expanded/grant";
 import {
   currentRequirementText,
   isMonetaryRequirement,
@@ -172,6 +173,10 @@ export function currentDecisionText(
           currentRequirementText(r, language, Math.floor, "/"),
         );
       }
+      if (key === "career" && c.vacancy === false && c.requirements?.every(r => r.met))
+        description = th ? "ปีนี้ไม่มีตำแหน่งว่าง ลองใหม่ปีหน้า" : "No vacancy this year. Try again next year.";
+      if (c.id === "expanded.grant.accept")
+        return { ...c, label, description, requirements: grantRequirements(life) };
       return { ...c, label, description };
     }),
   };

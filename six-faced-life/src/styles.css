@@ -4692,3 +4692,24 @@ h2[tabindex="-1"] {
     grid-row: 1 / span 2;
   }
 }
+
+/* Keep the reason legible while retaining a visibly disabled choice. */
+.decision-panel .choice:disabled {
+  opacity: 1;
+  border-style: dashed;
+  background: var(--paper);
+}
+.decision-panel .choice:disabled :is(small, strong) {
+  color: #555a4e;
+}
+.decision-panel .choice:disabled .choice-lock {
+  font-weight: 600;
+  color: var(--green-dark);
+}
+.decision-panel .requirement-list {
+  margin: 10px 0;
+  font-size: 14px;
+}
+.decision-panel .requirement-list [data-met="false"] {
+  font-weight: 600;
+}

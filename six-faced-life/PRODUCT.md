@@ -395,3 +395,17 @@ debt terms remain visible. Full restores the original narrative and terms.
 Already brief choices and text without a reviewed summary use their full wording.
 
 Expanded university students can keep studying across ordinary years without annual confirmation. The Chronicle records credit, probation, and loss of enrollment. Review enrollment in Optional activities to withdraw. Graduation still requires four credited years.
+
+### Locked choices and achievements
+
+In expanded lives, Recognition for exceptional service can appear at 70
+reputation. Accepting requires 70 reputation, five stored achievements and
+a character who is not already noble. The event shows each requirement and
+what is missing. Both text lengths retain locked-choice guidance in English
+and Thai.
+
+Character → Standing → Achievements lists the saved entries. Military service
+and faction assignments each count once per region when they earn service
+credit. Successful research counts once per magic school. Older unrecognized
+entries retain their place in the count. Title challenges still count distinct
+entries only.
