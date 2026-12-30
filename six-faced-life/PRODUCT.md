@@ -220,7 +220,7 @@ eligible existing prospect. The marriage uses the ordinary family records.
 - Expanded education has free talent assessment, readiness/funding requirements, full scholarships for demonstrated exceptional talent or an earned Great Forest recommendation, probation, withdrawal and successful graduation. Independent occupation ledgers cover ordinary work and the requested specialized paths; one primary occupation earns pay. Noble standing, faction allegiance and Seven Great Powers positions 5–7 remain separate tracks.
 - Named history has fixed major outcomes and local exposure. Regional conflicts and post-K430 continuation are authored adaptations. Faction recruitment, adult marriage, dangerous service and legendary challenges remain manual in Watch mode. The world guide distinguishes chronology evidence from game balance.
 - The Border Road Closes pauses even in Watch mode once per life from age 18 during an active local regional conflict. Donate supplies for 2 silver (+3 reputation), pay for temporary shelter for 8 silver (+8 reputation and +5 bonds), help organize relief for free (+4 bonds), or stay out for no cost or reward. Both reading modes show capped gains in English and Thai. The next year brings news of the families without a second reward.
-- Each eligible faction has a 20% recruitment chance in a year open to random events. When both are eligible, there is a 40% chance of either offer. The ordinary random-event chance is 25%. At most one random event appears in a year.
+- Hitogami recruits from K417 and the Orsted Corporation from K425 without an end date. Post-K430 recruitment is authored game content. Unaffiliated adults (18+) need 60 magic XP, 60 XP in one sword style, or 12 reputation. Social contact is optional. Each eligible faction has a 30% chance per random event roll (60% combined), ordinary events retain 25%, and at most one random event occurs. Active university study still occupies the slot. Refusing blocks that faction for five years. Pursuit blocks recruitment through its final year.
 - **The flooded crossing** can appear once per expanded life from age 16 in an ordinary random-event slot. Learned Stone Wall keeps the bridge open, learned Healing Touch treats the injured traveler while the bridge closes, and the free detour takes the group to an upstream footbridge. The two spell choices grant 4 Bonds each and the detour grants 2, subject to the normal stat cap. Spell requirements and the outcome appear in English and Thai. Watch mode leaves the choice to the player.
 - Accepting allegiance commits a life to one faction. Defection ends active membership and leaves the former faction as the only side that can recruit the player later. Older lives that already switched sides use their most recent allegiance.
 - Expanded family records distinguish individual relatives, adult marriages, separation, widowhood, direct children and later descendant cohorts. Genetics remain latent until observed/discovered. Death stores an immutable factual bilingual retrospective; old archives explicitly leave unrecorded facts unknown.
@@ -395,3 +395,17 @@ debt terms remain visible. Full restores the original narrative and terms.
 Already brief choices and text without a reviewed summary use their full wording.
 
 Expanded university students can keep studying across ordinary years without annual confirmation. The Chronicle records credit, probation, and loss of enrollment. Review enrollment in Optional activities to withdraw. Graduation still requires four credited years.
+
+### Locked choices and achievements
+
+In expanded lives, Recognition for exceptional service can appear at 70
+reputation. Accepting requires 70 reputation, five stored achievements and
+a character who is not already noble. The event shows each requirement and
+what is missing. Both text lengths retain locked-choice guidance in English
+and Thai.
+
+Character → Standing → Achievements lists the saved entries. Military service
+and faction assignments each count once per region when they earn service
+credit. Successful research counts once per magic school. Older unrecognized
+entries retain their place in the count. Title challenges still count distinct
+entries only.

@@ -401,7 +401,7 @@ function year(life: ExpandedLife) {
   // Enrolled years previously occupied the annual event slot, suppressing its RNG draw.
   // Relief is additional to the usual annual roll in continuing conflicts.
   if (!enrolledYear && !due.some(id => id !== "expanded.border-road") && life.age - life.expansion.lastRandom >= 3) {
-    const factionOfferChance = 0.20;
+    const factionOfferChance = 0.30;
     const orstedLimit = factionEligible(life, "orsted") ? factionOfferChance : 0;
     const hitogamiLimit =
       orstedLimit + (factionEligible(life, "hitogami") ? factionOfferChance : 0);

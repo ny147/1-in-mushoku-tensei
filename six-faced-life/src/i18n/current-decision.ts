@@ -1,7 +1,9 @@
+import { grantRequirements } from "../game/expanded/grant";
 import {
   currentRequirementText,
   isMonetaryRequirement,
 } from "./current-requirements";
+import { worldYear } from "../game/expanded/facts";
 import { expandedLabel } from "./expanded";
 import type { Decision, Language, Life } from "../game/types";
 import { decisionText } from "./story";
@@ -70,6 +72,10 @@ export function currentDecisionText(
   if (life.ruleset !== "expanded-1" || !d.id.startsWith("expanded.")) return d;
   const key = d.id.slice(9),
     th = language === "th";
+  if ((key === "orsted" || key === "hitogami") && worldYear(life) > 430) {
+    const note = th ? "ข้อเสนอหลัง K430 นี้แต่งขึ้นสำหรับเกม" : "This post-K430 offer is an original game story.";
+    return { ...d, text: d.text + " " + note };
+  }
   const adaptQuote = (text: string, q: EducationQuote) =>
     text
       .replace(fundingDescription(q, language), funding(q, language, short))
@@ -167,6 +173,10 @@ export function currentDecisionText(
           currentRequirementText(r, language, Math.floor, "/"),
         );
       }
+      if (key === "career" && c.vacancy === false && c.requirements?.every(r => r.met))
+        description = th ? "ปีนี้ไม่มีตำแหน่งว่าง ลองใหม่ปีหน้า" : "No vacancy this year. Try again next year.";
+      if (c.id === "expanded.grant.accept")
+        return { ...c, label, description, requirements: grantRequirements(life) };
       return { ...c, label, description };
     }),
   };

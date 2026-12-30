@@ -4,6 +4,7 @@ import type { Career, ExpandedLife, Life, SaveData } from "./types";
 import { isProgression, migrateLife } from "./progression";
 import { validateExpansion } from "./expanded/validation";
 import { validEventId } from "./expanded/balance";
+import { retainAllegiance } from "./expanded/politics";
 import { extendActiveLife } from "./aging";
 import { encodeSave, decodeSave } from "./storage-codec";
 import { getExpandedDecision, getExpandedDecisionSnapshot } from "./expanded/events";
@@ -389,7 +390,10 @@ export function loadGame(storage: StorageLike): {
     )
       throw Error("invalid");
     const save = data as unknown as SaveData;
-    if (save.active?.ruleset === "expanded-1") extendActiveLife(save.active);
+    if (save.active?.ruleset === "expanded-1") {
+      extendActiveLife(save.active);
+      if (save.active.phase === "alive") retainAllegiance(save.active);
+    }
     return {
       data: {
         ...save,

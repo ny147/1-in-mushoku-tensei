@@ -157,6 +157,11 @@ export function WorldView({ life }: { life: Life | null }) {
           </p>
           <p>
             {language === "th"
+              ? "ฮิโตงามิเริ่มรับคนตั้งแต่ K417 และองค์กรของออร์สเตดตั้งแต่ K425 โดยไม่มีกำหนดสิ้นสุด ข้อเสนอหลัง K430 เป็นเรื่องแต่งสำหรับเกม ผู้ที่อายุ 18 ปีขึ้นไปและยังไม่สังกัดฝ่ายใดต้องมีประสบการณ์เวทมนตร์หรือดาบสายใดสายหนึ่งอย่างน้อย 60 หรือชื่อเสียงอย่างน้อย 12 ไม่จำเป็นต้องมีคนรู้จัก เมื่อสุ่มเหตุการณ์ แต่ละฝ่ายที่เข้าเกณฑ์มีโอกาสยื่นข้อเสนอ 30% คุณเข้าร่วมได้เพียงฝ่ายเดียวตลอดชีวิต"
+              : "Hitogami recruits from K417 and the Orsted Corporation from K425, with no end date. Offers after K430 are original game stories. Unaffiliated adults aged 18 or older need 60 magic XP, 60 XP in one sword style, or 12 reputation. No social contact is required. Each eligible faction has a 30% chance per random event roll. You can join only one side in a lifetime."}
+          </p>
+          <p>
+            {language === "th"
               ? "ความยากจน การเสียชีวิต พรสวรรค์ ค่าเรียน และการสืบทอดเป็นสมดุลเกม ไม่ใช่สถิติหรือพันธุศาสตร์จากต้นฉบับ"
               : "Poverty weights, mortality, talents, school costs and inheritance probabilities are authored game balance, rather than canon statistics or biological genetics."}
           </p>

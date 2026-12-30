@@ -28,11 +28,10 @@ describe("expanded seeded lifetimes and storage", () => {
     expect(next.progression!.magic.water.spells).toContain("water-drop");
   });
   // Give each seed range its own timeout so slower CI runners can finish all 500 lives.
-  it.each([
-    { firstSeed: 0, lastSeed: 166 },
-    { firstSeed: 167, lastSeed: 333 },
-    { firstSeed: 334, lastSeed: 499 },
-  ])("keeps lives valid and restored decisions identical for seeds $firstSeed–$lastSeed", async ({ firstSeed, lastSeed }) => {
+  it.each(Array.from({ length: 10 }, (_, index) => ({
+    firstSeed: index * 50,
+    lastSeed: index * 50 + 49,
+  })))("keeps lives valid and restored decisions identical for seeds $firstSeed–$lastSeed", async ({ firstSeed, lastSeed }) => {
     for (let seed = firstSeed; seed <= lastSeed; seed++) {
       let life = beginLife(createExpandedLife({ seed }));
       for (let step = 0; step < 2000 && life.phase !== "ended"; step++) {

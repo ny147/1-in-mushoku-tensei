@@ -1,3 +1,4 @@
+import { Achievements } from "./Achievements";
 import { previousLife } from "../game/expanded/memories";
 import { currentRequirementText } from "../i18n/current-requirements";
 import { moneyText } from "../i18n/money";
@@ -121,6 +122,7 @@ export function ExpandedDetails({
         <>
           <h3 id={characterHeading("standing")} tabIndex={-1}>{t("Standing")}</h3>
           <p>{standingSummary(life, i18n).join(" · ")}</p>
+          <Achievements life={life} />
         </>
       )}
       <StandingDetails life={life} birth={birth}/>

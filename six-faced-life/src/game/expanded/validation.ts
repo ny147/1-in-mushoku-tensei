@@ -237,6 +237,9 @@ export function validateExpansion(
   if (
     !obj(v.politics) ||
     !one(v.politics.faction, [null, "orsted", "hitogami"]) ||
+    (v.politics.allegiance !== undefined &&
+      (!one(v.politics.allegiance, ["orsted", "hitogami"]) ||
+        (v.politics.faction !== null && v.politics.faction !== v.politics.allegiance))) ||
     (v.politics.dreamWarning !== undefined &&
       (!one(v.politics.dreamWarning, ["stopped", "passed", "closed"]) || age < 18 ||
         (v.politics.dreamWarning !== "closed" && v.politics.faction !== "hitogami"))) ||

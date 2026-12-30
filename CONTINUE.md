@@ -1,3 +1,34 @@
+# Locked choices and Standing achievements
+
+Branch `codex/event-requirements-achievements` stacked on PR #86 at
+`f16a901` by user request. Implementation `f25b238`.
+[Plan and scope](docs/superpowers/plans/event-requirements-achievements.md).
+Grant requirements and Standing use the existing saved achievement count.
+Title challenges still count distinct keys. No save migration or balance changes.
+
+959 tests passed across 107 files. Production built with the existing chunk
+advisory. Isolated Chromium on port 5228 verified the grant after advancing a
+year, both reading modes, pending reload, navigation to Standing, deferral
+with four achievements and keyboard acceptance with five. Noble status
+persisted after reload. English at 1440px and Thai at 360px had no overflow
+or console errors. Other locked options were sampled in tests. Codex usage
+windows unavailable. Review #86 first, then the stacked PR.
+
+# Open-ended faction recruitment
+
+Branch `codex/expand-faction-recruitment` from `84730eb`, implementation
+`eb2a114`. [Plan and approved scope](docs/superpowers/plans/expand-faction-recruitment.md).
+Recruitment continues after K430 as authored game content. Lifetime allegiance
+survives political record trimming. Older lives retain identifiable membership.
+
+All 948 tests in 106 files passed after refreshing four natural-aging seeds
+and splitting the same 500 lifetime replays into smaller batches. Production
+build passed with the existing chunk advisory. Chromium on isolated port 5227
+verified K445 Watch mode, both text lengths, keyboard acceptance, reloads and
+world guide for Orsted in English at 1440px and Hitogami in Thai at 390px.
+No horizontal overflow or console errors. Codex usage windows unavailable.
+Next step is manual review of the recruitment PR.
+
 # The Border Road Closes
 
 Branch `codex/border-road-closes` from `7c2dcc7`, implementation `a25b3de`.

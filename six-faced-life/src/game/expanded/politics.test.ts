@@ -1,3 +1,5 @@
+import { fact } from "./facts";
+import { isLife, loadGame } from "../storage";
 import { describe,expect,it } from 'vitest';
 import { allocateSwordStyle, syncSwordCompatibility } from './sword-state';
 import { createExpandedLife } from './origins';
@@ -53,4 +55,96 @@ describe('optional allegiances and exceptional titles',()=>{
     contestTitle(l,5);expect(l.expansion.standing.titles).toHaveLength(1);
     l.age=30;expect(titleEligible(l,5)).toBe(false);
   });
+});
+
+describe("open-ended faction recruitment", () => {
+  it("checks opening years and adulthood independently without contact", () => {
+    const life = createExpandedLife({ seed: 2, birthYear: 397 });
+    life.expansion.politics.contact = false;
+    life.training.magicXp = 60;
+    for (const [faction, start] of [["hitogami", 417], ["orsted", 425]] as const) {
+      life.age = start - 398;
+      expect(factionEligible(life, faction)).toBe(false);
+      life.age++;
+      expect(factionEligible(life, faction)).toBe(true);
+      refuseFaction(life, faction);
+      life.age += 4;
+      expect(factionEligible(life, faction)).toBe(false);
+      life.age++;
+      expect(factionEligible(life, faction)).toBe(true);
+    }
+  });
+
+  it.each(["magic", "sword", "reputation"])("admits late births exactly at the %s threshold", skill => {
+    const life = createExpandedLife({ seed: 2, birthYear: 427 });
+    life.age = 18;
+    life.expansion.politics.contact = false;
+    life.training.magicXp = 59;
+    allocateSwordStyle(life, "water-god");
+    const track = life.expansion.swords!.tracks["water-god"];
+    track.xp = 59;
+    syncSwordCompatibility(life);
+    life.expansion.standing.reputation = 11;
+    expect(factionEligible(life, "orsted")).toBe(false);
+    if (skill === "magic") life.training.magicXp++;
+    if (skill === "sword") track.xp++;
+    if (skill === "reputation") life.expansion.standing.reputation++;
+    syncSwordCompatibility(life);
+    expect(factionEligible(life, "orsted")).toBe(true);
+    expect(factionEligible(life, "hitogami")).toBe(true);
+    life.age--;
+    expect(factionEligible(life, "hitogami")).toBe(false);
+  });
+
+  it("retains a legacy join through ledger eviction, defection and reload", () => {
+    const life = createExpandedLife({ seed: 2, birthYear: 427 });
+    life.phase = "alive";
+    life.age = 24;
+    life.expansion.standing.reputation = 12;
+    const p = life.expansion.politics;
+    expect(acceptFaction(life, "orsted")).toBe(true);
+    expect(factionEligible(life, "hitogami")).toBe(false);
+    expect(isLife({ ...life, expansion: { ...life.expansion, politics: { ...p, allegiance: "hitogami" } } })).toBe(false);
+    delete p.allegiance;
+    defect(life);
+    delete p.allegiance;
+    for (let i = 0; i < 129; i++) refuseFaction(life, "orsted");
+    expect(p.records.some(r => r.code === "joined-orsted")).toBe(false);
+    life.expansion.facts = [];
+    life.age += 5;
+    const saved = JSON.stringify({ version: 1, active: life, archive: [] });
+    const loaded = loadGame({ getItem: () => saved, setItem: () => {} }).data.active;
+    if (loaded?.ruleset !== "expanded-1") throw Error("restore failed");
+    expect(factionEligible(loaded, "orsted")).toBe(true);
+    expect(factionEligible(loaded, "hitogami")).toBe(false);
+    expect(acceptFaction(loaded, "orsted")).toBe(true);
+    defect(loaded);
+    loaded.age += 3;
+    expect(factionEligible(loaded, "orsted")).toBe(false);
+    loaded.age++;
+    expect(factionEligible(loaded, "orsted")).toBe(true);
+  });
+});
+
+it("migrates only unambiguous join evidence when the political ledger is empty", () => {
+  const life = createExpandedLife({ seed: 2, birthYear: 427 });
+  life.phase = "alive";
+  life.age = 25;
+  const restored = () => loadGame({
+    getItem: () => JSON.stringify({ version: 1, active: life, archive: [] }),
+    setItem: () => {},
+  }).data.active;
+  const allegiance = () => {
+    const saved = restored();
+    if (saved?.ruleset !== "expanded-1") throw Error("restore failed");
+    return saved.expansion.politics.allegiance;
+  };
+  fact(life, "politics", "refused-orsted");
+  expect(allegiance()).toBeUndefined();
+  fact(life, "politics", "joined-hitogami");
+  expect(allegiance()).toBe("hitogami");
+  fact(life, "politics", "joined-orsted");
+  expect(allegiance()).toBeUndefined();
+  life.expansion.politics.faction = "orsted";
+  expect(allegiance()).toBe("orsted");
 });

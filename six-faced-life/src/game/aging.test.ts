@@ -16,10 +16,10 @@ function restore(active: Life) {
 }
 
 it.each([
-  [5, "dwarf", 320, 380],
-  [43, "beastfolk", 300, 360],
-  [109, "migurd", 330, 390],
-  [124, "elf", 340, 400],
+  [11, "dwarf", 320, 380],
+  [36, "beastfolk", 300, 360],
+  [270, "migurd", 330, 390],
+  [32, "elf", 340, 400],
 ] as const)("seed %i can live to natural old age as %s", (seed, race, min, max) => {
   expect(naturalAge(race, 0)).toBe(min);
   expect(naturalAge(race, 1 - Number.EPSILON)).toBe(max);
