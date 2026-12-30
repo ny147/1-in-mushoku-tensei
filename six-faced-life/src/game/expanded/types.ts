@@ -210,6 +210,7 @@ export interface ExpandedState {
     orstedLedger?: "investigating" | "full" | "protected" | "ended";
     orstedWagon?: "delivered" | "tailed";
     faction: Faction | null;
+    allegiance?: Faction;
     trust: number;
     refused: Partial<Record<Faction, number>>;
     pursuitUntil: number;

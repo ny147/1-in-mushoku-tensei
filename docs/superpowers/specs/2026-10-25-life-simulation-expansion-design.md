@@ -226,11 +226,8 @@ Severity, exposure, and local costs vary. Original conflicts never replace fixed
 anchors or change their outcomes. Beyond K430, use explicitly authored regional
 continuation rather than pretending to reproduce unverified future canon wars.
 
-Named faction recruitment is confined to the researched story window: Hitogami
-offers K417–430; Orsted organization offers K425–430. No pre-founding Orsted
-Corporation encounters. Lives missing these opportunities remain valid lives.
-Existing members can retain their affiliation afterward, but later missions are
-identified as authored continuation and do not claim new canon outcomes.
+Hitogami recruits from K417 and Orsted Corporation from K425 with no end
+date. Offers and missions after K430 are authored game stories.
 
 ### Scheduling and playback
 
@@ -423,20 +420,19 @@ the achievement/history record.
 
 ## Factions and political involvement
 
-Availability depends on year, age (18+), contact/exposure, ability, reputation,
-and existing allegiance. Ordinary lives can encounter an offer, but most do not.
-Proposed qualified-offer chance is 2% per eligible year/contact; after refusal,
-wait at least five years before another offer from the same faction. This is
-part of the normal random-opportunity system, not an extra annual interruption.
+Unaffiliated adults (18+) need 60 magic XP, 60 XP in one sword style, or
+12 reputation. No contact is required. Each eligible side has a 30% chance
+on the existing random roll. The ordinary 25% slot and university rules
+remain intact. Refusal blocks that side for five years.
 
 Show material benefits, obligations, and visible danger before acceptance.
 Affiliation can alter assignments, political relationships, hostile encounters,
 trust, safety, and family exposure. Do not provide a permanent free-stat buff.
 Accepting an offer does not make the player central to canon events.
 
-One active allegiance at a time. Defection is possible only through a dedicated
-event; it leaves recorded obligations, lost trust, and possible pursuit. No
-instant safe side-switching. Refusal does not secretly count as membership.
+Accepting commits the player to one faction for life. After defection,
+only that faction can recruit again once pursuit has ended. Legacy lives use
+current membership or the latest identifiable join. Refusal is never membership.
 Hitogami encounters use advice, dependency, manipulation, and consequences;
 Orsted contacts use work, trust, and strategic obligations. Authored missions
 must not pretend to be additional verified scenes from the source novels.
@@ -590,7 +586,7 @@ mobile reading order, reduced motion, and the existing visible save recovery.
 - Exercise every career, ordinary work, switching/re-entry, noble/commoner knight
   access, funded university, talent scholarship, probation/withdrawal, and degree
   requirements. Eligibility and actual income agree with displayed requirements.
-- Verify low-rate faction opportunities, explicit acceptance/refusal, date gates,
+- Verify faction recruitment rates, explicit acceptance/refusal, date gates,
   obligations and defection. Verify Seven Great Powers positions 1–4 cannot be
   obtained through any event, migration, career switch, or save-normalization path.
 - Test spontaneous/inherited factors, all manifestations and drawbacks, hidden

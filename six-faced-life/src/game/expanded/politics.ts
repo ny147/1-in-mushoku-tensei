@@ -14,28 +14,41 @@ export function qualifiesForFactionOffer(l: ExpandedLife, faction: Faction) {
   return (
     l.age >= 18 &&
     y >= (faction === "orsted" ? 425 : 417) &&
-    y <= 430 &&
     x.politics.faction === null &&
-    x.politics.contact &&
-    Math.max(l.training.magicXp, maxSwordXp(l), x.standing.reputation * 5) >=
-      100 &&
+    (l.training.magicXp >= 60 || maxSwordXp(l) >= 60 || x.standing.reputation >= 12) &&
     y - (x.politics.refused[faction] ?? -100) >= 5 &&
     y > x.politics.pursuitUntil
   );
 }
-export function allegianceAllows(l: ExpandedLife, faction: Faction): boolean {
-  const politics = l.expansion.politics;
-  if (politics.faction) return politics.faction === faction;
-  // Recruitment ends by K430, before allegiance records can age out of this ledger.
-  for (let i = politics.records.length - 1; i >= 0; i--) {
-    const { code } = politics.records[i];
-    if (code === "joined-orsted" || code === "joined-hitogami")
-      return code === `joined-${faction}`;
+// Older saves can predate lifetime exclusivity. Prefer current membership,
+// then the most recent recorded join, never a refusal or a social contact.
+function committedFaction(l: ExpandedLife): Faction | undefined {
+  const p = l.expansion.politics;
+  if (p.faction) return p.faction;
+  if (p.allegiance) return p.allegiance;
+  for (let i = p.records.length - 1; i >= 0; i--) {
+    const { code } = p.records[i];
+    if (code === "joined-orsted") return "orsted";
+    if (code === "joined-hitogami") return "hitogami";
   }
-  return true;
+  // Aggregated facts lose repeat dates, so mixed evidence cannot establish order.
+  const joins = new Set(l.expansion.facts.filter(f => f.kind === "politics").map(f => f.code));
+  const orsted = joins.has("joined-orsted");
+  const hitogami = joins.has("joined-hitogami");
+  if (orsted !== hitogami) return orsted ? "orsted" : "hitogami";
+}
+export function allegianceAllows(l: ExpandedLife, faction: Faction): boolean {
+  const committed = committedFaction(l);
+  return !committed || committed === faction;
+}
+export function retainAllegiance(l: ExpandedLife) {
+  const committed = committedFaction(l);
+  if (committed) l.expansion.politics.allegiance = committed;
 }
 function politicalRecord(l: ExpandedLife, code: string) {
   const x = l.expansion;
+  // Capture legacy evidence before either bounded ledger can discard it.
+  retainAllegiance(l);
   x.politics.records.push({ year: worldYear(l), code });
   if (x.politics.records.length > 128) x.politics.records.shift();
   fact(l, "politics", code);
@@ -57,6 +70,7 @@ export function defect(l: ExpandedLife) {
   if (!p.faction) return;
   if (p.faction === "orsted" && p.orstedLedger === "investigating") p.orstedLedger = "ended";
   if (p.faction === "hitogami") closeDreamOnDefection(l);
+  p.allegiance = p.faction;
   p.faction = null;
   p.trust = 0;
   p.pursuitUntil = worldYear(l) + 3;

@@ -2,6 +2,7 @@ import {
   currentRequirementText,
   isMonetaryRequirement,
 } from "./current-requirements";
+import { worldYear } from "../game/expanded/facts";
 import { expandedLabel } from "./expanded";
 import type { Decision, Language, Life } from "../game/types";
 import { decisionText } from "./story";
@@ -70,6 +71,10 @@ export function currentDecisionText(
   if (life.ruleset !== "expanded-1" || !d.id.startsWith("expanded.")) return d;
   const key = d.id.slice(9),
     th = language === "th";
+  if ((key === "orsted" || key === "hitogami") && worldYear(life) > 430) {
+    const note = th ? "ข้อเสนอหลัง K430 นี้แต่งขึ้นสำหรับเกม" : "This post-K430 offer is an original game story.";
+    return { ...d, text: d.text + " " + note };
+  }
   const adaptQuote = (text: string, q: EducationQuote) =>
     text
       .replace(fundingDescription(q, language), funding(q, language, short))

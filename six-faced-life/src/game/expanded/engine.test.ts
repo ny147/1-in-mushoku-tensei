@@ -1,3 +1,5 @@
+import { draw } from "./random";
+import { enrollUniversity, universityQuote } from "./education";
 import { describe, expect, it } from "vitest";
 import { advance, beginLife, choose, createLife, getDecision } from "../engine";
 import { createExpandedLife } from "./origins";
@@ -53,17 +55,17 @@ describe("expanded annual transactions", () => {
     }
   });
   it.each([
-    { label: "both factions", blocked: null, orsted: 0.2, hitogami: 0.2 },
-    { label: "only Orsted", blocked: "hitogami", orsted: 0.2, hitogami: 0 },
-    { label: "only Hitogami", blocked: "orsted", orsted: 0, hitogami: 0.2 },
+    { label: "both factions", blocked: null, orsted: 0.3, hitogami: 0.3 },
+    { label: "only Orsted", blocked: "hitogami", orsted: 0.3, hitogami: 0 },
+    { label: "only Hitogami", blocked: "orsted", orsted: 0, hitogami: 0.3 },
   ] as const)("rolls the expected recruitment and ordinary event rates with $label eligible", ({ blocked, orsted, hitogami }) => {
     const life = ready();
     if (life.ruleset !== "expanded-1") throw Error("expanded");
     life.expansion.birthYear = 400;
     life.age = 25;
     life.coins = 500;
-    life.training.magicXp = 100;
-    life.expansion.politics.contact = true;
+    life.training.magicXp = 60;
+    life.expansion.politics.contact = false;
     if (blocked) life.expansion.politics.refused[blocked] = 425;
 
     const sampleSize = 2000;
@@ -141,5 +143,39 @@ describe("expanded annual transactions", () => {
     const next = choose(child, "expanded.memory.observe");
     expect(next.phase).toBe("ended");
     expect(next.pending).toBeNull();
+  });
+});
+
+describe("late recruitment uses the existing annual roll", () => {
+  it.each([[1, "orsted"], [3, "hitogami"]] as const)("uses one roll for seed %i", (rng, faction) => {
+    const life = createLife({ seed: 42, birthYear: 427, region: "asura", magicPractice: "wind" });
+    if (life.ruleset !== "expanded-1") throw Error("expanded");
+    life.phase = "alive";
+    life.age = 17;
+    life.focus = "rest";
+    life.coins = life.expansion.economy.peak = 500;
+    life.rng = rng;
+    life.expansion.standing.reputation = 12;
+    life.expansion.politics.contact = false;
+    const offered = advance(life, "year");
+    expect(offered.pending).toBe("expanded." + faction);
+    expect(canAutoChoose(offered)).toBe(false);
+    life.expansion.lastRandom = 16;
+    const blocked = advance(life, "year");
+    expect(blocked.pending).toBeNull();
+    const stream = { rng: blocked.rng };
+    draw(stream);
+    expect(offered.rng).toBe(stream.rng);
+
+    life.expansion.lastRandom = -3;
+    life.stats.knowledge = 60;
+    life.training.magicXp = 80;
+    expect(enrollUniversity(life, { quote: universityQuote(life), borrow: false })).toBe(true);
+    const student = advance(life, "year");
+    if (student.ruleset !== "expanded-1") throw Error("expanded");
+    expect(student.expansion.education.stage).toBe("university");
+    expect(student.expansion.lastRandom).toBe(-3);
+    life.expansion.lastRandom = 16;
+    expect(advance(life, "year").rng).toBe(student.rng);
   });
 });

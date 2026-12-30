@@ -167,7 +167,15 @@ conflicts and post-K430 continuation are original game material. Faction allegia
 marriage, dangerous service and legendary challenges require manual decisions even
 in Watch mode. Only Seven Great Powers positions 5–7 are attainable after K430.
 
-Orsted's organization recruits in K425–K430 and Hitogami's apostles in K417–K430.
+Hitogami recruits from K417 and the Orsted Corporation from K425. Neither
+has an end date. Offers after K430 are original game stories.
+Unaffiliated adults aged 18 or older qualify with 60 magic XP, 60 XP in one
+sword style, or 12 standing reputation. No social contact is required.
+On each eligible random event roll, each available faction has a 30% chance
+to offer allegiance (60% combined when both qualify). Ordinary events keep
+their 25% chance. Random events are at least three years apart. Refusing
+blocks that side for five years. After defecting, only your former faction
+can invite you back, and only after pursuit ends.
 
 In K424, adult nobles and royal family members living in Asura face a binding
 allegiance choice. Children choose how their household seeks safety. The seeded
@@ -183,13 +191,6 @@ If the house pays tuition, one eligible year of service follows study. Unused
 funds return to the house. Adult Asuran dynasty characters can choose political
 marriage with an eligible local prospect after the succession. The alliance
 records temporary protection alongside the existing family record.
-To qualify, be at least 18, have no faction, choose **Develop a friendship** in
-**The people beside you**, and reach 100 magic XP, 100 XP in one sword style, or
-20 standing reputation. Each eligible faction has a 20% chance to offer
-allegiance in a year open to random events, for a 40% chance of either offer
-when both qualify. Ordinary random events have a 25% chance. Random events are
-at least three years apart. Accepting sets your side for that life. Defection leaves you
-unaffiliated, and any later offer can only come from your former faction.
 
 After filing either Orsted ledger report, reach at least 24 faction trust to open
 **The missing wagon** in **Optional activities**. The opening reflects whether
