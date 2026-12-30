@@ -1,3 +1,18 @@
+# Open-ended faction recruitment
+
+Branch `codex/expand-faction-recruitment` from `84730eb`, implementation
+`eb2a114`. [Plan and approved scope](docs/superpowers/plans/expand-faction-recruitment.md).
+Recruitment continues after K430 as authored game content. Lifetime allegiance
+survives political record trimming. Older lives retain identifiable membership.
+
+All 948 tests in 106 files passed after refreshing four natural-aging seeds
+and splitting the same 500 lifetime replays into smaller batches. Production
+build passed with the existing chunk advisory. Chromium on isolated port 5227
+verified K445 Watch mode, both text lengths, keyboard acceptance, reloads and
+world guide for Orsted in English at 1440px and Hitogami in Thai at 390px.
+No horizontal overflow or console errors. Codex usage windows unavailable.
+Next step is manual review of the recruitment PR.
+
 # The Border Road Closes
 
 Branch `codex/border-road-closes` from `7c2dcc7`, implementation `a25b3de`.
