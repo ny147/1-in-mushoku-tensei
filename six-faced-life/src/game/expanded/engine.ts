@@ -1,3 +1,4 @@
+import { roadAftermath } from "../../i18n/expanded";
 import { resolveRoadChoice, closeRoad, isDisplaced } from "./long-road-home";
 import { creditMentorStudy, resolveMentorChoice } from "./beastfolk-mentor";
 import { creditRikarisuWork, resolveRikarisuChoice } from "./rikarisu-passage";
@@ -73,7 +74,7 @@ function syncLearning(life: ExpandedLife, magicXp = 0) {
   );
 }
 
-const historicalDecisions = new Set(["expanded.calamity", "expanded.succession", "expanded.conflict"]);
+const historicalDecisions = new Set(["expanded.calamity", "expanded.succession", "expanded.conflict", "expanded.border-road"]);
 function queueResponsibility(life: ExpandedLife) {
   const q = life.expansion.queue;
   // Preserve each existing offer, but never duplicate responsibility on restoration.
@@ -291,6 +292,13 @@ export function setFocusExpanded(
 }
 function year(life: ExpandedLife) {
   life.age++;
+  if (life.seen["expanded.border-road"] === life.age - 1) {
+    const choice = life.history.find(record =>
+      record.kind === "choice" && record.message?.key.startsWith("expanded.border-road."));
+    const action = choice?.message?.key.split(".")[2];
+    if (action && roadAftermath[action])
+      entry(life, "road-news." + action, "News from the border road", roadAftermath[action][0], "world");
+  }
   Object.assign(life, activateHouseState(life));
   const education = life.expansion.education;
   const guildJob = education.guildJobYear === worldYear(life) &&
@@ -391,7 +399,8 @@ function year(life: ExpandedLife) {
   const enrolledYear = !governing && education.stage === "university";
   if (enrolledYear && studyYear && education.probation) due.push("expanded.school-year");
   // Enrolled years previously occupied the annual event slot, suppressing its RNG draw.
-  if (!enrolledYear && !due.length && life.age - life.expansion.lastRandom >= 3) {
+  // Relief is additional to the usual annual roll in continuing conflicts.
+  if (!enrolledYear && !due.some(id => id !== "expanded.border-road") && life.age - life.expansion.lastRandom >= 3) {
     const factionOfferChance = 0.20;
     const orstedLimit = factionEligible(life, "orsted") ? factionOfferChance : 0;
     const hitogamiLimit =

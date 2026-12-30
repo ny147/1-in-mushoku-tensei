@@ -99,6 +99,8 @@ export function applyHistoryYear(life: ExpandedLife): string[] {
     record("authored-conflict", "civilian")
   )
     due.push("expanded.conflict");
+  if (conflict && life.age >= 18 && !Object.hasOwn(life.seen, "expanded.border-road"))
+    due.push("expanded.border-road");
   return due;
 }
 export function historicalRecord(life: ExpandedLife, key: string) {

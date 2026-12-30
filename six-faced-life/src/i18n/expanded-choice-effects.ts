@@ -1,6 +1,6 @@
 import { moneyText } from "./money";
 import type { Choice, ExpandedLife, Language } from "../game/types";
-import { PAY, HAZARDS } from "../game/expanded/balance";
+import { ROAD_REPUTATION, PAY, HAZARDS } from "../game/expanded/balance";
 import type { Occupation } from "../game/expanded/types";
 import { titleEligible, titleWinChance } from "../game/expanded/politics";
 import { worldYear } from "../game/expanded/facts";
@@ -66,6 +66,12 @@ export function expandedChoiceEffects(
         Math.max(0, Math.min(100, current + gain)) - current,
       ),
     );
+  if (key === "border-road") {
+    const gain = ROAD_REPUTATION[action];
+    if (gain) return [delta("Reputation", "ชื่อเสียง", x.standing.reputation, gain)];
+    return [action === "organize" ? text("Free", "ไม่มีค่าใช้จ่าย")
+      : text("No cost or reward", "ไม่มีค่าใช้จ่ายหรือรางวัล")];
+  }
   const menu = short ? text("Preview only", "ดูข้อมูลเท่านั้น") : text(
     "Opens another decision; no commitment yet",
     "เปิดตัวเลือกถัดไป ยังไม่ยืนยันรับข้อเสนอ",

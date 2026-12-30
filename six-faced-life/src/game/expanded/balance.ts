@@ -1,6 +1,8 @@
 import type { RaceId } from "../types";
 import type { Occupation, Wealth } from "./types";
 
+export const ROAD_REPUTATION: Record<string, number> = { donate: 3, shelter: 8 };
+
 export const MIN_BIRTH_YEAR = 397;
 export const MAX_BIRTH_YEAR = 427;
 
@@ -160,6 +162,7 @@ export const EXPANDED_EVENT_IDS = [
   "practice",
   "work",
   "opportunity",
+  "border-road",
   "flooded-crossing",
   "assessment",
   "university",

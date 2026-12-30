@@ -4,6 +4,7 @@ import type { Language } from "../game/types";
 // Exact matches keep additional requirements and dynamic quotes intact.
 const summaries: Record<Language, Map<string, string>> = {
   en: new Map([
+    ["Fighting has closed the border trade road. Displaced families arrive at the market with what they could carry and ask for help.", "Fighting closed the trade road. Displaced families ask for help."],
     ["You kept the clerk’s name out of your report. They agree to meet you again and show you where the missing wagon will pass. The wagon is carrying medicine that a settlement clinic expects before nightfall.", "The clerk you protected shares the route. The clinic needs the medicine by dusk."],
     ["You included the clerk’s signature in your report. The clerk asks to stay out of the follow-up, and Orsted’s courier brings you the wagon’s route instead. The wagon is carrying medicine that a settlement clinic expects before nightfall.", "The clerk steps back after signing. Orsted’s courier shares the route. Medicine is due by dusk."],
     ["Overnight rain has cut away the bank beside a low bridge. Several travelers wait on the road. One slipped in the mud and hurt their leg, and the bridgekeeper is about to close the crossing.", "The bridge is closing and a traveler is hurt."],
@@ -82,6 +83,7 @@ const summaries: Record<Language, Map<string, string>> = {
     ["Voluntary military service pays thirty silver but carries a ten percent immediate fatal risk and may endanger dependants. You must decide manually.", "Volunteer for 30 silver at a 10% risk of immediate death and possible danger to dependants. Choose manually."],
   ]),
   th: new Map([
+    ["การสู้รบทำให้เส้นทางค้าขายชายแดนปิดลง หลายครอบครัวที่หนีภัยมาถึงตลาดพร้อมข้าวของเท่าที่ขนมาได้และเอ่ยปากขอความช่วยเหลือ", "การสู้รบปิดเส้นทางค้าขาย หลายครอบครัวหนีภัยมาขอความช่วยเหลือ"],
     ["คุณปิดชื่อเสมียนไว้ในรายงาน เสมียนจึงยอมมาพบคุณอีกครั้งและบอกว่าเกวียนที่หายไปจะผ่านที่ไหน บนเกวียนมียาที่สถานรักษาของชุมชนกำลังรอให้มาถึงก่อนค่ำ", "เสมียนที่คุณปกป้องบอกเส้นทาง สถานรักษาต้องได้ยาก่อนค่ำ"],
     ["คุณแนบลายเซ็นของเสมียนไว้ในรายงาน เสมียนขอไม่ร่วมสืบต่อ ผู้ส่งสารของออร์สเตดจึงนำเส้นทางเกวียนมาให้คุณแทน บนเกวียนมียาที่สถานรักษาของชุมชนกำลังรอให้มาถึงก่อนค่ำ", "เสมียนที่ลงชื่อขอถอนตัว ผู้ส่งสารของออร์สเตดบอกเส้นทาง ต้องส่งยาก่อนค่ำ"],
     ["ฝนที่ตกตลอดคืนกัดเซาะตลิ่งข้างสะพานเตี้ย ๆ นักเดินทางหลายคนรออยู่ริมทาง คนหนึ่งลื่นล้มในโคลนจนเจ็บขา ส่วนคนเฝ้าสะพานกำลังจะปิดทางข้าม", "สะพานกำลังจะปิด มีคนเจ็บ"],
